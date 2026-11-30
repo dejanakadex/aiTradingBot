@@ -43,7 +43,7 @@ internal static class ModelOpsProgram
                     { UnmappedMemberHandling = System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow })
                     ?? throw new ArgumentException("Dataset plan required.");
                 var config = new ConfigurationBuilder().AddJsonStream(new MemoryStream(configRaw)).Build();
-                var profile = config.GetSection("ForexResearch").Get<ForexResearchSettings>()!.Profiles.Single(x => x.InstrumentId == plan.InstrumentId && x.StrategyId == plan.StrategyId);
+                var profile = config.GetSection("ForexResearch").Get<ForexResearchSettings>(o => o.ErrorOnUnknownConfiguration = true)!.Profiles.Single(x => x.InstrumentId == plan.InstrumentId && x.StrategyId == plan.StrategyId);
                 var costs = config.GetSection("ForexRisk").Get<ForexRiskSettings>()!.Profiles.Single(x => x.InstrumentId == plan.InstrumentId && x.StrategyId == plan.StrategyId);
                 var reviewAggregates = config.GetSection("ShortAggregates").Get<ShortAggregateSettings>() ?? new();
                 reviewAggregates.IntervalsSeconds = config.GetSection("ShortAggregates:IntervalsSeconds").Get<int[]>() ?? reviewAggregates.IntervalsSeconds;

@@ -74,6 +74,11 @@ public static class ForexDatasetReview
             throw new ArgumentException("Review requires a positive UTC range of at most 31 days, entirely before reserved holdout.");
         if (costs.PipSize <= 0 || costs.InstrumentId != profile.InstrumentId || costs.StrategyId != profile.StrategyId)
             throw new ArgumentException("Matching FX cost profile required.");
+        // Match execution/replay's UTC normalization; never compare Local clock ticks with UTC quotes.
+        var historicalRules = (profile.HistoricalRules ?? []).Select(ForexResearchContract.NormalizeRuleTimes).ToArray();
+        if (historicalRules.Any(x => x == null || x.Rules == null
+            || x.ObservedUtc.Kind != DateTimeKind.Utc || x.Rules.VerifiedAtUtc.Kind != DateTimeKind.Utc))
+            throw new ArgumentException("Historical rule timestamps require explicit UTC or an offset; unspecified times cannot establish availability.");
         var instrument = trading.GetConfiguredInstruments().Single(x => x.InstrumentId == profile.InstrumentId);
         _ = ForexReplayCoveragePolicy.FreezeEvidence(await source.GetBoundForexCoverageAsync(token), profile.InstrumentId, from, to);
         var manifest = await source.GetManifestAsync(token);
@@ -94,7 +99,7 @@ public static class ForexDatasetReview
             if (!days.TryGetValue(day, out var d)) days.Add(day, d = new() { DayUtc = day });
             d.Pairs++; d.FirstQuoteUtc ??= q.AvailableUtc; d.LastQuoteUtc = q.AvailableUtc;
             if ((q.AvailableUtc - q.EventUtc).TotalSeconds > aggregates.ForexMaximumQuoteAgeSeconds) d.StalePairs++;
-            var rule = profile.HistoricalRules.Where(x => x.ObservedUtc <= q.AvailableUtc && x.Rules.VerifiedAtUtc <= q.AvailableUtc)
+            var rule = historicalRules.Where(x => x.ObservedUtc <= q.AvailableUtc && x.Rules.VerifiedAtUtc <= q.AvailableUtc)
                 .OrderByDescending(x => x.ObservedUtc).FirstOrDefault();
             if (rule == null || (q.AvailableUtc - rule.Rules.VerifiedAtUtc).TotalHours > costs.MaximumRulesAgeHours) d.RulesUnavailablePairs++;
             if (previous != null)

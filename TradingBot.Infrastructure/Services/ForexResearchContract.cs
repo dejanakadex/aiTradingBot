@@ -6,6 +6,7 @@ using Microsoft.Extensions.Options;
 using TradingBot.Application.Configuration;
 using TradingBot.Domain.Enums;
 using TradingBot.Infrastructure.Options;
+using TradingBot.Infrastructure.Interfaces;
 
 namespace TradingBot.Infrastructure.Services;
 
@@ -35,12 +36,16 @@ public sealed class ForexResearchContract
         // Recover the same UTC instant; an offset-free Unspecified timestamp still fails validation.
         foreach (var profile in _research.Profiles)
             if (profile.HistoricalRules != null)
-                profile.HistoricalRules = profile.HistoricalRules.Select(x => x == null || x.Rules == null ? x! : x with
-                {
-                    ObservedUtc = x.ObservedUtc.Kind == DateTimeKind.Local ? x.ObservedUtc.ToUniversalTime() : x.ObservedUtc,
-                    Rules = x.Rules with { VerifiedAtUtc = x.Rules.VerifiedAtUtc.Kind == DateTimeKind.Local ? x.Rules.VerifiedAtUtc.ToUniversalTime() : x.Rules.VerifiedAtUtc }
-                }).ToArray();
+                profile.HistoricalRules = profile.HistoricalRules.Select(NormalizeRuleTimes).ToArray();
     }
+
+    internal static ForexBrokerRulesSnapshot NormalizeRuleTimes(ForexBrokerRulesSnapshot snapshot) =>
+        snapshot == null || snapshot.Rules == null ? snapshot! : snapshot with
+        {
+            ObservedUtc = snapshot.ObservedUtc.Kind == DateTimeKind.Local ? snapshot.ObservedUtc.ToUniversalTime() : snapshot.ObservedUtc,
+            Rules = snapshot.Rules with { VerifiedAtUtc = snapshot.Rules.VerifiedAtUtc.Kind == DateTimeKind.Local
+                ? snapshot.Rules.VerifiedAtUtc.ToUniversalTime() : snapshot.Rules.VerifiedAtUtc }
+        };
     public (ForexResearchProfile Profile, ForexRiskProfile Costs, string Feature, string Pattern, string Label) Get(string instrumentId, string strategyId)
     {
         var p = _research.Profiles.SingleOrDefault(x => x.InstrumentId == instrumentId && x.StrategyId == strategyId)

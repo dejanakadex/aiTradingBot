@@ -12,6 +12,58 @@ public sealed class ForexDatasetReviewTests
         Start.AddDays(2), Start.AddDays(3), Start.AddDays(4), 120);
 
     [Fact]
+    public async Task LocalRuleTimesUseTheSameAvailabilityAndExpiryInstantsAsUtc()
+    {
+        using var f = new ForexResearchFixture();
+        var rows = ForexResearchFixture.Records(); await f.Dataset.WriteBatchAsync(rows);
+        var observed = Start.AddSeconds(100); var verified = Start.AddHours(-24).AddSeconds(150);
+        var original = f.Profile.HistoricalRules[0];
+        var local = original with { ObservedUtc = observed.ToLocalTime(), Rules = original.Rules with { VerifiedAtUtc = verified.ToLocalTime() } };
+        f.Profile.HistoricalRules = [local];
+        var normalized = ForexResearchContract.NormalizeRuleTimes(local);
+        Assert.Equal(DateTimeKind.Utc, normalized.ObservedUtc.Kind);
+        Assert.Equal(DateTimeKind.Utc, normalized.Rules.VerifiedAtUtc.Kind);
+        Assert.Equal(observed, normalized.ObservedUtc); Assert.Equal(verified, normalized.Rules.VerifiedAtUtc);
+        var report = JsonSerializer.SerializeToElement(await ForexDatasetReview.AnalyzeAsync(f.Dataset, f.Trading, f.Aggregates,
+            f.Profile, f.Costs, Plan, Evaluation, Start, Start.AddMinutes(4)));
+        var expected = rows.Where(x => x.DataType == "bid").Count(x => x.ReceivedTimeUtc < observed || x.ReceivedTimeUtc > verified.AddHours(24));
+        Assert.InRange(expected, 1, 151);
+        Assert.Equal(expected, report.GetProperty("Days")[0].GetProperty("RulesUnavailablePairs").GetInt64());
+        Assert.Equal(DateTimeKind.Local, local.ObservedUtc.Kind); // Source evidence is not rewritten.
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task OffsetFreeRuleTimesFailBeforeDataReview(bool observation)
+    {
+        using var f = new ForexResearchFixture(); var rule = f.Profile.HistoricalRules[0];
+        f.Profile.HistoricalRules = [observation ? rule with { ObservedUtc = DateTime.SpecifyKind(Start, DateTimeKind.Unspecified) }
+            : rule with { Rules = rule.Rules with { VerifiedAtUtc = DateTime.SpecifyKind(Start, DateTimeKind.Unspecified) } }];
+        await Assert.ThrowsAsync<ArgumentException>(() => ForexDatasetReview.AnalyzeAsync(f.Dataset, f.Trading, f.Aggregates,
+            f.Profile, f.Costs, Plan, Evaluation, Start, Start.AddMinutes(4)));
+    }
+
+    [Fact]
+    public async Task CliRejectsMalformedHistoricalRuleInsteadOfSilentlyDroppingIt()
+    {
+        using var f = new ForexResearchFixture(); await f.Dataset.WriteBatchAsync(ForexResearchFixture.Records());
+        var directory = Path.GetDirectoryName(f.DatabasePath)!;
+        var plan = Path.Combine(directory, "plan.json"); var output = Path.Combine(directory, "invalid-review.json");
+        await File.WriteAllTextAsync(plan, JsonSerializer.Serialize(Plan));
+        var json = System.Text.Json.Nodes.JsonNode.Parse(JsonSerializer.Serialize(new
+        {
+            TradingSettings = f.Trading, ShortAggregates = f.Aggregates, ResearchEvaluation = Evaluation,
+            ForexResearch = new { Profiles = new[] { f.Profile } }, ForexRisk = new { Profiles = new[] { f.Costs } }
+        }))!;
+        json["ForexResearch"]!["Profiles"]![0]!["HistoricalRules"]![0]!["ObservedUtc"] = "not-a-timestamp";
+        await File.WriteAllTextAsync(f.ConfigPath, json.ToJsonString());
+        Assert.NotEqual(0, await ModelOpsProgram.RunAsync(["fx-dataset-review", "--dataset", f.DatasetPath,
+            "--config", f.ConfigPath, "--plan", plan, "--from", Start.ToString("O"), "--to", Start.AddMinutes(4).ToString("O"), "--output", output]));
+        Assert.False(File.Exists(output));
+    }
+
+    [Fact]
     public async Task StreamingReviewPreservesHashesAndReportsExpiredRulesWithoutApprovingDataset()
     {
         using var f = new ForexResearchFixture();

@@ -1,0 +1,306 @@
+{
+  "date": "2026-11-30",
+  "runtimeCommit": "516abf1aec98e915491f920a4bd5c13a6c940656",
+  "n5Complete": false,
+  "canSendOrders": false,
+  "recovery": {
+    "sameProcess": 23540,
+    "connectedUtc": "2026-11-30T09:10:57.252Z",
+    "agentRestartedCollector": false,
+    "afterUserPaperLogin": true,
+    "autonomousTwsAuthenticationProved": false,
+    "current": {
+      "capturedUtc": "2026-11-30T09:26:57.7529998Z",
+      "collection": [
+        {
+          "streamKey": "FX-CASH-EUR-USD-IDEALPRO|BAR|1M",
+          "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+          "symbol": "EURUSD",
+          "timeframe": "1m",
+          "status": 3,
+          "statusReason": "Market-data heartbeat received.",
+          "brokerConnected": true,
+          "subscribed": true,
+          "lastHeartbeatUtc": "2026-11-30T09:26:05.4362821Z",
+          "lastEventTimeUtc": "2026-11-30T09:25:00Z",
+          "receiveLagMilliseconds": 65436,
+          "heartbeatTimeoutSeconds": 150,
+          "consecutiveFailures": 0,
+          "reconnectCount": 79,
+          "gapFillCount": 1,
+          "lastGapFillStartUtc": "2026-11-29T09:10:00Z",
+          "lastGapFillEndUtc": "2026-11-30T09:10:00Z",
+          "lastGapFillBars": 655,
+          "lastError": "",
+          "updatedAtUtc": "2026-11-30T09:26:05.4362821Z"
+        },
+        {
+          "streamKey": "FX-CASH-EUR-USD-IDEALPRO|TICK|ALL",
+          "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+          "symbol": "EURUSD",
+          "timeframe": "TICK",
+          "status": 3,
+          "statusReason": "Market-data heartbeat received.",
+          "brokerConnected": true,
+          "subscribed": true,
+          "lastHeartbeatUtc": "2026-11-30T09:26:57.0175762Z",
+          "lastEventTimeUtc": "2026-11-30T09:26:56Z",
+          "receiveLagMilliseconds": 1016,
+          "heartbeatTimeoutSeconds": 60,
+          "consecutiveFailures": 0,
+          "reconnectCount": 226,
+          "gapFillCount": 0,
+          "lastGapFillStartUtc": null,
+          "lastGapFillEndUtc": null,
+          "lastGapFillBars": 0,
+          "lastError": "",
+          "updatedAtUtc": "2026-11-30T09:26:57.0175762Z"
+        }
+      ],
+      "quotes": [
+        {
+          "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+          "symbol": "EURUSD",
+          "bid": 1.09212,
+          "ask": 1.09214,
+          "lastTrade": null,
+          "spread": 2e-05,
+          "bidTimeUtc": "2026-11-30T09:26:56Z",
+          "askTimeUtc": "2026-11-30T09:26:56Z",
+          "lastTradeTimeUtc": null,
+          "asOfUtc": "2026-11-30T09:26:56Z",
+          "shortAggregates": [],
+          "lateShortAggregateTrades": 0
+        }
+      ],
+      "quality": {
+        "checkpointsEnabled": true,
+        "cachedStreams": 2,
+        "pendingStreams": 2,
+        "failedStreams": 0,
+        "oldestPendingMilliseconds": 725.9489,
+        "persistedStreamUpdates": 1682,
+        "lastFlushUtc": "2026-11-30T09:26:57.0212201Z",
+        "lastFlushMilliseconds": 3.9441,
+        "acceptingEvents": true,
+        "maximumFlushMilliseconds": 2003.7036,
+        "maximumObservedPendingMilliseconds": 2816.7764
+      }
+    },
+    "guards": {
+      "id": 23540,
+      "started": "2026-11-26T18:17:15.274774+01:00",
+      "readOnly": true,
+      "tradingDisabled": true,
+      "fxDisabled": true,
+      "signalsDisabled": true,
+      "infrastructureSha256": "F881905EC797C755B62F732E7451B9F7235AE3660D24D836289140F750CAAE47",
+      "builtInfrastructureSha256": "F881905EC797C755B62F732E7451B9F7235AE3660D24D836289140F750CAAE47"
+    }
+  },
+  "control": {
+    "fromUtc": "2026-11-30T09:13:00Z",
+    "toUtc": "2026-11-30T09:18:00Z",
+    "manifestSha256": "34754CCFE6507544A13A9056E1B208FD85B217DFF17C6FF0B9435DAE48BC0067",
+    "canonicalSha256": "6b356c98d06e4b605840181c19f15f4097cf1ea187642839aefc2ce07ce8928e",
+    "featureSha256": "55D22C27369D94166E23332859365B69D75605FB2190F72436119C1AD378267E",
+    "events": 12650,
+    "completePairs": 6325,
+    "duplicates": 0,
+    "rejectedDiagnosticPairs": 0,
+    "coverageSuppressedPairs": 0,
+    "intervals": [
+      {
+        "intervalSeconds": 5,
+        "finalBars": 59,
+        "expectedFinalWindows": 59,
+        "priceFeatureReadyFrames": 34,
+        "maximumConsecutiveFeatureBars": 59
+      },
+      {
+        "intervalSeconds": 15,
+        "finalBars": 19,
+        "expectedFinalWindows": 19,
+        "priceFeatureReadyFrames": 0,
+        "maximumConsecutiveFeatureBars": 19
+      }
+    ],
+    "prices": {
+      "count": 12650,
+      "min": 1.09205,
+      "max": 1.09255,
+      "belowHalf": 0,
+      "from": "2026-11-30T09:13:00Z",
+      "to": "2026-11-30T09:18:00Z",
+      "note": "Event and receive cutoff applied; diagnostic numeric inspection, not independent broker-price validation. No source rows changed."
+    },
+    "settledFiles": {
+      "capturedUtc": "2026-11-30T09:20:30.488399+00:00",
+      "frozenFiles": 100,
+      "currentRangeFiles": 100,
+      "sameFileHashes": true,
+      "currentManifestSha256": "252F359FBB087A7EF6D155665CF7F25C0A6910515AA7D5334DD9CD1FE68B5ED3"
+    }
+  },
+  "ruleTimeCorrection": {
+    "rootCause": "ConfigurationBinder Local DateTime compared directly with UTC quote time in dataset review. Seven records loaded; decimal scientific notation was not the cause. Replay contract already normalized rule times.",
+    "sameConfig": true,
+    "sameCanonicalContent": true,
+    "unavailablePairsBefore": 6325,
+    "unavailablePairsAfter": 0,
+    "oldReportPreserved": true,
+    "sourceTimestampsChanged": false
+  },
+  "rules": {
+    "passed": true,
+    "observedUtc": "2026-11-30T09:12:31.6701975Z",
+    "verifiedAtUtc": "2026-11-30T09:12:31.203822Z",
+    "maximumAgeHours": 24,
+    "historicalObservations": 7,
+    "scope": "Contract and market-rule observations plus independently reviewed size limits; no order, account, margin, fill or odd-lot execution proof."
+  },
+  "clock": {
+    "sampleLocal": "2026-11-30 10:12 Europe/Zagreb",
+    "ntpOffsetMilliseconds": [
+      6.5653,
+      4.5336,
+      2.7106
+    ],
+    "leapIndicator": 0,
+    "settingsChanged": false
+  },
+  "latency": {
+    "tickWindows": 4,
+    "events": 9988,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 0,
+    "maxPipelineMs": 32.2437,
+    "maxQueueMonotonicMs": 33.7939,
+    "maxFlushMs": 2906.656,
+    "maxEnqueueToDurableMs": 8513.0928,
+    "storageFailures": 0,
+    "localLatencyThresholdsMet": false,
+    "minimum60TickWindowsPresent": false
+  },
+  "operationalCounts": {
+    "Trades": 0,
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "NumericalModelRecords": 0
+  },
+  "tests": {
+    "passed": 859,
+    "failed": 0,
+    "skipped": 0,
+    "ibkrPublishAndGuardsPassed": true,
+    "newCodeDeployedToCollector": false
+  },
+  "plan": {
+    "v1Sha256": "5A4CEFD00727F102DCF9EC2D8014A2089B714C2CC8FAC5F3DA1B4DCB9D1CCEA9",
+    "v2Sha256": "C9F25272147AA0CCD24D80B3AD484D7D3DEA426AFB6233519149B19C3D738EFB",
+    "v3Sha256": "A2534837EF271DD2E6AEAECB83CEEF5720C130669DE4224D149774E4323D7625",
+    "v3": {
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "strategyId": "eurusd-patterns",
+      "reservedUtc": "2026-11-30T09:14:01.841320Z",
+      "trainingFromUtc": "2026-12-01T08:00:00Z",
+      "validationFromUtc": "2026-12-03T08:00:00Z",
+      "holdoutFromUtc": "2026-12-04T08:00:00Z",
+      "holdoutToUtc": "2026-12-05T08:00:00Z",
+      "boundaryBufferSeconds": 120
+    },
+    "configValidated": true,
+    "minimumsUnchanged": true,
+    "oldHoldoutOutcomesRead": false,
+    "reason": "Prior training collection failed; reserve a wholly future round before outcomes. Today is diagnostic only."
+  },
+  "userOperatingAgreement": {
+    "autoLogoutLocal": "23:45",
+    "userWillManuallyLoginWithinMinutes": true,
+    "agentChangedTwsSettings": false,
+    "requiresFreshQuoteVerificationAfterLogin": true
+  },
+  "nextCheckLocal": "2026-12-01 08:30 Europe/Zagreb; refresh rules before 09:00; full-day audit after 17:00",
+  "limitations": [
+    "Five minutes do not establish representative daily or multi-day acceptance.",
+    "Storage durability tail remains above prior N3 threshold.",
+    "Origin of day25 near-zero quotes remains unresolved; no recurrence in this sample.",
+    "Rules availability counters from older unnormalized dataset reviews require recomputation before acceptance.",
+    "No strategy returns, model approval or paper execution tested."
+  ],
+  "artifacts": {
+    "snapshot.log": {
+      "localPath": "TestResults/n5-resume-20261130/snapshot.log",
+      "sha256": "4A13E205522E2BF5DA37CBF377C7D3DB3C245FB7398456F1CF38E9DC9B1E40D8"
+    },
+    "audit-control.json": {
+      "localPath": "TestResults/n5-resume-20261130/audit-control.json",
+      "sha256": "A00BACE0FC669E239C297772556FC93F2838ED89D55DFB4FEF8246BB39E2CFB5"
+    },
+    "review-control.json": {
+      "localPath": "TestResults/n5-resume-20261130/review-control.json",
+      "sha256": "651BE61920A9B13A9171F732A2CCCEA02A0AAB32DFC980CF0E55F711A305B038"
+    },
+    "review-control-utc.json": {
+      "localPath": "TestResults/n5-resume-20261130/review-control-utc.json",
+      "sha256": "174671CDA34DE192E0AD7E3E339B328F3EE18918306813F0E50B1DA2EE4A4F41"
+    },
+    "prices-control.json": {
+      "localPath": "TestResults/n5-resume-20261130/prices-control.json",
+      "sha256": "68DF955BFA80352C86034CDA3B6F0197CEEF28FA2C2B89A2BDC9D4DA7A676041"
+    },
+    "coverage-control.json": {
+      "localPath": "TestResults/n5-resume-20261130/coverage-control.json",
+      "sha256": "75345383C73D7ABC894C60497BAED745E0D4C4E203B708BCC37BDD65BF25067A"
+    },
+    "settled-manifest-check.json": {
+      "localPath": "TestResults/n5-resume-20261130/settled-manifest-check.json",
+      "sha256": "A18D1C25B0464AAD8041C0C840A788FD91D5B6F65EDBA25068808264A8DED086"
+    },
+    "latency-control.json": {
+      "localPath": "TestResults/n5-resume-20261130/latency-control.json",
+      "sha256": "968A6D6EC654668A83705FAC26E1DDD4E2B90CF28A62787C23DEBDCACA1F60D3"
+    },
+    "connection-events.json": {
+      "localPath": "TestResults/n5-resume-20261130/connection-events.json",
+      "sha256": "AE2C5A60F75FBCFDF4D3970FE4323108CE21D1CC7CA077974F2D15EBC2270CDE"
+    },
+    "bound-rule-diagnostic.log": {
+      "localPath": "TestResults/n5-resume-20261130/bound-rule-diagnostic.log",
+      "sha256": "10D1808E83BE78A2A1146CB6C0A803957C73544EDA25BCFD635D14A713E372D4"
+    },
+    "rules-evidence.json": {
+      "localPath": "TestResults/n5-resume-20261130/rules-evidence.json",
+      "sha256": "F02ED6B2FBB5D96B611219D1A84CE6A43ACBF37A7A1296E134E074DE6ED137C0"
+    },
+    "research-v3-100.json": {
+      "localPath": "TestResults/n5-resume-20261130/research-v3-100.json",
+      "sha256": "F15CC9A326410C831018489954EF31FFDDDD323C112ECC213BAAC6F822B7C1F0"
+    },
+    "plan-validation.log": {
+      "localPath": "TestResults/n5-resume-20261130/plan-validation.log",
+      "sha256": "C73BB4F33D34849E5136EC3D9759EFE070FDC41991A27E3B2843DF5161245F8A"
+    },
+    "rules-utc.trx": {
+      "localPath": "TestResults/n5-resume-20261130/rules-utc.trx",
+      "sha256": "5525FF69213B1FD2A8A0CCB71A5B08CFA7A65E2B1118633991F1C5962233D5B3"
+    },
+    "ibkr-guard.log": {
+      "localPath": "TestResults/n5-resume-20261130/ibkr-guard.log",
+      "sha256": "5BEC036455FBD217BA5638DDAE31CD2A3615D8D142DA16FC18BFF8CF8FC46E5E"
+    },
+    "current-final.json": {
+      "localPath": "TestResults/n5-resume-20261130/current-final.json",
+      "sha256": "B234E861A827BBE5A063499AAA24F862F1A93F4A7FDBB160E5438E1C5A0FEFA9"
+    },
+    "guards.json": {
+      "localPath": "TestResults/n5-resume-20261130/guards.json",
+      "sha256": "0E754A2616CE7089C0836695DACA214CB86E75ABDE20C161EE9998CAC88F3346"
+    },
+    "operational-counts-control.json": {
+      "localPath": "TestResults/n5-resume-20261130/operational-counts-control.json",
+      "sha256": "F242DC3DFC870B31C2DCCB80A99201CE0EA18D32ED777CC9CA8E32520598A3F4"
+    }
+  }
+}
