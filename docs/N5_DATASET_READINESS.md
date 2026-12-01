@@ -1,6 +1,6 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
-30.11.2026. **N5 je u tijeku.** Najnoviji nastavak i otvoreni problemi opisani su na kraju dokumenta. Implementirana je dodatna offline provjera i priprema istraživačkog skupa. Buduće reprezentativne sesije i završni uzorak još ne postoje; prolaz tehničkih testova nije završetak N5. Kolektor ostaje AnalysisOnly/read-only, bez naloga i model approvala. SPY i postojeći FX put ostaju sačuvani.
+1.12.2026. **N5 je u tijeku.** Najnoviji nastavak i otvoreni problemi opisani su na kraju dokumenta. Implementirana je dodatna offline provjera i priprema istraživačkog skupa. Buduće reprezentativne sesije i završni uzorak još ne postoje; prolaz tehničkih testova nije završetak N5. Kolektor ostaje AnalysisOnly/read-only, bez naloga i model approvala. SPY i postojeći FX put ostaju sačuvani.
 
 ## Razvojni podaci i dokazi
 
@@ -324,3 +324,35 @@ Ponovljeni pregled **iste konfiguracije i istih kanonskih podataka** daje **0 pa
 Četiri log prozora unutar kontrolnog raspona obuhvaćaju 9.988 događaja: bez processing/storage grešaka, negativnih queue clock delta ili source age >2 s. Pipeline max **32,24 ms**, queue max **33,79 ms**; dataset flush max **2.906,66 ms**, enqueue → durable max **8.513,09 ms**. Posljednja mjera prelazi raniji prag 7.500 ms, a uzorak je kraći od potrebnih 60 minuta. **N3 nije proglašen riješenim**, niti pet minuta zamjenjuje dnevni ili višednevni N5 prihvat. Aktivni kolektor nije restartan ili nadograđen tijekom ove offline izmjene; ostaje na testiranoj verziji `516abf1`.
 
 **859/859 Release testova** i obvezni IBKR publish/guardovi prolaze. [Dokaz nastavka](evidence/n5-resume-2026-11-30.json) i [novo opažanje pravila](evidence/n5-rules-2026-11-30.json) sačuvani su uz hashove kontrolnih artefakata. Nema naloga ili model approvala; N5 ostaje otvoren do prihvata budućih sesija i preostalih uvjeta.
+
+
+## Jutarnja sesija — 1.12.2026.
+
+Isti kolektor PID 23540, runtime `516abf1`, prima EUR/USD bez restarta ili promjene postavki. U 09:26:02 Zagreb bid/ask je **1,09120 / 1,09122**; aktivne su sve četiri zabrane naloga, a Trades, OrderRecords, ExecutionRecords i NumericalModelRecords ostaju prazni. Offline alati koriste provjereni commit `9586297`; produkcijski kod nije mijenjan u ovoj provjeri.
+
+Nova read-only proba uspjela je **09:21:17 Zagreb**, prije isteka jučerašnjih pravila u 10:12. Osmo opažanje dodano je u novu lokalnu konfiguraciju `TestResults/n5-morning-20261201/research-v3-100.json`; prethodnih sedam i sve ostale postavke uspoređene su i ostaju nepromijenjene. `VerifiedAtUtc=2026-12-01T08:21:07.6129837Z`, `ObservedUtc=2026-12-01T08:21:17.1207477Z`; valjanost najdulje do **2.12. u 09:21:07 Zagreb**. [Službena tablica veličina](https://gdcdyn.interactivebrokers.com/en/trading/forexOrderSize.php) ponovno je pregledana. Ovo ne potvrđuje marginu, provizije ili izvršenje. Sat u 09:20 daje **+34,72 / +42,31 / +34,40 ms**, Leap Indicator=0, posljednju uspješnu sinkronizaciju 08:48:39; postavke sata nisu mijenjane.
+
+### Početak prvog trening dana
+
+Zamrznut je cijeli fiksni početak **09:00–09:20 Zagreb**, bez odabiranja povoljnih pododsječaka: 376 datoteka / 46.074 manifest redaka; nakon oba vremenska cutoffa **45.910 događaja, 22.955 potpunih parova**. Naknadna usporedba potvrđuje iste datoteke i hashove u izvornom manifestu. Nema duplikata, odbijenih dijagnostičkih parova, coverage prekida ili potisnutih parova.
+
+- 5s: **239/239** zdravih finalnih barova, **214** zagrijanih frameova i niz od 239 barova.
+- 15s: **79/79** barova, 54 zagrijana framea.
+- 20 opaženih minuta, cijene **1,09095–1,09155**, prosječan quote-weighted spread **0,1391 pipa**, maksimum 0,4 pipa.
+- Svi parovi imaju tada dostupna pravila, nema stale parova. Četiri razmaka između callbackova prelaze prag razmaka pregleda (najveći 3,3502 s); to nije kašnjenje starosti kotacije niti nedostajući 5s bar.
+
+Ovo još nije prihvat cijelog dana. Nakon 17:00 treba snimiti i provjeriti puni prozor 09–17 prema istim pragovima ≥360 opaženih minuta i ≥95% finalnih zdravih 5s barova. Rezervacija v3 i njezin hash ostaju nepromijenjeni: trening 1./2.12., validacija 3.12., holdout 4.12. Nema novih strateških ishoda, labela, treninga ili pregleda završnog holdouta.
+
+### Noć i kašnjenja
+
+Noćni razvojni raspon **30.11. 23:00 → 1.12. 09:00 Zagreb**, prije početka v3 treninga, zamrznut je u 9.819 datoteka / 408.821 manifest redaka. Audit obrađuje **408.493 događaja**, 204.246 potpunih parova i jedan odbijeni stale dijagnostički zapis bez druge strane; pet parova potiskuje coverage. Čuva svih **13 zapisa prekida** (faze, ne 13 neovisnih incidenata). Dobiveno je 6.337/7.019 finalnih 5s barova (**90,28%**) i 4.240 zagrijanih frameova. To nije prihvaćena dnevna sesija i sirovi ulaz nije odobren za izvršni replay. Ako se kasnije koristi razvojno, treba postojeći izričiti `fx-derive` s potpunom evidencijom izuzetaka i prekida.
+
+IBKR log potvrđuje 1100→1102 u **23:25:41–23:29:32** i **06:27:49–06:30:34**. Kolektor je sam nastavio primanje nakon potvrđenog povratka veze. Prvi coverage interval počinje 23:15 zbog prethodne zatvorene FX sesije i traje do 23:29:33; nije dokaz da je brokerski incident započeo u 23:15. Evidentirani su i noćni heartbeat timeouti. Iz ovih zapisa nije potvrđena odjava/prijava točno u 23:45 niti samostalna TWS autentikacija.
+
+Noćnih 559 log prozora bilježi **87 događaja starijih od 2 s pri primitku**. Najstariji je 13,425 s pri obnovi pretplate oko 23:53; čekanje u našem redu samo 0,079 ms, obrada 64,65 ms. Skup oko 06:02 ima 24 takva događaja, najstariji 5,100 s, red 0,112 ms i obradu 0,108 ms. Još 60 je neposredno prije prekida u 06:27, najviše 2,014 s. Razlika brokerovo vrijeme → primitak uključuje izvor, prijenos i SDK; ovi logovi ne određuju njihov pojedinačni doprinos. Nema zabilježenog dispatch batcha preko 250 ms u tom rasponu. Ne ispravljaju se izvorna vremena i ne slabe stale zaštite.
+
+Jutarnjih 20 log prozora ima 46.566 događaja, bez processing/storage grešaka i bez source age >2 s; log prozori nisu isti cutoff kao sirovi audit pa se brojevi događaja razlikuju. Pipeline max **38,67 ms**, red max **41,59 ms**, dataset flush max **3,610 s**, enqueue → durable max **9,713 s**. Noću su flush/durable maksimumi **4,407 / 10,541 s**. Najsporiji noćni flush ima manifest read 517,76 ms, Parquet serialize 22,93 ms i manifest write 3.021,88 ms. Time je potvrđen zaseban trošak manifesta, ne objašnjenje svih SQLite čekanja.
+
+SQLite istodobno ima 278 sporih operacija/faza: 207 commitova (max **2,049 s**), 18 SELECT-a (max **4,137 s**) i 53 ostale faze (max 1,409 s). Nisu mijenjani disk, napajanje, SQLite ili aktivni manifest tijekom ove provjere. **N3 ostaje otvoren**; nema zaključka da je kašnjenje uklonjeno ili da su svi incidenti istog uzroka.
+
+Postojeći snapshot integritet, kontinuirani jutarnji/noćni audit, strogi jutarnji pregled i validacija plana/konfiguracije prolaze. Produkcijski kod nije mijenjan pa 859 testova nije nepotrebno ponovno pokretano; to je rezultat prethodnog commita, ne novog testa. [Strukturirani dokaz](evidence/n5-morning-2026-12-01.json) sadrži hashove lokalnih artefakata, a [nova pravila](evidence/n5-rules-2026-12-01.json) stvarna vremena opažanja. Slijedi puni dnevni prihvat nakon 17:00; sutra oko **08:30** obnova pravila prije nove dnevne sesije.
