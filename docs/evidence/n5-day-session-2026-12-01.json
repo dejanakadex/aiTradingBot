@@ -1,0 +1,526 @@
+{
+  "date": "2026-12-01",
+  "n5Complete": false,
+  "canSendOrders": false,
+  "codeCommit": "d316615ccd6fbfd170f076cd54d6f1485ea31325",
+  "runtimeCommit": "516abf1aec98e915491f920a4bd5c13a6c940656",
+  "collectorRestarted": false,
+  "runtimeChanged": false,
+  "guards": {
+    "Id": 23540,
+    "ReadOnly": true,
+    "TradingDisabled": true,
+    "FxDisabled": true,
+    "SignalsDisabled": true
+  },
+  "status": {
+    "capturedUtc": "2026-12-01T19:04:05.921238+00:00",
+    "collection": [
+      {
+        "streamKey": "FX-CASH-EUR-USD-IDEALPRO|BAR|1M",
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "symbol": "EURUSD",
+        "timeframe": "1m",
+        "status": 3,
+        "statusReason": "Market-data heartbeat received.",
+        "brokerConnected": true,
+        "subscribed": true,
+        "lastHeartbeatUtc": "2026-12-01T19:04:05.2635774Z",
+        "lastEventTimeUtc": "2026-12-01T19:03:00Z",
+        "receiveLagMilliseconds": 65263,
+        "heartbeatTimeoutSeconds": 150,
+        "consecutiveFailures": 0,
+        "reconnectCount": 85,
+        "gapFillCount": 5,
+        "lastGapFillStartUtc": "2026-12-01T17:51:00Z",
+        "lastGapFillEndUtc": "2026-12-01T17:52:00Z",
+        "lastGapFillBars": 1,
+        "lastError": "",
+        "updatedAtUtc": "2026-12-01T19:04:05.2635774Z"
+      },
+      {
+        "streamKey": "FX-CASH-EUR-USD-IDEALPRO|TICK|ALL",
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "symbol": "EURUSD",
+        "timeframe": "TICK",
+        "status": 3,
+        "statusReason": "Market-data heartbeat received.",
+        "brokerConnected": true,
+        "subscribed": true,
+        "lastHeartbeatUtc": "2026-12-01T19:04:05.6069996Z",
+        "lastEventTimeUtc": "2026-12-01T19:04:05Z",
+        "receiveLagMilliseconds": 606,
+        "heartbeatTimeoutSeconds": 60,
+        "consecutiveFailures": 0,
+        "reconnectCount": 236,
+        "gapFillCount": 0,
+        "lastGapFillStartUtc": null,
+        "lastGapFillEndUtc": null,
+        "lastGapFillBars": 0,
+        "lastError": "",
+        "updatedAtUtc": "2026-12-01T19:04:05.6069996Z"
+      }
+    ],
+    "latest": [
+      {
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "symbol": "EURUSD",
+        "bid": 1.08635,
+        "ask": 1.08637,
+        "lastTrade": null,
+        "spread": 2e-05,
+        "bidTimeUtc": "2026-12-01T19:04:05Z",
+        "askTimeUtc": "2026-12-01T19:04:05Z",
+        "lastTradeTimeUtc": null,
+        "asOfUtc": "2026-12-01T19:04:05Z",
+        "shortAggregates": [],
+        "lateShortAggregateTrades": 0
+      }
+    ],
+    "quality-persistence": {
+      "checkpointsEnabled": true,
+      "cachedStreams": 2,
+      "pendingStreams": 2,
+      "failedStreams": 0,
+      "oldestPendingMilliseconds": 895.6381,
+      "persistedStreamUpdates": 178635,
+      "lastFlushUtc": "2026-12-01T19:04:04.8389404Z",
+      "lastFlushMilliseconds": 12.9529,
+      "acceptingEvents": true,
+      "maximumFlushMilliseconds": 2289.4585,
+      "maximumObservedPendingMilliseconds": 2978.9361
+    }
+  },
+  "operationalCounts": {
+    "Trades": 0,
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "NumericalModelRecords": 0
+  },
+  "dayCoverageAcceptance": {
+    "scope": "First v3 training day coverage and structural/rule availability acceptance only; not full N5, execution readiness, ML acceptance or profitability.",
+    "fromUtc": "2026-12-01T08:00:00Z",
+    "toUtc": "2026-12-01T16:00:00Z",
+    "minimumObservedMinutes": 360,
+    "observedMinutes": 480,
+    "minimumHealthyBarFraction": 0.95,
+    "healthyBars": 5755,
+    "expectedBars": 5759,
+    "healthyBarFraction": 0.9993054349713492,
+    "passed": true,
+    "strategyOutcomesRead": false,
+    "holdoutRead": false,
+    "thresholdsChanged": false
+  },
+  "audit": {
+    "version": "fx-collection-stream-audit-v1",
+    "canSendOrders": false,
+    "n5Complete": false,
+    "canUseAsExecutionDataset": false,
+    "fromUtc": "2026-12-01T08:00:00Z",
+    "toUtc": "2026-12-01T16:00:00Z",
+    "manifestSha256": "1F59CD624A6877741A2D8A7E11DB630EDB71D2510D6A762AF6083F4C51173AB7",
+    "canonicalSha256": "33941428e00acc92d4b53e9c931297a3b88052733ecb0705c3e2c35829c7a93f",
+    "eventCount": 991518,
+    "duplicateEvents": 0,
+    "processedEvents": 991518,
+    "completeHealthyPairs": 495759,
+    "rejectedDiagnosticPairs": 0,
+    "rejectedDiagnosticEvents": 0,
+    "diagnosticExamplesTruncated": false,
+    "coverageSuppressedPairs": 0,
+    "coverage": {
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "fromUtc": "2026-12-01T08:00:00Z",
+      "toUtc": "2026-12-01T16:00:00Z",
+      "source": "Read-only TickCoverageGapRecords; fixed complete day; all overlapping interruptions retained; raw gap SHA256=4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "interruptions": []
+    },
+    "callbackSessions": 1,
+    "callbackSessionResets": 0,
+    "usableQuoteMinutes": 480,
+    "firstUsableReceivedUtc": "2026-12-01T08:00:00.3287139Z",
+    "lastUsableReceivedUtc": "2026-12-01T15:59:59.5962283Z",
+    "excludedContentSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "featureSha256": "2D7678E146A3058A2DD217A77252A31E068C3B184D04F4A3CF138FC70AC78AC1",
+    "diagnostics": {
+      "rejectedQuoteEvents": 14,
+      "lateQuotes": 0,
+      "incompleteQuotes": 0,
+      "futureQuoteEvents": 0,
+      "toleratedFutureQuoteEvents": 466,
+      "maximumFutureLeadMilliseconds": 50.2383,
+      "staleQuoteEvents": 14,
+      "resetCount": 0,
+      "windows": {
+        "5": {
+          "completed": 5755,
+          "suppressed": 2
+        },
+        "15": {
+          "completed": 1917,
+          "suppressed": 2
+        }
+      }
+    }
+  },
+  "intervals": [
+    {
+      "intervalSeconds": 5,
+      "expectedFinalWindows": 5759,
+      "windowsWithoutQuotes": 2,
+      "observedWindowsWithoutFinalBar": 2,
+      "missingBarsWithFutureQuotes": 0,
+      "missingBarsWithStaleQuotes": 2,
+      "finalBars": 5755,
+      "maximumConsecutiveFeatureBars": 512,
+      "framesWithAtLeast26Bars": 5630,
+      "priceFeatureReadyFrames": 5630,
+      "longestEmptyRun": 1
+    },
+    {
+      "intervalSeconds": 15,
+      "expectedFinalWindows": 1919,
+      "windowsWithoutQuotes": 0,
+      "observedWindowsWithoutFinalBar": 2,
+      "missingBarsWithFutureQuotes": 0,
+      "missingBarsWithStaleQuotes": 2,
+      "finalBars": 1917,
+      "maximumConsecutiveFeatureBars": 512,
+      "framesWithAtLeast26Bars": 1842,
+      "priceFeatureReadyFrames": 1842,
+      "longestEmptyRun": 0
+    }
+  ],
+  "review": [
+    {
+      "dayUtc": "2026-12-01T00:00:00Z",
+      "pairs": 495759,
+      "stalePairs": 7,
+      "rulesUnavailablePairs": 0,
+      "gapsOverMaximum": 158,
+      "maximumGapSeconds": 6.318835,
+      "spreadSumPips": 67999.3,
+      "maximumSpreadPips": 1.2,
+      "meanSpreadPips": 0.13716200815315507,
+      "spreadBuckets": [
+        495489,
+        269,
+        1,
+        0,
+        0
+      ],
+      "firstQuoteUtc": "2026-12-01T08:00:00.3287139Z",
+      "lastQuoteUtc": "2026-12-01T15:59:59.5962283Z",
+      "observedMinutes": 480,
+      "meanObservedMinuteRangePips": 1.6366666666666667
+    }
+  ],
+  "prices": {
+    "count": 991518,
+    "min": 1.08522,
+    "max": 1.09257,
+    "belowHalf": 0,
+    "from": "2026-12-01T08:00:00Z",
+    "to": "2026-12-01T16:00:00Z",
+    "note": "Event and receive cutoff applied; diagnostic numeric inspection, not independent broker-price validation. No source rows changed."
+  },
+  "snapshot": {
+    "scope": "Derived immutable quote-file subset; original entry hashes preserved. Audit/replay filter range edges. No broker or database access.",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-01T08:00:00Z",
+    "toUtc": "2026-12-01T16:00:00Z",
+    "files": 9008,
+    "manifestRows": 991842,
+    "sourceManifestSha256": "973888176AEDBB1826130D917615D8AC35A7958C23D7346B6695363B742CBD59",
+    "snapshotManifestSha256": "1F59CD624A6877741A2D8A7E11DB630EDB71D2510D6A762AF6083F4C51173AB7",
+    "canSendOrders": false
+  },
+  "settledSnapshot": {
+    "day": {
+      "frozenFiles": 9008,
+      "currentRangeFiles": 9008,
+      "sameFileHashes": true
+    },
+    "sourceManifestSha256": "590ed50edd57ffaef7334f45ebe828adce3f0548bb9b7fc7912e4bc1d5829bbb",
+    "capturedUtc": "2026-12-01T19:04:05.917047+00:00"
+  },
+  "coverage": {
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-01T08:00:00Z",
+    "toUtc": "2026-12-01T16:00:00Z",
+    "source": "Read-only TickCoverageGapRecords; fixed complete day; all overlapping interruptions retained; raw gap SHA256=4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "interruptions": []
+  },
+  "latency": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-01T08:00:00+00:00",
+    "toUtc": "2026-12-01T16:00:00+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 476,
+    "events": 990748,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 14,
+    "worstWindowPipelineP99UpperMs": 0.2322515441988787,
+    "maxPipelineMs": 55.835,
+    "worstWindowQueueP99UpperMs": 91.0867,
+    "maxQueueMonotonicMs": 91.0867,
+    "maxQualityReadMs": null,
+    "maxQualitySaveMs": null,
+    "storageWindows": 450,
+    "maxFlushMs": 4143.7669,
+    "maxEnqueueToDurableMs": 10415.2665,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": 2.4203891917496945,
+    "maxWorkingSetBytes": 614744064,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": false,
+    "minimum60TickWindowsPresent": true,
+    "processIds": [
+      23540
+    ],
+    "remainingChecks": [
+      "Gap/drop/reconnect evidence from collection status and SQLite",
+      "Explain outliers and compare equivalent market/load sessions",
+      "Source timestamp resolution and Windows clock synchronization",
+      "Feature/signal parity and repeat after restart"
+    ]
+  },
+  "latencyDetails": {
+    "lateWindows": [
+      {
+        "local": "2026-12-01 16:10:45.638",
+        "Events": 6074,
+        "ReceiveAgeOverTwoSeconds": 12,
+        "MaxReceiveMinusEventMs": 2434.0901,
+        "OldestQuoteEventUtc": "2026-12-01T15:10:15Z",
+        "OldestQuoteReceivedUtc": "2026-12-01T15:10:17.4340901Z",
+        "OldestQuoteDequeueMinusReceiptMs": 0.2233,
+        "OldestQuotePipelineMs": 0.009
+      },
+      {
+        "local": "2026-12-01 16:41:57.066",
+        "Events": 3094,
+        "ReceiveAgeOverTwoSeconds": 2,
+        "MaxReceiveMinusEventMs": 2108.9051,
+        "OldestQuoteEventUtc": "2026-12-01T15:41:24Z",
+        "OldestQuoteReceivedUtc": "2026-12-01T15:41:26.1089051Z",
+        "OldestQuoteDequeueMinusReceiptMs": 0.0473,
+        "OldestQuotePipelineMs": 0.1007
+      }
+    ],
+    "slowDispatchCount": 0,
+    "worstStorage": [
+      {
+        "local": "2026-12-01 13:26:49.108",
+        "metrics": {
+          "Version": "collection-timing-v2",
+          "ProcessId": 23540,
+          "ElapsedSeconds": 60.1470466,
+          "WrittenRows": 1317,
+          "Failures": 0,
+          "QueueDepth": 4,
+          "Flush": {
+            "Count": 9,
+            "P50UpperMs": 1493.08882421805,
+            "P95UpperMs": 4143.7669,
+            "P99UpperMs": 4143.7669,
+            "MaxMs": 4143.7669
+          },
+          "EnqueueToDurable": {
+            "Count": 1317,
+            "P50UpperMs": 5670.002325218021,
+            "P95UpperMs": 10044.754989265568,
+            "P99UpperMs": 10415.2665,
+            "MaxMs": 10415.2665
+          },
+          "Phases": {
+            "DatasetWriteGate": {
+              "Count": 9,
+              "P50UpperMs": 0.0051,
+              "P95UpperMs": 0.0051,
+              "P99UpperMs": 0.0051,
+              "MaxMs": 0.0051
+            },
+            "ManifestRead": {
+              "Count": 9,
+              "P50UpperMs": 633.2154143694484,
+              "P95UpperMs": 708.0444,
+              "P99UpperMs": 708.0444,
+              "MaxMs": 708.0444
+            },
+            "ParquetSerialize": {
+              "Count": 9,
+              "P50UpperMs": 20.48400214585479,
+              "P95UpperMs": 122.2648,
+              "P99UpperMs": 122.2648,
+              "MaxMs": 122.2648
+            },
+            "ManifestWrite": {
+              "Count": 9,
+              "P50UpperMs": 633.2154143694484,
+              "P95UpperMs": 2938.1526,
+              "P99UpperMs": 2938.1526,
+              "MaxMs": 2938.1526
+            }
+          },
+          "SlowestFlush": {
+            "AtUtc": "2026-12-01T12:26:10.8230947Z",
+            "Milliseconds": 4143.7669,
+            "Rows": 261,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0014,
+              "ManifestRead": 635.0996,
+              "ParquetSerialize": 122.2648,
+              "ManifestWrite": 2938.1526
+            }
+          }
+        }
+      }
+    ],
+    "sqlite": {
+      "count": 321,
+      "counts": {
+        "Commit": 232,
+        "Other": 73,
+        "SELECT": 16
+      },
+      "maxima": {
+        "Commit": {
+          "ms": 1984.4022,
+          "local": "2026-12-01 13:11:29.872"
+        },
+        "Other": {
+          "ms": 1252.8342,
+          "local": "2026-12-01 09:32:48.268"
+        },
+        "SELECT": {
+          "ms": 842.0031,
+          "local": "2026-12-01 11:28:14.853"
+        }
+      }
+    }
+  },
+  "rules": {
+    "passed": true,
+    "observedUtc": "2026-12-01T19:02:54.4094416Z",
+    "verifiedAtUtc": "2026-12-01T19:02:54.1340665Z",
+    "maximumAgeHours": 24,
+    "historicalObservations": 9,
+    "previousEightObservationsUnchanged": true,
+    "oldRulesStillValidAtNewObservation": true,
+    "newObservationNotUsedRetroactivelyForDay": true
+  },
+  "clock": {
+    "sampleLocal": "2026-12-01 20:03 Europe/Zagreb",
+    "ntpOffsetMs": [
+      65.2279,
+      63.6036,
+      66.2451
+    ],
+    "leapIndicator": 0,
+    "lastSuccessfulSyncLocal": "2026-12-01 17:55:04",
+    "settingsChanged": false
+  },
+  "plan": {
+    "path": "docs\\evidence\\n5-reserved-splits-v3-2026-11-30.json",
+    "sha256": "a2534837ef271dd2e6aeaecb83ceef5720c130669de4224d149774e4323d7625",
+    "changed": false,
+    "acceptedCoverageTrainingDays": [
+      "2026-12-01"
+    ],
+    "remainingTrainingDay": "2026-12-02",
+    "validationDay": "2026-12-03",
+    "holdoutDay": "2026-12-04"
+  },
+  "verification": {
+    "sourceCodeChanged": false,
+    "fullLocalSuiteRerun": false,
+    "lastCodeSuitePassed": 859,
+    "dayStreamAuditPassed": true,
+    "strictDatasetReviewPassed": true,
+    "sourceFileHashesPassed": true,
+    "settledManifestMatches": true,
+    "planAndConfigValidationPassed": true
+  },
+  "limitations": [
+    "N3 storage tail remains above thresholds; coverage pass does not close latency acceptance.",
+    "Seven stale pairs retained; standard quote/feature/execution guards still apply.",
+    "Maximum consecutive count 512 is the configured retention ceiling.",
+    "No strategy result, label generation, model training, approval or order execution.",
+    "Remaining representative sessions and actual label membership/purging must pass before N5 can close."
+  ],
+  "nextCheckLocal": "2026-12-02 after 17:00; refresh rules before 20:02:54 Europe/Zagreb.",
+  "artifacts": {
+    "audit.json": {
+      "path": "TestResults\\n5-day-20261201\\audit.json",
+      "sha256": "2b83518a510de381209b9cc16652337cac65d6df7979f25b2fc198f758eb80d9"
+    },
+    "review.json": {
+      "path": "TestResults\\n5-day-20261201\\review.json",
+      "sha256": "32c8d30baa9927732f7767bd565fe823b9b0d816a3c9642b2b85ce5bb7e8568b"
+    },
+    "coverage.json": {
+      "path": "TestResults\\n5-day-20261201\\coverage.json",
+      "sha256": "c2ce707442fdc42d87ad8efa0280bc3139bb05c0745a181fa7c955ea1d6df862"
+    },
+    "recorded-gaps.json": {
+      "path": "TestResults\\n5-day-20261201\\recorded-gaps.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "latency.json": {
+      "path": "TestResults\\n5-day-20261201\\latency.json",
+      "sha256": "39882c28d6484f0c7d28049e90976cf74401c425daca8fea3432883e1d26ab92"
+    },
+    "latency-details.json": {
+      "path": "TestResults\\n5-day-20261201\\latency-details.json",
+      "sha256": "e8910fe73b967b614611d5ba0773b1670220a3cc680681fcf127acdb3666a313"
+    },
+    "sqlite-slow-summary.json": {
+      "path": "TestResults\\n5-day-20261201\\sqlite-slow-summary.json",
+      "sha256": "a0f9ef56bb2c74823fd20215bea1be367328b72cb6ffdd492f4142dd7e74411e"
+    },
+    "connection-events.json": {
+      "path": "TestResults\\n5-day-20261201\\connection-events.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "rules-evidence.json": {
+      "path": "TestResults\\n5-day-20261201\\rules-evidence.json",
+      "sha256": "b160c8ca6ae9c25bb8aa7820a3c0dd12835b15cbed6d15718ca036c00ef78421"
+    },
+    "research-v3-100.json": {
+      "path": "TestResults\\n5-day-20261201\\research-v3-100.json",
+      "sha256": "977e91481bc02a3c30e5ce955c02be53496247d06b8f2dd9658aabd8c359b959"
+    },
+    "prices.json": {
+      "path": "TestResults\\n5-day-20261201\\prices.json",
+      "sha256": "ca282d1ab6a948ca482a773aea1622c16b6bc559785ac945e071c7cdad10ee7f"
+    },
+    "settled-manifest-check.json": {
+      "path": "TestResults\\n5-day-20261201\\settled-manifest-check.json",
+      "sha256": "d8f8f6af20e3cc26068675aae8a0d996d0cc1b6f5a15d303d8681add44096c62"
+    },
+    "status-final.json": {
+      "path": "TestResults\\n5-day-20261201\\status-final.json",
+      "sha256": "aaedb63a3f648dcff9f201b6a19c7d04ffa63f247c434af31e22d33111e146fb"
+    },
+    "guards.json": {
+      "path": "TestResults\\n5-day-20261201\\guards.json",
+      "sha256": "1957a59ac990b1ce7d4604f4caf59a6229265c0df621bb74b12ae3c84db2ea78"
+    },
+    "operational-counts.json": {
+      "path": "TestResults\\n5-day-20261201\\operational-counts.json",
+      "sha256": "f242dc3dfc870b31c2dccb80a99201ce0ea18d32ed777cc9ca8e32520598a3f4"
+    }
+  }
+}

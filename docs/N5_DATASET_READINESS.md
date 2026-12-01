@@ -356,3 +356,37 @@ Jutarnjih 20 log prozora ima 46.566 događaja, bez processing/storage grešaka i
 SQLite istodobno ima 278 sporih operacija/faza: 207 commitova (max **2,049 s**), 18 SELECT-a (max **4,137 s**) i 53 ostale faze (max 1,409 s). Nisu mijenjani disk, napajanje, SQLite ili aktivni manifest tijekom ove provjere. **N3 ostaje otvoren**; nema zaključka da je kašnjenje uklonjeno ili da su svi incidenti istog uzroka.
 
 Postojeći snapshot integritet, kontinuirani jutarnji/noćni audit, strogi jutarnji pregled i validacija plana/konfiguracije prolaze. Produkcijski kod nije mijenjan pa 859 testova nije nepotrebno ponovno pokretano; to je rezultat prethodnog commita, ne novog testa. [Strukturirani dokaz](evidence/n5-morning-2026-12-01.json) sadrži hashove lokalnih artefakata, a [nova pravila](evidence/n5-rules-2026-12-01.json) stvarna vremena opažanja. Slijedi puni dnevni prihvat nakon 17:00; sutra oko **08:30** obnova pravila prije nove dnevne sesije.
+
+
+## Prvi cijeli trening dan v3 — 1.12.2026.
+
+**Fiksni dnevni prozor 09–17 Zagreb prolazi unaprijed postavljene kriterije pokrivenosti. N5 kao cjelina još nije završen.** Pragovi ≥360 opaženih minuta i ≥95% finalnih zdravih 5s barova nisu mijenjani. Rezervacija v3 ostaje identična: drugi trening dan 2.12., validacija 3.12. i holdout 4.12. Nisu pregledani strateški ishodi niti završni uzorak.
+
+Zamrznuto je svih **9.008 datoteka / 991.842 manifest redaka** za 08–16 UTC. Audit nakon event/receive cutoffa ima **991.518 događaja / 495.759 potpunih parova**, bez duplikata, nepotpunih parova, dijagnostičkih izuzetaka ili coverage prekida. Naknadna usporedba izvornog manifesta potvrđuje iste datoteke i hashove. Izvor nije prepisan, podaci nisu ručno čišćeni i nije potrebna izvedena kopija za uklanjanje dijagnostičkih orphan zapisa u ovom konkretnom dnevnom uzorku. Strogi pregled prolazi, ali time nisu potvrđeni izvršenje ili model.
+
+| Mjera | Rezultat |
+| --- | --- |
+| Opažene minute | **480** |
+| Zdravi finalni 5s barovi | **5.755 / 5.759 = 99,93%** |
+| Zagrijani 5s frameovi | **5.630** |
+| Finalni 15s barovi / zagrijani frameovi | 1.917 / 1.919; 1.842 |
+| Parovi bez tada dostupnih pravila | **0** |
+| Stale parovi | **7**, sačuvani u izvoru |
+| Raspon cijena | 1,08522–1,09257 |
+| Prosječni quote-weighted spread / maksimum | 0,1372 / 1,2 pipa |
+
+Četiri nedostajuća 5s bara čine dva prozora bez kotacija i dva s potisnutim barom zbog stale događaja. Svih 14 stale događaja odgovara sedam parova; standardni agregator ih odbija bez promjene zaštita. Auditov naziv `completeHealthyPairs` opisuje strukturu/spremljeni status, ne jamči da je svaki par dovoljno svjež za svaki kasniji consumer. Pregled dodatno provjerava stvarnu starost i zato iskazuje sedam stale parova. Najveći opaženi razmak između parova je 6,319 s; razmak nije isto što i kašnjenje pri primitku. Maksimalni niz 512 ograničen je retentionom. Audit tolerira 466 pojedinačnih događaja najviše 50,24 ms ispred lokalnog vremena, unutar već postojeće granice 250 ms; ne pomiče njihove timestampove.
+
+### Kašnjenja i otvoreni N3
+
+476 log prozora s 990.748 događaja ima nula processing/storage grešaka i 14 događaja starijih od 2 s pri primitku. Logovi i Parquet imaju različite rubove agregacije pa brojevi događaja nisu izravno jednaki. Oko **16:10** dvanaest događaja doseže 2,434 s source age, uz red 0,223 ms i obradu 0,009 ms za najstariji; oko **16:41** dva dosežu 2,109 s, red 0,047 ms i obradu 0,101 ms. To ne podupire lokalnu pipeline obradu kao uzrok tih višesekundnih starosti, ali ne razdvaja broker, mrežu i SDK prije callbacka. Nema zabilježenog dispatch batcha preko 250 ms u rasponu.
+
+Pipeline max **55,84 ms**, red max **91,09 ms**. Dataset flush max **4,144 s**, enqueue → durable max **10,415 s**. Najsporiji flush: čitanje manifesta 635,10 ms, Parquet serijalizacija 122,26 ms, zapis manifesta 2.938,15 ms; ostatak ukupnog vremena nije proizvoljno pripisan SQLiteu. Zasebna SQLite evidencija ima 321 sporiju operaciju/fazu: 232 commita (max **1,984 s**), 16 SELECT-a (max 842,00 ms), 73 ostale faze (max 1.252,83 ms). N3 ostaje otvoren; prihvat pokrivenosti dana ne zatvara zahtjev latencije.
+
+### Nastavak prikupljanja
+
+Read-only proba pravila ponovljena je **20:02:54 Zagreb**, uz ponovni pregled [službene IBKR tablice veličina](https://gdcdyn.interactivebrokers.com/en/trading/forexOrderSize.php). Deveto stvarno opažanje dodano je u `TestResults/n5-day-20261201/research-v3-100.json`; prethodnih osam i sve ostale postavke uspoređene su i ostaju nepromijenjene. `VerifiedAtUtc=2026-12-01T19:02:54.1340665Z`, `ObservedUtc=2026-12-01T19:02:54.4094416Z`; valjanost najdulje do **2.12. u 20:02:54 Zagreb**, dovoljno za sutrašnji fiksni dnevni prozor. Ovo večernje opažanje nije retroaktivno primijenjeno na današnje podatke: dnevni pregled koristi ranija tada dostupna pravila.
+
+Sat u 20:03 zaostaje **63,60–66,25 ms**, Leap Indicator=0, posljednja uspješna sinkronizacija 17:55:04; postavke nisu mijenjane. Isti kolektor PID 23540 radi na `516abf1` bez našeg restarta; sva četiri ograničenja naloga ostaju aktivna. U 20:04 prima svjež EUR/USD bid/ask 1,08635 / 1,08637. Operativna baza ima nula tradeova, naloga, executiona i numeričkih modela.
+
+Prolaze provjera hashova i potpunosti snapshota, kontinuirani audit cijelog dana, strogi quote/rules pregled te validacija plana i konfiguracije. Produkcijski kod nije mijenjan; lokalni puni paket od 859 testova pripada prethodno provjerenom kodu i nije ponovno pokretan samo zbog dokumentacije. [Dnevni dokaz](evidence/n5-day-session-2026-12-01.json) sadrži hashove artefakata, [večernja pravila](evidence/n5-rules-evening-2026-12-01.json) čuvaju stvarna vremena. Sljedeći puni pregled **2.12. nakon 17:00** i obnova pravila prije 20:02. Kolektor/TWS ostaju aktivni, uz dogovorenu ručnu prijavu nakon noćne odjave. Za završetak N5 i dalje trebaju preostale sesije te vezanje stvarnih labela, granica i purginga uz rezervaciju prije daljnje evaluacije.
