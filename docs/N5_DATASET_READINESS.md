@@ -1,6 +1,6 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
-1.12.2026. **N5 je u tijeku.** Najnoviji nastavak i otvoreni problemi opisani su na kraju dokumenta. Implementirana je dodatna offline provjera i priprema istraživačkog skupa. Buduće reprezentativne sesije i završni uzorak još ne postoje; prolaz tehničkih testova nije završetak N5. Kolektor ostaje AnalysisOnly/read-only, bez naloga i model approvala. SPY i postojeći FX put ostaju sačuvani.
+2.12.2026. **N5 je u tijeku.** Najnoviji nastavak i otvoreni problemi opisani su na kraju dokumenta. Implementirana je dodatna offline provjera i priprema istraživačkog skupa. Buduće reprezentativne sesije i završni uzorak još ne postoje; prolaz tehničkih testova nije završetak N5. Kolektor ostaje AnalysisOnly/read-only, bez naloga i model approvala. SPY i postojeći FX put ostaju sačuvani.
 
 ## Razvojni podaci i dokazi
 
@@ -390,3 +390,35 @@ Read-only proba pravila ponovljena je **20:02:54 Zagreb**, uz ponovni pregled [s
 Sat u 20:03 zaostaje **63,60–66,25 ms**, Leap Indicator=0, posljednja uspješna sinkronizacija 17:55:04; postavke nisu mijenjane. Isti kolektor PID 23540 radi na `516abf1` bez našeg restarta; sva četiri ograničenja naloga ostaju aktivna. U 20:04 prima svjež EUR/USD bid/ask 1,08635 / 1,08637. Operativna baza ima nula tradeova, naloga, executiona i numeričkih modela.
 
 Prolaze provjera hashova i potpunosti snapshota, kontinuirani audit cijelog dana, strogi quote/rules pregled te validacija plana i konfiguracije. Produkcijski kod nije mijenjan; lokalni puni paket od 859 testova pripada prethodno provjerenom kodu i nije ponovno pokretan samo zbog dokumentacije. [Dnevni dokaz](evidence/n5-day-session-2026-12-01.json) sadrži hashove artefakata, [večernja pravila](evidence/n5-rules-evening-2026-12-01.json) čuvaju stvarna vremena. Sljedeći puni pregled **2.12. nakon 17:00** i obnova pravila prije 20:02. Kolektor/TWS ostaju aktivni, uz dogovorenu ručnu prijavu nakon noćne odjave. Za završetak N5 i dalje trebaju preostale sesije te vezanje stvarnih labela, granica i purginga uz rezervaciju prije daljnje evaluacije.
+
+
+## Odbijeni drugi trening dan — 2.12.2026.
+
+**Fiksni prozor 09–17 Zagreb odbijen je i po pokrivenosti i po valjanosti cijena. Krug v3 ne može prijeći u prihvaćenu evaluaciju.** Dan 1.12. ostaje valjan razvojni dokaz; ne spaja se naknadno s odabranim povoljnim datumom. Izvorna rezervacija nije prepisana, sutrašnji prozor ne proglašava se valjanom validacijom neuspjelog trening kruga, niti je otvoren završni holdout. Novi budući krug još nije rezerviran.
+
+Zamrznuto je **2.118 datoteka / 215.012 događaja / 107.506 potpunih parova**. Naknadni manifest ima iste datoteke i hashove. SVE spremljene dnevne cijene su **0,00001–0,00073**. Odvojeni IBKR.Midpoint put u operativnoj bazi ima svih 480 minutnih barova, raspona **1,08422–1,087065**; to nije zamjena za izgubljene tickove niti sinkrona referenca svakog para. Podaci se ne popravljaju dodavanjem pretpostavljene konstante.
+
+Coverage sadrži **2.801 zapis**, od toga **1.389 intervala neispravnog FX BidAsk callbacka**. Broj zapisa nije broj neovisnih brokerskih incidenata. Nulte, negativne i crossed callbackove postojeća zaštita odbija prije objave obiju strana; zatim slijedi ponovna pretplata. Pozitivne cijene blizu nule prolaze postojeću strukturnu provjeru — to je otvoren nedostatak prepoznavanja cjenovne anomalije, ne dokaz ispravnog feeda. Audit zato može označiti par/bar strukturno zdravim iako nije tržišno valjan. Nije uvedena proizvoljna fiksna donja granica cijene.
+
+Audit: **150** minuta s uporabljivim parovima, **1.411/5.759 (24,50%)** strukturno zdravih finalnih 5s barova, 1.046 zagrijanih frameova, 44 callback sesije, 44 coverage-potisnuta para. Čak i bez nevaljanih cijena ne prolazi ≥360 minuta i ≥95% barova. Budući da već svi spremljeni dnevni tickovi imaju pogrešnu razinu cijene, nema smisla čistiti pojedine redove i zvati ostatak prihvaćenim izvršnim skupom. Sirovi podaci i coverage ostaju netaknuti.
+
+### Što je utvrđeno o uzroku
+
+- Prvi evidentirani neispravni callback danas je oko **06:05:36 Zagreb**, posljednji **18:51:43**. Za posljednji SDK ulaz bid/ask je **−0,00238 / −0,00237**.
+- Logger čuva izvorne `double` argumente `tickByTickBidAsk` prije SQLitea/Parqueta. Pregledani adapter ne oduzima referentnu cijenu. Pinned SDK tekstualno čita invariant double; protobuf dekoder izravno preslikava PriceBid/PriceAsk. Runtime DLL hash odgovara službenom spremljenom 10.49.02 artefaktu. To sužava problem, ali bez tadašnjeg raw/protobuf zapisa ne dokazuje točan kvar u TWS-u, SDK-u ili feedu.
+- TWS proces 25436 pokrenut je **1.12. u 23:46:35**, kolektor PID 23540 ostao je isti od 26.11. Log danas ima 1100→1102 u **18:52:17–18:52:32**, nakon čega su potvrđene normalne kotacije. Korelacija s oporavkom nije dokaz uzroka. Pitanje o korisnikovim današnjim TWS radnjama ostalo je bez odgovora pri spremanju ovog checkpointa.
+- Prvi puni kontrolni sat nakon oporavka **18:53–19:53 Zagreb** ima **31.944 para**, cijene **1,08369–1,08439**, 60 minuta, **714/719** zdravih 5s barova i 565 zagrijanih frameova, bez coverage prekida. To je razvojna dijagnostika, ne zamjenski trening dan.
+
+Dodana je [samostalna SDK proba](../scripts/FxFeedProbe/README.md), bez bota, baze ili naloga. Koristi papirni port 7497 i zaseban client 98, 30 sekundi istodobnog L1/BidAsk opažanja, izvorne protobuf cijene i njihov decoded callback. Čuva ograničen broj uzoraka i numeričke kodove grešaka, bez podataka računa. Ne prepisuje postojeći izvještaj; build koristi postojeću obveznu checksum-provjerenu IBKR ovisnost. CI je samo gradi, ne otvara brokersku vezu.
+
+Stvarno pokretanje novog alata u **20:03:38–20:04:08 Zagreb** na server version 225 i SDK 10.49.2.0 primilo je **186 tickova, 186 protobuf poruka i 35 L1 cijena**. Sve zadržane protobuf cijene točno odgovaraju decoded callbackovima; oba feeda imaju raspon **1,08346–1,08353**. Prva lokalna proba neposredno prije toga dala je isti zaključak. **Normalan uzorak nakon oporavka ne objašnjava ranije neispravne poruke.** Pri ponavljanju treba probu pokrenuti prije restarta, usporediti isti EUR.USD ugovor u TWS Time & Sales i sačuvati dokaze za eventualni IBKR ticket. Službeni [IBKR opis tick-by-tick podataka](https://www.interactivebrokers.com/docs/tws-api/doc/md/live-ticks) upućuje na Time & Sales.
+
+### Preostalo i operativni status
+
+137 dnevnih log prozora nema processing/storage grešaka, ali dataset flush max je **5,867 s**, durable max **14,170 s**. SQLite commit max 1,554 s; N3 ostaje otvoren. Kontrolni sat nakon oporavka također ima durable max 10,984 s. Mala latencija obrade sama ne potvrđuje cijene.
+
+Pravila su obnovljena **19:55:08 Zagreb**, prije isteka prethodnih: deseto opažanje, prethodnih devet i sve ostale postavke nepromijenjene. Nova lokalna konfiguracija je `TestResults/n5-day-20261202/research-v3-100.json`; valjanost najdulje do **3.12. u 19:55:08 Zagreb**. [Službena tablica veličina](https://gdcdyn.interactivebrokers.com/en/trading/forexOrderSize.php) ponovno je pregledana. Sat u 19:55 zaostaje 31,06–35,53 ms, Leap Indicator=0; postavke nisu mijenjane. Sve četiri zabrane naloga ostaju aktivne, operativna baza ima nula tradeova/naloga/executiona/modela. Kolektor nije restartan ili nadograđen.
+
+Novi dijagnostički projekt gradi se bez upozorenja i provjeren je stvarnom read-only probom; produkcijski runtime nije mijenjan. Snapshot integritet, audit, usporedba s odvojenim minutnim putem i kontrolni sat provedeni su bez treniranja ili odobravanja modela. [Strukturirani dokaz](evidence/n5-rejected-day-2026-12-02.json) sadrži hashove lokalnih artefakata; [nova pravila](evidence/n5-rules-2026-12-02.json) čuvaju stvarna vremena.
+
+**Sljedeći prioritet prije novog prihvatnog kruga:** ponovljiva dijagnostika pri anomaliji te per-instrument usporedba neovisnih feedova i jasno operativno upozorenje. Ta automatska usporedba/obavijest još NIJE implementirana ovim alatom. Tek nakon provjere zaštite rezervirati potpuno novi budući krug. Prikupljanje može nastaviti za dijagnostiku; ne proglašavati sutrašnji dan uspješnom validacijom v3 niti obećavati završetak N5 po starom kalendaru.

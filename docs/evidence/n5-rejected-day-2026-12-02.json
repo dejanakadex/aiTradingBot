@@ -1,0 +1,580 @@
+{
+  "date": "2026-12-02",
+  "n5Complete": false,
+  "canSendOrders": false,
+  "baseCommit": "d3d98941c8c7b118db85e4109a23deb3bb0d09a7",
+  "runtimeCommit": "516abf1aec98e915491f920a4bd5c13a6c940656",
+  "collectorRestarted": false,
+  "runtimeChanged": false,
+  "guards": {
+    "Id": 23540,
+    "ReadOnly": true,
+    "TradingDisabled": true,
+    "FxDisabled": true,
+    "SignalsDisabled": true
+  },
+  "operationalCounts": {
+    "Trades": 0,
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "NumericalModelRecords": 0
+  },
+  "dayAcceptance": {
+    "passed": false,
+    "minimumMinutes": 360,
+    "actualUsableMinutes": 150,
+    "minimumHealthyBarFraction": 0.95,
+    "actualHealthyBarFraction": 0.24500781385657233,
+    "priceValidityFailed": true,
+    "allSavedPricesNearZero": true,
+    "thresholdsChanged": false,
+    "note": "Structural healthy pairs/bars are NOT economically valid prices. Entire day rejected; no price offset correction or replacement from minute bars."
+  },
+  "audit": {
+    "fromUtc": "2026-12-02T08:00:00Z",
+    "toUtc": "2026-12-02T16:00:00Z",
+    "manifestSha256": "47FBF597CA2400EA43FAF4A47B3AE0D555A93C3C7F018C8E6DA32DBA1A28EB1A",
+    "canonicalSha256": "4e8d6f6972b5947175382d5b8e3545f3b37122b1715cb89e7ff70823770e2170",
+    "featureSha256": "F5591996E65E8859D56B8686E0AE8082C0779083AA034430CF45A06101C1ED7C",
+    "eventCount": 215012,
+    "completeHealthyPairs": 107506,
+    "duplicateEvents": 0,
+    "rejectedDiagnosticPairs": 0,
+    "coverageSuppressedPairs": 44,
+    "usableQuoteMinutes": 150,
+    "callbackSessions": 44,
+    "diagnostics": {
+      "rejectedQuoteEvents": 0,
+      "lateQuotes": 0,
+      "incompleteQuotes": 0,
+      "futureQuoteEvents": 0,
+      "toleratedFutureQuoteEvents": 732,
+      "maximumFutureLeadMilliseconds": 97.5834,
+      "staleQuoteEvents": 0,
+      "resetCount": 2886,
+      "windows": {
+        "5": {
+          "completed": 1411,
+          "suppressed": 0
+        },
+        "15": {
+          "completed": 468,
+          "suppressed": 0
+        }
+      }
+    },
+    "intervals": [
+      {
+        "intervalSeconds": 5,
+        "expectedFinalWindows": 5759,
+        "windowsWithoutQuotes": 4291,
+        "observedWindowsWithoutFinalBar": 57,
+        "missingBarsWithFutureQuotes": 0,
+        "missingBarsWithStaleQuotes": 0,
+        "finalBars": 1411,
+        "maximumConsecutiveFeatureBars": 512,
+        "framesWithAtLeast26Bars": 1046,
+        "priceFeatureReadyFrames": 1046,
+        "longestEmptyRun": 1934
+      },
+      {
+        "intervalSeconds": 15,
+        "expectedFinalWindows": 1919,
+        "windowsWithoutQuotes": 1401,
+        "observedWindowsWithoutFinalBar": 50,
+        "missingBarsWithFutureQuotes": 0,
+        "missingBarsWithStaleQuotes": 0,
+        "finalBars": 468,
+        "maximumConsecutiveFeatureBars": 229,
+        "framesWithAtLeast26Bars": 248,
+        "priceFeatureReadyFrames": 248,
+        "longestEmptyRun": 644
+      }
+    ]
+  },
+  "prices": {
+    "count": 215012,
+    "min": 1e-05,
+    "max": 0.00073,
+    "belowHalf": 215012,
+    "from": "2026-12-02T08:00:00Z",
+    "to": "2026-12-02T16:00:00Z",
+    "note": "Event and receive cutoff applied; diagnostic numeric inspection, not independent broker-price validation. No source rows changed."
+  },
+  "snapshot": {
+    "scope": "Derived immutable quote-file subset; original entry hashes preserved. Audit/replay filter range edges. No broker or database access.",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-02T08:00:00Z",
+    "toUtc": "2026-12-02T16:00:00Z",
+    "files": 2118,
+    "manifestRows": 215012,
+    "sourceManifestSha256": "5481384DCC63487E2B019E4ADF48581F595633EBCE56085DA63E34C8CBF5FD07",
+    "snapshotManifestSha256": "47FBF597CA2400EA43FAF4A47B3AE0D555A93C3C7F018C8E6DA32DBA1A28EB1A",
+    "canSendOrders": false
+  },
+  "settledSnapshot": {
+    "day": {
+      "frozenFiles": 2118,
+      "currentRangeFiles": 2118,
+      "sameFileHashes": true
+    },
+    "sourceManifestSha256": "81c354c2527dcda1b7db1b48e6bad9a13bfc5f2c667425f0728c1d0d23e12678",
+    "capturedUtc": "2026-12-02T18:59:35.236805+00:00"
+  },
+  "coverage": {
+    "recordCount": 2801,
+    "invalidCallbackIntervals": 1389,
+    "first": [
+      "2026-12-02 07:59:48.2614498",
+      "2026-12-02 08:00:03.2746454",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    ],
+    "last": [
+      "2026-12-02 15:59:53.4085231",
+      "2026-12-02 16:00:08.434837",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    ],
+    "allRecordsPreservedInLocalArtifact": true
+  },
+  "independentMinutePath": {
+    "minuteBarCount": 480,
+    "minLow": 1.08422,
+    "maxHigh": 1.087065,
+    "barExamples": [
+      [
+        "2026-12-02 08:00:00",
+        "2026-12-02 08:01:00.4780008",
+        "1.086335",
+        "1.0865",
+        "1.086245",
+        "1.086245",
+        "IBKR.Midpoint",
+        0
+      ],
+      [
+        "2026-12-02 08:01:00",
+        "2026-12-02 08:02:00.9272891",
+        "1.086245",
+        "1.08633",
+        "1.086135",
+        "1.086295",
+        "IBKR.Midpoint",
+        0
+      ],
+      [
+        "2026-12-02 15:58:00",
+        "2026-12-02 15:59:00.4108253",
+        "1.085595",
+        "1.08562",
+        "1.085505",
+        "1.085545",
+        "IBKR.Midpoint",
+        0
+      ],
+      [
+        "2026-12-02 15:59:00",
+        "2026-12-02 16:00:00.9803319",
+        "1.085545",
+        "1.085585",
+        "1.085415",
+        "1.085575",
+        "IBKR.Midpoint",
+        0
+      ]
+    ],
+    "firstInvalid": [
+      "2026-12-02 05:05:34.0446554",
+      "2026-12-02 05:05:36.2777882",
+      "Invalid FX BidAsk callback: epoch=1796187935, bid=0, ask=0, bidSize=2750000, askSize=2000000. Neither side accepted; quote coverage is unknown."
+    ],
+    "lastInvalid": [
+      "2026-12-02 17:51:42.9942394",
+      "2026-12-02 17:51:43.0550531",
+      "Invalid FX BidAsk callback: epoch=1796233902, bid=-0.00238, ask=-0.00237, bidSize=6250000, askSize=2000000. Neither side accepted; quote coverage is unknown."
+    ],
+    "invalidIntervalsByUtcHour": {
+      "2026-12-02 05": 198,
+      "2026-12-02 06": 220,
+      "2026-12-02 07": 45,
+      "2026-12-02 08": 167,
+      "2026-12-02 09": 178,
+      "2026-12-02 10": 151,
+      "2026-12-02 11": 75,
+      "2026-12-02 12": 130,
+      "2026-12-02 13": 222,
+      "2026-12-02 14": 232,
+      "2026-12-02 15": 234,
+      "2026-12-02 16": 232,
+      "2026-12-02 17": 200
+    },
+    "note": "Historical/update bars are an independent API path, not tick repair or proof of a reference price at every callback."
+  },
+  "connection": {
+    "twsProcessId": 25436,
+    "twsStartedLocal": "2026-12-01 23:46:35",
+    "collectorProcessId": 23540,
+    "recovery1100Local": "2026-12-02 18:52:17.2602",
+    "recovery1102Local": "2026-12-02 18:52:32.8184",
+    "manualRestartTodayConfirmed": false,
+    "userClarificationPending": true
+  },
+  "sdk": {
+    "runtimeDllSha256": "6CAA826F09F5C9860E1729FDAC95E7EAB4E58C9CE1F60DCDE09F4069C9BB8D3D",
+    "pinnedArtifactMatches": true,
+    "review": "Adapter passes raw callback doubles to pair validation before SQLite/Parquet. SDK text decoder parses invariant doubles; protobuf maps PriceBid/PriceAsk directly. No price subtraction found in reviewed path. Past wire data unavailable; upstream cause not established."
+  },
+  "currentDirectSdkProbe": {
+    "started": "2026-12-02T19:03:38.3187596Z",
+    "finished": "2026-12-02T19:04:08.4349358Z",
+    "serverVersion": 225,
+    "sdk": "10.49.2.0",
+    "TotalTicks": 186,
+    "TotalProto": 186,
+    "TotalL1": 35,
+    "canSendOrders": false,
+    "errorCodes": [
+      2104,
+      2104,
+      2104,
+      2104,
+      2104,
+      2104,
+      2104,
+      2104,
+      2106,
+      2106,
+      2106,
+      2106,
+      2158
+    ],
+    "retainedTicks": 186,
+    "retainedProto": 186,
+    "retainedL1": 35,
+    "retainedProtoExactlyMatchesCallbacks": true,
+    "tickPriceMin": 1.08346,
+    "tickPriceMax": 1.08353,
+    "l1PriceMin": 1.08346,
+    "l1PriceMax": 1.08353,
+    "note": "Current 30-second independent SDK observation only; does not identify cause of earlier incorrect callbacks or prove persistent recovery."
+  },
+  "earlierDirectSdkControl": {
+    "started": "2026-12-02T19:00:22.7451188Z",
+    "finished": "2026-12-02T19:00:52.874832Z",
+    "serverVersion": 225,
+    "sdk": "10.49.2.0",
+    "TotalTicks": 271,
+    "TotalProto": 271,
+    "TotalL1": 33,
+    "canSendOrders": false,
+    "errorCodes": [
+      2104,
+      2104,
+      2104,
+      2104,
+      2104,
+      2104,
+      2104,
+      2104,
+      2106,
+      2106,
+      2106,
+      2106,
+      2158
+    ],
+    "retainedTicks": 271,
+    "retainedProto": 271,
+    "retainedL1": 33,
+    "retainedProtoExactlyMatchesCallbacks": true,
+    "tickPriceMin": 1.08346,
+    "tickPriceMax": 1.08353,
+    "l1PriceMin": 1.08346,
+    "l1PriceMax": 1.08353,
+    "note": "Current 30-second independent SDK observation only; does not identify cause of earlier incorrect callbacks or prove persistent recovery."
+  },
+  "recoveryAudit": {
+    "fromUtc": "2026-12-02T17:53:00Z",
+    "toUtc": "2026-12-02T18:53:00Z",
+    "manifestSha256": "B1A5EB40D10410B63CBF80A3DF011554CA2DB8A51A50884C4FFCDA072AE74D70",
+    "canonicalSha256": "ce9ff014b281eec14da2a15681eb50b6feba04ff46da40da1c92483318861fb8",
+    "featureSha256": "BC5C082587FD96F0F0701575D21C9AEE9CF09C3380705FFB77F1851A8554892A",
+    "eventCount": 63888,
+    "completeHealthyPairs": 31944,
+    "duplicateEvents": 0,
+    "rejectedDiagnosticPairs": 0,
+    "coverageSuppressedPairs": 0,
+    "usableQuoteMinutes": 60,
+    "callbackSessions": 1,
+    "diagnostics": {
+      "rejectedQuoteEvents": 0,
+      "lateQuotes": 0,
+      "incompleteQuotes": 0,
+      "futureQuoteEvents": 0,
+      "toleratedFutureQuoteEvents": 46,
+      "maximumFutureLeadMilliseconds": 30.6321,
+      "staleQuoteEvents": 0,
+      "resetCount": 0,
+      "windows": {
+        "5": {
+          "completed": 714,
+          "suppressed": 0
+        },
+        "15": {
+          "completed": 239,
+          "suppressed": 0
+        }
+      }
+    },
+    "intervals": [
+      {
+        "intervalSeconds": 5,
+        "expectedFinalWindows": 719,
+        "windowsWithoutQuotes": 5,
+        "observedWindowsWithoutFinalBar": 0,
+        "missingBarsWithFutureQuotes": 0,
+        "missingBarsWithStaleQuotes": 0,
+        "finalBars": 714,
+        "maximumConsecutiveFeatureBars": 232,
+        "framesWithAtLeast26Bars": 565,
+        "priceFeatureReadyFrames": 565,
+        "longestEmptyRun": 1
+      },
+      {
+        "intervalSeconds": 15,
+        "expectedFinalWindows": 239,
+        "windowsWithoutQuotes": 0,
+        "observedWindowsWithoutFinalBar": 0,
+        "missingBarsWithFutureQuotes": 0,
+        "missingBarsWithStaleQuotes": 0,
+        "finalBars": 239,
+        "maximumConsecutiveFeatureBars": 239,
+        "framesWithAtLeast26Bars": 214,
+        "priceFeatureReadyFrames": 214,
+        "longestEmptyRun": 0
+      }
+    ]
+  },
+  "recoveryPrices": {
+    "count": 63888,
+    "min": 1.08369,
+    "max": 1.08439,
+    "belowHalf": 0,
+    "from": "2026-12-02T17:53:00Z",
+    "to": "2026-12-02T18:53:00Z",
+    "note": "Event and receive cutoff applied; diagnostic numeric inspection, not independent broker-price validation. No source rows changed."
+  },
+  "recoveryCoverage": {
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-02T17:53:00Z",
+    "toUtc": "2026-12-02T18:53:00Z",
+    "source": "Read-only TickCoverageGapRecords, all overlapping intervals; first fixed full hour after broker recovery, diagnostic only; not a replacement training day",
+    "interruptions": []
+  },
+  "latency": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-02T08:00:00+00:00",
+    "toUtc": "2026-12-02T16:00:00+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 137,
+    "events": 213638,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 0,
+    "worstWindowPipelineP99UpperMs": 0.45259255568176104,
+    "maxPipelineMs": 97.5556,
+    "worstWindowQueueP99UpperMs": 98.4643,
+    "maxQueueMonotonicMs": 98.4643,
+    "maxQualityReadMs": null,
+    "maxQualitySaveMs": null,
+    "storageWindows": 336,
+    "maxFlushMs": 5867.355,
+    "maxEnqueueToDurableMs": 14169.9357,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": 3.2336313111392117,
+    "maxWorkingSetBytes": 651902976,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": false,
+    "minimum60TickWindowsPresent": true,
+    "processIds": [
+      23540
+    ],
+    "remainingChecks": [
+      "Gap/drop/reconnect evidence from collection status and SQLite",
+      "Explain outliers and compare equivalent market/load sessions",
+      "Source timestamp resolution and Windows clock synchronization",
+      "Feature/signal parity and repeat after restart"
+    ]
+  },
+  "sqliteSlowSummary": {
+    "count": 202,
+    "counts": {
+      "Commit": 67,
+      "Other": 20,
+      "SELECT": 115
+    },
+    "maxima": {
+      "Commit": {
+        "ms": 1554.1123,
+        "local": "2026-12-02 13:11:39.415"
+      },
+      "Other": {
+        "ms": 930.4607,
+        "local": "2026-12-02 12:34:13.224"
+      },
+      "SELECT": {
+        "ms": 467.8172,
+        "local": "2026-12-02 13:37:01.132"
+      }
+    }
+  },
+  "rules": {
+    "passed": true,
+    "observedUtc": "2026-12-02T18:55:08.3854767Z",
+    "verifiedAtUtc": "2026-12-02T18:55:08.0539851Z",
+    "maximumAgeHours": 24,
+    "historicalObservations": 10,
+    "previousNineAndAllOtherSettingsUnchanged": true
+  },
+  "clock": {
+    "sampleLocal": "2026-12-02 19:55 Europe/Zagreb",
+    "ntpOffsetMs": [
+      31.1349,
+      35.5272,
+      31.0574
+    ],
+    "leapIndicator": 0,
+    "settingsChanged": false
+  },
+  "plan": {
+    "path": "docs\\evidence\\n5-reserved-splits-v3-2026-11-30.json",
+    "sha256": "a2534837ef271dd2e6aeaecb83ceef5720c130669de4224d149774e4323d7625",
+    "changed": false,
+    "v3RoundAccepted": false,
+    "reason": "Second training day failed coverage and price validity. Prior 1Dec day remains valid development evidence. No replacement selected after outcomes; no new reservation yet.",
+    "holdoutRead": false,
+    "newPlanReserved": false
+  },
+  "verification": {
+    "runtimeCodeChanged": false,
+    "newDiagnosticBuildPassed": true,
+    "newDiagnosticPaperObservationPassed": true,
+    "newDiagnosticSentOrders": false,
+    "lastRuntimeSuitePassed": 859,
+    "fullLocalSuiteRerun": false,
+    "ciBuildDiagnosticAdded": true
+  },
+  "limitations": [
+    "Root cause of incorrect SDK input remains unknown.",
+    "Normal current raw/protobuf/L1 agreement does not prove what the past TWS wire contained.",
+    "Positive near-zero prices currently pass structural validators; no arbitrary price floor added.",
+    "No automatic cross-feed price guard or incident alert implemented in this change.",
+    "N3 still fails persistence latency thresholds.",
+    "N5/FX12/real paper execution remain open."
+  ],
+  "next": [
+    "Capture direct protobuf, L1, tick callback and TWS Time & Sales during recurrence before restart.",
+    "Add and test per-instrument cross-feed consistency and operational incident alert before reserving another acceptance round.",
+    "Continue diagnostic collection with orders disabled; refresh rules before 3Dec 19:55 local."
+  ],
+  "artifacts": {
+    "audit.json": {
+      "path": "TestResults\\n5-day-20261202\\audit.json",
+      "sha256": "9f35d62170a911162edac8b29a4fd409fbf34a2a681c8014514b59274402f79c"
+    },
+    "coverage.json": {
+      "path": "TestResults\\n5-day-20261202\\coverage.json",
+      "sha256": "6487f65b0f53cc715f845135d7f7be4d98ada6a36e2291107373aba961faf3cb"
+    },
+    "recorded-gaps.json": {
+      "path": "TestResults\\n5-day-20261202\\recorded-gaps.json",
+      "sha256": "1a1b59e2409bc3f4739b718aa4538992611c6a6eebf47f432b16905e7e7bfa43"
+    },
+    "latency.json": {
+      "path": "TestResults\\n5-day-20261202\\latency.json",
+      "sha256": "17d015767cd8ef2a61d6ab4e89f9608787b47546c608735c4960dacbfcecfe8c"
+    },
+    "sqlite-slow-summary.json": {
+      "path": "TestResults\\n5-day-20261202\\sqlite-slow-summary.json",
+      "sha256": "742eafb83ca8dbb01feb05c85c52e15d75bef0afbadbf6b5ca1014a2ce03d715"
+    },
+    "incident.json": {
+      "path": "TestResults\\n5-day-20261202\\incident.json",
+      "sha256": "867dda0daa7220640a90abf0bdbace54bcb5337713c2c03cd4d239cd0bc5d93f"
+    },
+    "bar-comparison.json": {
+      "path": "TestResults\\n5-day-20261202\\bar-comparison.json",
+      "sha256": "a6ced5a657faa76ee7fc0251e664d3a26d978ce5d7260597dc778c966a918327"
+    },
+    "prices.json": {
+      "path": "TestResults\\n5-day-20261202\\prices.json",
+      "sha256": "10a8c7ea8119fb3dfb3c6ff5725ae13d84b4a1c94f28dfe47385ce720b02f40f"
+    },
+    "settled-manifest-check.json": {
+      "path": "TestResults\\n5-day-20261202\\settled-manifest-check.json",
+      "sha256": "99a0a989cbd1b67d10ff31e0a5b56f59399ebab9def50f344f13366f10f43f32"
+    },
+    "rules-evidence.json": {
+      "path": "TestResults\\n5-day-20261202\\rules-evidence.json",
+      "sha256": "fb2182be4ec3fb8500ace8b941843571712c7d151fe45820bfc728f09974c925"
+    },
+    "research-v3-100.json": {
+      "path": "TestResults\\n5-day-20261202\\research-v3-100.json",
+      "sha256": "6f34f532354b634792bd5f720f8ad5a7d88ba8007d2a1980ec33a2493e1bbe46"
+    },
+    "probe-feed.json": {
+      "path": "TestResults\\n5-day-20261202\\probe-feed.json",
+      "sha256": "3420ce8bc4886b7533daf0fe6aeb14d402d7953040f597ec06215ef61e75aa1b"
+    },
+    "probe-summary.json": {
+      "path": "TestResults\\n5-day-20261202\\probe-summary.json",
+      "sha256": "612977b22f5450b0123d6189ebf8763d62ff330edb784ae391d9b695b5b39f46"
+    },
+    "probe-build.log": {
+      "path": "TestResults\\n5-day-20261202\\probe-build.log",
+      "sha256": "494497bdc9bdb221704ea16aaa81f28772982078ba751db79eae0135287e8bc3"
+    },
+    "probe-run.log": {
+      "path": "TestResults\\n5-day-20261202\\probe-run.log",
+      "sha256": "646981d9bad1c6e2d02c52b369f1eef7b34be1e469ff472d87bd16e2bef58934"
+    },
+    "direct-feed.json": {
+      "path": "TestResults\\n5-day-20261202\\direct-feed.json",
+      "sha256": "a1a253e8029cd1ca717e2c3a7deb92d226cd82de33dbfcdf072291336ab430a5"
+    },
+    "direct-summary.json": {
+      "path": "TestResults\\n5-day-20261202\\direct-summary.json",
+      "sha256": "244a1b76dc9be336ac8f091d650900acf7fa6ed57cedc752020f1612dfe00e72"
+    },
+    "audit-recovery.json": {
+      "path": "TestResults\\n5-day-20261202\\audit-recovery.json",
+      "sha256": "1ea769a033fe84a2a809f3c7cdcb461a640d6f9d8a30d865a6778857915f8ae9"
+    },
+    "coverage-recovery.json": {
+      "path": "TestResults\\n5-day-20261202\\coverage-recovery.json",
+      "sha256": "8b93f47f07f21a0100e3d0901f35753d0797d1cdb981812a56302903f7d03112"
+    },
+    "prices-recovery.json": {
+      "path": "TestResults\\n5-day-20261202\\prices-recovery.json",
+      "sha256": "5c55788b8da4335a7ce531d863e0511dd2332a4f6a9c69807c91cdf333c217dd"
+    },
+    "latency-recovery.json": {
+      "path": "TestResults\\n5-day-20261202\\latency-recovery.json",
+      "sha256": "a6b5b160f1892b260724981f288ae7efd070ac29d61ace75b19d59c15982c316"
+    },
+    "guards.json": {
+      "path": "TestResults\\n5-day-20261202\\guards.json",
+      "sha256": "1957a59ac990b1ce7d4604f4caf59a6229265c0df621bb74b12ae3c84db2ea78"
+    },
+    "operational-counts.json": {
+      "path": "TestResults\\n5-day-20261202\\operational-counts.json",
+      "sha256": "f242dc3dfc870b31c2dccb80a99201ce0ea18d32ed777cc9ca8e32520598a3f4"
+    }
+  }
+}

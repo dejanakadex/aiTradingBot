@@ -69,6 +69,9 @@ jobs:
       - name: Build offline quality parity diagnostic
         run: dotnet build scripts/QualityParity/QualityParity.csproj --configuration Release
 
+      - name: Build read-only FX feed diagnostic (no broker connection)
+        run: dotnet build scripts/FxFeedProbe/FxFeedProbe.csproj --configuration Release
+
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v6
