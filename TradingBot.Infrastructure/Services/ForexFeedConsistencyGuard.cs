@@ -20,6 +20,8 @@ internal sealed class ForexFeedConsistencyGuard
     private long _accepted, _withheld;
     private string _state = "WaitingForReference", _reason = "Waiting for fresh real-time L1 bid and ask.";
     private bool _faulted, _healthy;
+    private bool _referenceBidReceived, _referenceAskReceived;
+    private long _referenceRefreshes;
     private DateTime _updated;
     private DateTime? _lastIncident;
     private string? _lastIncidentReason;
@@ -53,8 +55,22 @@ internal sealed class ForexFeedConsistencyGuard
         {
             if (_faulted || field is not (1 or 2)) return;
             if (!Valid(price)) { Fault("InvalidReference", $"FX L1 field {field} invalid price {Text(price)}."); return; }
-            if (field == 1) { _bid = price; _bidAt = _clock.GetTimestamp(); }
-            else { _ask = price; _askAt = _clock.GetTimestamp(); }
+            if (field == 1) { _bid = price; _bidAt = _clock.GetTimestamp(); _referenceBidReceived = true; }
+            else { _ask = price; _askAt = _clock.GetTimestamp(); _referenceAskReceived = true; }
+        }
+    }
+    public bool BeginReferenceRefresh()
+    {
+        lock (_sync)
+        {
+            // Streaming L1 sends changes, not a periodic heartbeat. Renew ONLY the reference
+            // before its lease expires; keep the tick stream and its callback session intact.
+            // Never overlap refreshes or reuse old request callbacks as fresh confirmation.
+            if (_faulted || !_referenceBidReceived || !_referenceAskReceived
+                || Math.Max(Age(_bidAt), Age(_askAt)) < _settings.ReferenceMaximumAgeSeconds / 2d) return false;
+            _referenceBidReceived = _referenceAskReceived = false;
+            _referenceRefreshes++;
+            return true;
         }
     }
     public void ReferenceSize(int field)
@@ -93,7 +109,7 @@ internal sealed class ForexFeedConsistencyGuard
                 {
                     _matches = 0;
                     if (_healthy || Age(_started) >= _settings.StartupTimeoutSeconds)
-                        Fault("ReferenceUnavailable", "FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld.");
+                        Fault("ReferenceUnavailable", FormattableString.Invariant($"FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld. Bid age={(_bid.HasValue ? Age(_bidAt) : -1):F3}s, ask age={(_ask.HasValue ? Age(_askAt) : -1):F3}s, type={_marketType}."));
                     else Change("WaitingForReference", "Waiting for fresh real-time L1 bid and ask; tick prices withheld.");
                 }
                 else if (Math.Abs(bid - _bid.Value) > _bid.Value * _settings.MaximumDeviationBps / 10000d
@@ -134,6 +150,7 @@ internal sealed class ForexFeedConsistencyGuard
         return new(_instrument, _healthy && !fresh ? "Stale" : _state, fresh,
             _healthy && !fresh ? "Latest cross-feed observation is stale; prices are not verified." : _reason,
             _updated, _tickBid, _tickAsk, _bid.HasValue ? Text(_bid.Value) : null, _ask.HasValue ? Text(_ask.Value) : null,
-            _marketType, _matches, _accepted, _withheld, _lastIncident, _lastIncidentReason, _settings.MaximumDeviationBps);
+            _marketType, _matches, _accepted, _withheld, _lastIncident, _lastIncidentReason, _settings.MaximumDeviationBps,
+            _bid.HasValue ? Age(_bidAt) : null, _ask.HasValue ? Age(_askAt) : null, _referenceRefreshes);
     }
 }

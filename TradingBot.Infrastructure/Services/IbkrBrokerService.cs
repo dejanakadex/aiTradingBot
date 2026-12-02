@@ -490,6 +490,16 @@ namespace TradingBot.Infrastructure.Services
                 if (profile.RequestTrades) client.reqTickByTickData(tradeId, contract, "AllLast", 0, false);
                 if (referenceId != 0) client.reqMktData(referenceId, contract, "", false, false, []);
                 client.reqTickByTickData(quoteId, contract, "BidAsk", 0, false);
+                if (referenceId != 0)
+                    subscription.StartReferenceRefresh(() =>
+                    {
+                        if (!subscription.ConsistencyGuard!.BeginReferenceRefresh()) return;
+                        _fxReferenceSubscriptions.TryRemove(referenceId, out _);
+                        client.cancelMktData(referenceId);
+                        referenceId = GetNextRequestId();
+                        _fxReferenceSubscriptions[referenceId] = subscription;
+                        client.reqMktData(referenceId, contract, "", false, false, []);
+                    }, TimeSpan.FromSeconds(Math.Min(1, _fxFeedSettings.ReferenceMaximumAgeSeconds / 4d)));
                 return Task.FromResult<ITickMarketDataSubscription>(subscription);
             }
             catch
@@ -607,8 +617,7 @@ namespace TradingBot.Infrastructure.Services
                 _marketDataErrors[tickSubscription.Symbol] = errorCode;
                 tickSubscription.Complete($"IBKR tick request error {errorCode}: {errorMsg}");
             }
-            if (_fxReferenceSubscriptions.TryGetValue(id, out var referenceSubscription))
-                referenceSubscription.Complete($"FX L1 reference request failed with broker code {errorCode}; tick prices blocked.");
+            OnForexReference(id, subscription => subscription.Complete($"FX L1 reference request failed with broker code {errorCode}; tick prices blocked."));
 
             if (errorCode is 1100 or 1300)
             {
@@ -931,20 +940,29 @@ namespace TradingBot.Infrastructure.Services
 
         public override void tickPrice(int tickerId, int field, double price, TickAttrib attribs)
         {
-            if (_fxReferenceSubscriptions.TryGetValue(tickerId, out var subscription))
-                subscription.ConsistencyGuard?.ReferencePrice(field, price);
+            OnForexReference(tickerId, subscription => subscription.ConsistencyGuard?.ReferencePrice(field, price));
         }
 
         public override void tickSize(int tickerId, int field, decimal size)
         {
-            if (size >= 0 && size != decimal.MaxValue && _fxReferenceSubscriptions.TryGetValue(tickerId, out var subscription))
-                subscription.ConsistencyGuard?.ReferenceSize(field);
+            if (size >= 0 && size != decimal.MaxValue)
+                OnForexReference(tickerId, subscription => subscription.ConsistencyGuard?.ReferenceSize(field));
         }
 
         public override void marketDataType(int reqId, int marketDataType)
         {
-            if (_fxReferenceSubscriptions.TryGetValue(reqId, out var subscription))
-                subscription.ConsistencyGuard?.ReferenceType(marketDataType);
+            OnForexReference(reqId, subscription => subscription.ConsistencyGuard?.ReferenceType(marketDataType));
+        }
+
+        private void OnForexReference(int requestId, Action<TickSubscription> apply)
+        {
+            if (!_fxReferenceSubscriptions.TryGetValue(requestId, out var subscription)) return;
+            subscription.WithReferenceLock(() =>
+            {
+                // Refresh/disposal may have retired this ID since the initial lookup.
+                if (_fxReferenceSubscriptions.TryGetValue(requestId, out var current) && ReferenceEquals(current, subscription))
+                    apply(subscription);
+            });
         }
 
         public override void historicalDataUpdate(int reqId, Bar bar)
@@ -1525,6 +1543,8 @@ namespace TradingBot.Infrastructure.Services
         internal sealed class TickSubscription : ITickMarketDataSubscription
         {
             internal ForexFeedConsistencyGuard? ConsistencyGuard { get; set; }
+            private readonly object _referenceRefreshLock = new();
+            private Timer? _referenceRefreshTimer;
             private readonly Channel<CanonicalMarketDataEvent> _channel;
             private readonly Action _dispose;
             private readonly string _sessionId = Guid.NewGuid().ToString("N");
@@ -1557,6 +1577,28 @@ namespace TradingBot.Infrastructure.Services
             public string Symbol { get; }
             public ChannelReader<CanonicalMarketDataEvent> Reader => _channel.Reader;
             public long DroppedEvents => Interlocked.Read(ref _droppedEvents);
+
+            internal void WithReferenceLock(Action callback)
+            {
+                lock (_referenceRefreshLock) { if (_disposed == 0) callback(); }
+            }
+
+            internal void StartReferenceRefresh(Action refresh, TimeSpan interval)
+            {
+                lock (_referenceRefreshLock)
+                {
+                    if (_disposed != 0) return;
+                    _referenceRefreshTimer = new Timer(_ =>
+                    {
+                        lock (_referenceRefreshLock)
+                        {
+                            if (_disposed != 0) return;
+                            try { refresh(); }
+                            catch (Exception ex) { Complete($"FX L1 reference refresh failed ({ex.GetType().Name}); prices blocked."); }
+                        }
+                    }, null, interval, interval);
+                }
+            }
 
             public void PublishQuote(long epochSeconds, double bidPrice, double askPrice, decimal bidSize, decimal askSize)
             {
@@ -1633,7 +1675,11 @@ namespace TradingBot.Infrastructure.Services
             {
                 if (Interlocked.Exchange(ref _disposed, 1) == 0)
                 {
-                    _dispose();
+                    lock (_referenceRefreshLock)
+                    {
+                        _referenceRefreshTimer?.Dispose();
+                        _dispose();
+                    }
                     ConsistencyGuard?.Stop();
                     _channel.Writer.TryComplete();
                 }

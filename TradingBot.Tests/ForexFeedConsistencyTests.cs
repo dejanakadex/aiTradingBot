@@ -250,6 +250,35 @@ public sealed class ForexFeedConsistencyTests
         Assert.Equal("Stopped", guard.Snapshot().State);
     }
 
+    [Fact]
+    public void QuietReferenceIsRenewedWithoutTickResetAndWithoutOverlappingRequests()
+    {
+        var clock = new TestClock(); var guard = New(clock);
+        Assert.False(guard.BeginReferenceRefresh()); Qualify(guard, clock);
+        Assert.False(guard.BeginReferenceRefresh()); clock.Advance(1);
+        Assert.True(guard.BeginReferenceRefresh()); Assert.False(guard.BeginReferenceRefresh());
+        Assert.True(guard.Snapshot().CanUsePrices); // Old prices keep only their existing, bounded lease.
+        guard.ReferencePrice(1, Bid); Assert.False(guard.BeginReferenceRefresh());
+        guard.ReferencePrice(2, Ask); Assert.False(guard.BeginReferenceRefresh());
+        clock.Advance(2); Assert.True(guard.Accept(Bid, Ask, out _));
+        Assert.Equal(2, guard.Snapshot().AcceptedPairs); Assert.Equal(1, guard.Snapshot().ReferenceRefreshes);
+        clock.Advance(1); Assert.True(guard.BeginReferenceRefresh());
+        clock.Advance(3); Assert.False(guard.Accept(Bid, Ask, out _)); // No reply does NOT extend freshness.
+        Assert.False(guard.BeginReferenceRefresh());
+    }
+
+    [Fact]
+    public async Task ReferenceTimerStopsWithSubscriptionAndFailureClosesChannel()
+    {
+        var calls = 0;
+        var sub = new IbkrBrokerService.TickSubscription("EURUSD", "EURUSD", 128, () => { }, "FX", false);
+        sub.StartReferenceRefresh(() => { Interlocked.Increment(ref calls); throw new IOException("test"); }, TimeSpan.FromMilliseconds(10));
+        var error = await Assert.ThrowsAsync<IOException>(async () => await sub.Reader.Completion.WaitAsync(TimeSpan.FromSeconds(5)));
+        Assert.Contains("reference refresh failed", error.Message);
+        await sub.DisposeAsync(); var stopped = Volatile.Read(ref calls);
+        await Task.Delay(50); Assert.Equal(stopped, Volatile.Read(ref calls));
+    }
+
     private static ForexFeedConsistencyGuard New(TestClock clock) => new("EURUSD", new(), clock);
     private static void Reference(ForexFeedConsistencyGuard guard)
     { guard.ReferenceType(1); guard.ReferencePrice(1, Bid); guard.ReferencePrice(2, Ask); }

@@ -22,6 +22,10 @@ To su dva API toka istog brokera, **ne dva neovisna pružatelja cijena**. Poduda
 
 Vremenske granice provjere koriste monotoni sat, pa Windows resync ne produljuje valjanost. L1 size update osvježava već poznatu cijenu svoje strane; ne stvara nedostajuću cijenu. Početno čekanje i potvrđivanje ne objavljuju tickove. Ako nema nikakvih tickova, postojeći heartbeat timeout ostaje krajnja zaštita prikupljanja; UI i novi ulazi ranije prepoznaju zastarjelu potvrdu.
 
+**L1 šalje promjene, ne periodički heartbeat.** Prvi stvarni test u 00:06 Zagreb 3.12. potvrdio je jednake cijene, ali je bez aktivnog osvježavanja reference uzrokovao nepotrebne prekide nakon pet sekundi mirovanja. Zato adapter obnavlja samo L1 pretplatu kada starost bilo koje strane dosegne polovicu njezina roka. Stara referenca vrijedi samo do izvornog isteka; samo pokretanje novog zahtjeva ne osvježava je. Nema preklapanja obnove dok oba nova price callbacka ne stignu. Svaka obnova dobiva novi request ID; zakašnjeli callbackovi/errori otkazanog zahtjeva se zanemaruju, uz isti lock za zamjenu reference i obradu njezinih callbackova. Tick pretplata, njezina session oznaka i agregati ostaju neprekinuti. Neuspjeh ili izostanak odgovora i dalje blokira tok.
+
+Pri zadanom roku provjera se obavlja svake sekunde i obnova najranije nakon 2,5 s bez potvrde jedne strane. To koristi jednu aktivnu dodatnu L1 liniju po FX instrumentu; kod mnogo instrumenata treba izmjeriti brokerske limite i pacing. Kolektor s jednim EUR/USD instrumentom nije dokaz skaliranja na proizvoljan broj instrumenata.
+
 Neslaganje, neispravna cijena, nedostupna/zastarjela referenca nakon potvrde, ne-real-time referenca ili brokerski prekid trajno blokiraju tu generaciju pretplate. Niti jedna strana sumnjivog para ne ulazi u kanal. Kanal se zatvara s razlogom; postojeći kolektor bilježi coverage gap, resetira FX agregate i obnavlja pretplatu uz backoff. Backoff se resetira tek nakon prihvaćenih podataka. Nova generacija počinje bez referentnih cijena i mora ponovno proći potvrdu.
 
 Warmup je zaseban trajni coverage gap. Završava jedan vremenski tick prije receipt vremena prvog verificiranog događaja, tako da ga replay ne odbaci. Normalni podaci već u redu ostaju sačuvani. Stare snimke i odbijeni dan ne mijenjaju se.
@@ -32,7 +36,7 @@ Neposredno prije svakog stvarnog FX BUY submit/modify poziva adapter ponovno zah
 
 - NLog na prijelazu u grešku zapisuje `FX feed consistency`, instrument, stanje i razlog; mismatch uključuje oba para i prag. Ne zapisuje se Error za svaki sljedeći tick istog incidenta.
 - Razlog prekida sprema se u `TickCoverageGapRecords`. Početne provjere također imaju eksplicitan gap; minute backfill ne popravlja tickove.
-- `/api/market-data/forex-consistency` prikazuje stanje, cijene, broj prihvaćenih/zadržanih parova, prag i posljednji incident. Brojači su za aktualnu generaciju pretplate.
+- `/api/market-data/forex-consistency` prikazuje stanje, cijene, starost obje reference, broj prihvaćenih/zadržanih parova i obnova reference, prag i posljednji incident. Brojači su za aktualnu generaciju tick pretplate.
 - `/instruments` osvježava prikaz svake dvije sekunde iz memorije, bez periodičkih SQL upita. Nepotvrđene FX cijene prikazuje kao nedostupne, s upozorenjem o blokiranim novim ulazima. Posljednji incident ostaje vidljiv nakon oporavka unutar istog procesa; nakon restarta povijest ostaje u bazi i logovima.
 
 Nema e-maila ili vanjskih obavijesti. Prikaz ne uključuje automatsko dopuštenje trgovanja. Aktivni EUR/USD kolektor ostaje AnalysisOnly, s read-only adapterom i isključenim nalozima.
