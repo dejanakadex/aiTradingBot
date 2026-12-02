@@ -216,7 +216,8 @@
     "recovery1100Local": "2026-12-02 18:52:17.2602",
     "recovery1102Local": "2026-12-02 18:52:32.8184",
     "manualRestartTodayConfirmed": false,
-    "userClarificationPending": true
+    "userClarificationPending": false,
+    "userReportsNoTwsChangesOrRestartToday": true
   },
   "sdk": {
     "runtimeDllSha256": "6CAA826F09F5C9860E1729FDAC95E7EAB4E58C9CE1F60DCDE09F4069C9BB8D3D",
