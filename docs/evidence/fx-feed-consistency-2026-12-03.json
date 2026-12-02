@@ -1,0 +1,134 @@
+{
+  "dateLocal": "2026-12-03",
+  "timezone": "Europe/Zagreb",
+  "scope": "FX cross-feed protection implementation, simulation and short read-only paper integration. No trading readiness or root-cause claim.",
+  "implementationCommit": "48968a7",
+  "refreshCommit": "29c1457c274169ff15140d232d97564fcb2bfdfc",
+  "validation": {
+    "releaseTestsPassed": 893,
+    "releaseTestsFailed": 0,
+    "skipped": 0,
+    "ibkrPublishAndIntegrityGuards": "passed",
+    "testResultsSha256": "952a1d91fa59b88059e2d6f88393c5dc3145ca16b56575df345fa0a00d6f314b"
+  },
+  "runtimeGuards": {
+    "CapturedUtc": "2026-12-02T23:15:02.5170583Z",
+    "ProcessId": 23144,
+    "ReadOnly": true,
+    "Disabled": true,
+    "AnalysisOnly": true,
+    "LiveDisabled": true,
+    "FxPaperDisabled": true,
+    "AutomaticSignalsDisabled": true,
+    "RuntimeVersion": "1.0.0+29c1457c274169ff15140d232d97564fcb2bfdfc",
+    "SdkSha256": "6CAA826F09F5C9860E1729FDAC95E7EAB4E58C9CE1F60DCDE09F4069C9BB8D3D"
+  },
+  "firstAttempt": {
+    "runtime": "48968a7",
+    "limitation": "Streaming L1 change-only updates caused stale-reference interruption on quiet prices. Fixed with reference-only renewal, without extending old-price validity. Initial interruptions preserved.",
+    "referenceUnavailableGaps": 11
+  },
+  "paperObservation": {
+    "fromUtc": "2026-12-02T23:13:48.223454+00:00",
+    "toUtc": "2026-12-02T23:15:46.037216+00:00",
+    "samples": 40,
+    "states": {
+      "Healthy": 30,
+      "Stale": 10
+    },
+    "first": {
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "state": "Healthy",
+      "canUsePrices": true,
+      "reason": "Real-time L1 and tick bid/ask agree within the configured tolerance.",
+      "updatedUtc": "2026-12-02T23:13:46.5274304Z",
+      "tickBid": "1.08384",
+      "tickAsk": "1.08385",
+      "referenceBid": "1.08384",
+      "referenceAsk": "1.08385",
+      "marketDataType": 1,
+      "consecutiveMatches": 5,
+      "acceptedPairs": 2,
+      "withheldPairs": 8,
+      "lastIncidentUtc": null,
+      "lastIncidentReason": null,
+      "maximumDeviationBps": 5,
+      "referenceBidAgeSeconds": 1.235673,
+      "referenceAskAgeSeconds": 1.3027117,
+      "referenceRefreshes": 1
+    },
+    "last": {
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "state": "Healthy",
+      "canUsePrices": true,
+      "reason": "Real-time L1 and tick bid/ask agree within the configured tolerance.",
+      "updatedUtc": "2026-12-02T23:15:44.7823668Z",
+      "tickBid": "1.08387",
+      "tickAsk": "1.08389",
+      "referenceBid": "1.08387",
+      "referenceAsk": "1.08389",
+      "marketDataType": 1,
+      "consecutiveMatches": 5,
+      "acceptedPairs": 176,
+      "withheldPairs": 8,
+      "lastIncidentUtc": null,
+      "lastIncidentReason": null,
+      "maximumDeviationBps": 5,
+      "referenceBidAgeSeconds": 1.3964891,
+      "referenceAskAgeSeconds": 1.7972306,
+      "referenceRefreshes": 30
+    },
+    "maximumReferenceAgeSeconds": 3.2436828,
+    "tickReconnects": 0,
+    "postRestartGaps": [
+      [
+        "2026-12-02 23:13:42.8596776",
+        "2026-12-02 23:13:46.5262878",
+        "FX cross-feed verification warmup; unverified ticks withheld."
+      ]
+    ],
+    "instrumentsPage": {
+      "status": 200,
+      "hasPriceCheck": true,
+      "blockedWarning": false,
+      "lastIncident": false
+    },
+    "operationalCounts": {
+      "Trades": 0,
+      "OrderRecords": 0,
+      "ExecutionRecords": 0,
+      "NumericalModelRecords": 0
+    }
+  },
+  "persistedSample": {
+    "fromUtc": "2026-12-02T23:14:00Z",
+    "toUtc": "2026-12-02T23:15:00Z",
+    "verification": {
+      "isValid": true,
+      "fileCount": 16,
+      "rowCount": 122,
+      "manifestSha256": "6459F64286088B88253C64EDB94C11E9D06FE5028E50B7D45DC5F17685B9B7E1",
+      "errors": []
+    },
+    "events": 84,
+    "completePairs": 42,
+    "incompletePairs": 0,
+    "callbackSessions": 1,
+    "rejectedEvents": 0,
+    "staleEvents": 0,
+    "minimumPrice": 1.08383,
+    "maximumPrice": 1.08388,
+    "final5sBars": 9,
+    "expectedFinal5sWindows": 11,
+    "ready26BarFrames": 0
+  },
+  "limitations": [
+    "Two paths of the same broker can share the same wrong price; not independent vendors.",
+    "Deliberate mismatch injection verified in automated tests, not by altering TWS/production quotes.",
+    "Stale samples reflect quiet tick traffic; current reference ages stayed below 5 seconds and no tick reconnect occurred.",
+    "Midnight sample is short and sparse, not a representative session or replacement training day.",
+    "Original TWS/SDK incident cause remains unconfirmed.",
+    "N3 storage tails, N5, FX-12 and actual paper orders remain open. No new research split reserved."
+  ],
+  "localArtifacts": "TestResults\\fx-consistency-20261202"
+}
