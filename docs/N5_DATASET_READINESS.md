@@ -422,3 +422,8 @@ Pravila su obnovljena **19:55:08 Zagreb**, prije isteka prethodnih: deseto opaž
 Novi dijagnostički projekt gradi se bez upozorenja i provjeren je stvarnom read-only probom; produkcijski runtime nije mijenjan. Snapshot integritet, audit, usporedba s odvojenim minutnim putem i kontrolni sat provedeni su bez treniranja ili odobravanja modela. [Strukturirani dokaz](evidence/n5-rejected-day-2026-12-02.json) sadrži hashove lokalnih artefakata; [nova pravila](evidence/n5-rules-2026-12-02.json) čuvaju stvarna vremena.
 
 **Sljedeći prioritet prije novog prihvatnog kruga:** ponovljiva dijagnostika pri anomaliji te per-instrument usporedba neovisnih feedova i jasno operativno upozorenje. Ta automatska usporedba/obavijest još NIJE implementirana ovim alatom. Tek nakon provjere zaštite rezervirati potpuno novi budući krug. Prikupljanje može nastaviti za dijagnostiku; ne proglašavati sutrašnji dan uspješnom validacijom v3 niti obećavati završetak N5 po starom kalendaru.
+
+
+## Automatska zaštita od neslaganja — 3.12.2026.
+
+**Automatska FX provjera cijena, 3.12.2026.:** zasebni real-time L1 i tick BidAsk istog ugovora uspoređuju se prije pohrane. Neslaganje blokira cijeli par i nove FX BUY naloge, bilježi upozorenje/coverage gap i zahtijeva ponovno potvrđivanje nakon obnove. UI prikazuje blokadu i posljednji incident. **891/891 Release testova** i IBKR publish/guards prolaze. Kratka stvarna provjera nove verzije slijedi; uzrok incidenta 2.12. nije dokazan, krug v3 ostaje odbijen, N5/FX-12 ostaju otvoreni. [Pravila i ograničenja](FX_FEED_CONSISTENCY.md).

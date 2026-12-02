@@ -193,8 +193,11 @@ public sealed class ForexOnboardingTests
         }
     }
 
-    [Fact]
-    public async Task UnitsAndPrecisionRemainDistinctForFxStockAndUnknownHistory()
+    [Theory]
+    [InlineData("Waiting")]
+    [InlineData("Mismatch")]
+    [InlineData("Healthy")]
+    public async Task UnitsAndPrecisionRemainDistinctForFxStockAndUnknownHistory(string feedState)
     {
         using var f = new ForexResearchFixture();
         f.Trading.Instruments = [f.Trading.Instruments[0], new() { InstrumentId = "SPY", Symbol = "SPY", TradingEnabled = false }];
@@ -207,6 +210,7 @@ public sealed class ForexOnboardingTests
         Assert.Equal("shares", rows.Single(x => x.Symbol == "SPY").QuantityUnit); Assert.Equal("unknown", rows.Single(x => x.Symbol == "REMOVED").ProfitCurrency);
         var engine = new TradingEngineStatusService();
         using var provider = new ServiceCollection().AddLogging().AddSingleton<IInstrumentRegistryService>(registry)
+            .AddSingleton<IForexFeedConsistencyDiagnostics>(new FeedDiagnostics(feedState))
             .AddSingleton<ILatestMarketDataService>(new LatestMarketDataService(trading: Options.Create(f.Trading)))
             .AddSingleton<IInstrumentRolloutService>(new InstrumentRolloutService(f, registry, engine, Options.Create(new InstrumentRolloutSettings()), Options.Create(f.Trading), f))
             .BuildServiceProvider();
@@ -214,6 +218,17 @@ public sealed class ForexOnboardingTests
         var html = await renderer.Dispatcher.InvokeAsync(async () => (await renderer.RenderComponentAsync<TradingBot.Web.Pages.Instruments>()).ToHtmlString());
         Assert.Contains("EUR/USD", html); Assert.Contains("USD/EUR", html); Assert.Contains("shares", html); Assert.Contains("SPY", html);
         Assert.Contains("trade volume/VWAP unavailable", html); Assert.Contains("Readiness does not enable orders", html);
+        if (feedState != "Healthy") Assert.Contains("FX prices are not verified. New entries are blocked.", html);
+        else Assert.DoesNotContain("FX prices are not verified. New entries are blocked.", html);
+        if (feedState != "Waiting") Assert.Contains("Last price-feed incident", html);
+    }
+
+    private sealed class FeedDiagnostics(string state) : IForexFeedConsistencyDiagnostics
+    {
+        public IReadOnlyList<ForexFeedConsistencySnapshot> GetFeedConsistency() => state == "Waiting" ? [] :
+            [new("EURUSD", state, state == "Healthy", "Price comparison test", DateTime.UtcNow,
+                "1.1", "1.10002", "1.1", "1.10002", 1, 5, 1, 4,
+                DateTime.UtcNow.AddMinutes(-1), "Previously mismatched prices", 5)];
     }
 
     private static CanonicalMarketDataEvent Event(MarketDatasetRecord row) => new()

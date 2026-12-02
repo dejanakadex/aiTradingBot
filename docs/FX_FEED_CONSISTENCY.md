@@ -1,0 +1,44 @@
+# Automatska provjera FX cijena
+
+## Razlog i opseg
+
+Dana 2.12.2026. EUR/USD `BidAsk` callbackovi sadržavali su pozitivne cijene blizu nule, dok su odvojeni minutni MIDPOINT barovi bili oko 1,08. Provjera pozitivnosti i pravilnog spreada nije dovoljna. Ova nadogradnja otkriva neslaganje prije objave kotacije u pipeline, SQLite quality stanje, Parquet i kratke agregate. Ne prepravlja cijene i ne uvodi fiksni EUR/USD cjenovni prag. SPY/stock pretplate ostaju nepromijenjene.
+
+Za svaki FX instrument stvarni adapter uz `reqTickByTickData(BidAsk)` otvara zasebnu `reqMktData` L1 pretplatu **istog ugovora**. Bid se uspoređuje s bidom, ask s askom. L1 mora potvrditi real-time tip 1; frozen/delayed nije dovoljan. Zasebni request ID-jevi i stanje sprječavaju miješanje instrumenata ili prethodnih pretplata.
+
+To su dva API toka istog brokera, **ne dva neovisna pružatelja cijena**. Podudarna pogrešna cijena u oba toka i dalje može proći. Uzrok ranije greške u TWS-u, prijenosu ili SDK-u nije dokazan; zaštita nije dokaz popravka tog vanjskog uzroka. Povijesni audit i usporedba s minute history ostaju potrebni.
+
+## Pravila
+
+`MarketDataCollection:ForexFeedConsistency` vrijedi za svaki IBKR FX tick stream, bez opcije isključivanja:
+
+| Postavka | Zadano | Značenje |
+| --- | --- | --- |
+| `MaximumDeviationBps` | 5 | Najveće relativno odstupanje svake strane od njezine L1 reference (0,05%). Sanity provjera, ne kriterij profita ili spread. |
+| `ReferenceMaximumAgeSeconds` | 5 | Maksimalna lokalna starost svake strane reference. |
+| `RequiredConsecutiveMatches` | 5 | Najmanje toliko uzastopnih podudarnih opažanja. |
+| `MinimumObservationSeconds` | 2 | Ta opažanja moraju obuhvatiti barem dvije sekunde. |
+| `StartupTimeoutSeconds` | 15 | Dolazni tickovi bez uporabljive reference nakon ove granice prekidaju pokušaj. |
+
+Vremenske granice provjere koriste monotoni sat, pa Windows resync ne produljuje valjanost. L1 size update osvježava već poznatu cijenu svoje strane; ne stvara nedostajuću cijenu. Početno čekanje i potvrđivanje ne objavljuju tickove. Ako nema nikakvih tickova, postojeći heartbeat timeout ostaje krajnja zaštita prikupljanja; UI i novi ulazi ranije prepoznaju zastarjelu potvrdu.
+
+Neslaganje, neispravna cijena, nedostupna/zastarjela referenca nakon potvrde, ne-real-time referenca ili brokerski prekid trajno blokiraju tu generaciju pretplate. Niti jedna strana sumnjivog para ne ulazi u kanal. Kanal se zatvara s razlogom; postojeći kolektor bilježi coverage gap, resetira FX agregate i obnavlja pretplatu uz backoff. Backoff se resetira tek nakon prihvaćenih podataka. Nova generacija počinje bez referentnih cijena i mora ponovno proći potvrdu.
+
+Warmup je zaseban trajni coverage gap. Završava jedan vremenski tick prije receipt vremena prvog verificiranog događaja, tako da ga replay ne odbaci. Normalni podaci već u redu ostaju sačuvani. Stare snimke i odbijeni dan ne mijenjaju se.
+
+Neposredno prije svakog stvarnog FX BUY submit/modify poziva adapter ponovno zahtijeva svježu uspješnu provjeru za taj instrument. Postojeće provjere rizika, starosti kotacije, paper dopuštenja i ugovora ostaju. SELL zaštita/izlaz i otkazivanje naloga ne ovise o ovoj novoj BUY provjeri. Provjera ne otkazuje već poslane naloge i ne zatvara postojeću poziciju.
+
+## Upozorenja i pregled
+
+- NLog na prijelazu u grešku zapisuje `FX feed consistency`, instrument, stanje i razlog; mismatch uključuje oba para i prag. Ne zapisuje se Error za svaki sljedeći tick istog incidenta.
+- Razlog prekida sprema se u `TickCoverageGapRecords`. Početne provjere također imaju eksplicitan gap; minute backfill ne popravlja tickove.
+- `/api/market-data/forex-consistency` prikazuje stanje, cijene, broj prihvaćenih/zadržanih parova, prag i posljednji incident. Brojači su za aktualnu generaciju pretplate.
+- `/instruments` osvježava prikaz svake dvije sekunde iz memorije, bez periodičkih SQL upita. Nepotvrđene FX cijene prikazuje kao nedostupne, s upozorenjem o blokiranim novim ulazima. Posljednji incident ostaje vidljiv nakon oporavka unutar istog procesa; nakon restarta povijest ostaje u bazi i logovima.
+
+Nema e-maila ili vanjskih obavijesti. Prikaz ne uključuje automatsko dopuštenje trgovanja. Aktivni EUR/USD kolektor ostaje AnalysisOnly, s read-only adapterom i isključenim nalozima.
+
+## Provjera i preostali posao
+
+Automatski testovi pokrivaju pozitivne cijene 0,00001–0,00073 naspram L1 oko 1,08, neispravne i prekrižene parove, oba uvjeta warmupa, stare/nedostajuće/delayed reference, monotoni sat, izolaciju instrumenata i request ID-jeva, terminalnu grešku, novu generaciju, upozorenja, atomsku blokadu para u stvarnom adapter kanalu te FX BUY zaštitu uz očuvane stock/SELL putove. Test prikaza provjerava čekanje, neslaganje i oporavak uz zadržani incident.
+
+Stvarni kratki read-only test potvrđuje integraciju i primanje reference, ne ponašanje svih kvarova niti cjelodnevnu stabilnost. N5, FX-12, paper order ciklus i profitabilnost time nisu završeni. Prije novog istraživačkog kruga treba pregledati dulju sesiju uz ovu zaštitu, potvrditi pokrivenost i obnoviti unaprijed rezervirane vremenske podjele. Odbijeni krug v3 ostaje odbijen.

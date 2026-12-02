@@ -312,6 +312,7 @@ try
     app.MapGet("/api/market-data/incidents", async (int? count, IMarketDataQualityService quality, CancellationToken cancellationToken) =>
         Results.Ok(await quality.GetRecentIncidentsAsync(count ?? 100, cancellationToken)));
     app.MapGet("/api/market-data/latest", (ILatestMarketDataService latest) => Results.Ok(latest.GetAll()));
+    app.MapGet("/api/market-data/forex-consistency", (IForexFeedConsistencyDiagnostics diagnostics) => Results.Ok(diagnostics.GetFeedConsistency()));
     app.MapGet("/api/market-data/collection", (IMarketDataCollectionStatusService collection) => Results.Ok(collection.GetAll()));
     app.MapGet("/api/market-data/tick-gaps", async (int? count, IDbContextFactory<TradingBotDbContext> factory, CancellationToken cancellationToken) =>
     {

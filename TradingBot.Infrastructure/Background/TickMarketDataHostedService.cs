@@ -142,9 +142,9 @@ public sealed class TickMarketDataHostedService : BackgroundService
                 gapStart = subscribedAt;
                 _status.ReportStatus(key, IsRegularSession(instrument, subscribedAt) ? MarketDataCollectionStatus.Live : MarketDataCollectionStatus.IdleOutsideSession,
                     "Tick requests active; waiting for broker callbacks.", true, true, subscribedAt);
-                delay = _settings.ReconnectInitialDelaySeconds;
                 var lastActivity = subscribedAt;
                 var lastDropped = 0L;
+                var awaitingVerifiedFx = subscription is IbkrBrokerService.TickSubscription { ConsistencyGuard: not null };
 
                 while (!token.IsCancellationRequested)
                 {
@@ -180,6 +180,16 @@ public sealed class TickMarketDataHostedService : BackgroundService
                     if (!available) throw new IOException("Tick channel completed.");
                     while (subscription.Reader.TryRead(out var marketEvent))
                     {
+                        if (awaitingVerifiedFx)
+                        {
+                            // Withheld warmup ticks cannot be repaired by historical minute bars.
+                            // Gap ends before the first verified event, which remains usable in replay.
+                            var warmupEnd = marketEvent.ReceivedTimeUtc.AddTicks(-1);
+                            if (subscribedAt < warmupEnd)
+                                await RecordGapAsync(instrument, subscribedAt, warmupEnd,
+                                    "FX cross-feed verification warmup; unverified ticks withheld.", 0, token).ConfigureAwait(false);
+                            awaitingVerifiedFx = false;
+                        }
                         var dequeued = _clock.UtcNow;
                         var processingStarted = Stopwatch.GetTimestamp();
                         var queueMs = marketEvent.EnqueuedMonotonicTimestamp > 0
@@ -199,6 +209,7 @@ public sealed class TickMarketDataHostedService : BackgroundService
                         }
                         if (!assessment.CanPersist)
                             throw new IOException($"Tick quality rejected: {assessment.Status} {assessment.Reason}");
+                        delay = _settings.ReconnectInitialDelaySeconds; // Reset backoff only after actual accepted data.
                         if (assessment.IsHealthy && _shortSignals != null && instrument.InstrumentType != InstrumentType.Forex)
                             await _shortSignals.ProcessAsync(instrument, marketEvent.ReceivedTimeUtc, token).ConfigureAwait(false);
                         lastActivity = _clock.UtcNow;

@@ -15,7 +15,7 @@ using TradingBot.Infrastructure.Options;
 
 namespace TradingBot.Infrastructure.Services
 {
-    public sealed partial class IbkrBrokerService : DefaultEWrapper, IIbkrAdapter, IIbkrRuntimeDiagnostics, IForexBrokerRules, IOrderExecutionService, IOrderModificationService, IAccountService, IPositionService, IMarketDataService, ITickMarketDataService, IDisposable
+    public sealed partial class IbkrBrokerService : DefaultEWrapper, IIbkrAdapter, IIbkrRuntimeDiagnostics, IForexFeedConsistencyDiagnostics, IForexBrokerRules, IOrderExecutionService, IOrderModificationService, IAccountService, IPositionService, IMarketDataService, ITickMarketDataService, IDisposable
     {
         private static readonly TimeSpan BrokerResponseTimeout = TimeSpan.FromSeconds(10);
         private static readonly string[] AccountSummaryTags = ["NetLiquidation", "AvailableFunds", "BuyingPower", "MaintMarginReq"];
@@ -32,6 +32,9 @@ namespace TradingBot.Infrastructure.Services
         private readonly ConcurrentDictionary<int, HistoricalBarsRequest> _historicalRequests = new();
         private readonly ConcurrentDictionary<int, StreamingSubscription> _subscriptions = new();
         private readonly ConcurrentDictionary<int, TickSubscription> _tickSubscriptions = new();
+        private readonly ConcurrentDictionary<int, TickSubscription> _fxReferenceSubscriptions = new();
+        private readonly ConcurrentDictionary<string, ForexFeedConsistencyGuard> _fxFeedGuards = new(StringComparer.OrdinalIgnoreCase);
+        private readonly ForexFeedConsistencySettings _fxFeedSettings;
         private readonly ConcurrentDictionary<int, ContractDetailsRequest> _contractRequests = new();
         private readonly ConcurrentDictionary<string, int> _marketDataErrors = new(StringComparer.OrdinalIgnoreCase);
         private readonly ConcurrentDictionary<string, decimal> _commissionsByExecutionId = new(StringComparer.OrdinalIgnoreCase);
@@ -58,6 +61,9 @@ namespace TradingBot.Infrastructure.Services
             _options = options ?? throw new ArgumentNullException(nameof(options));
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
             _tickQueueCapacity = collectionSettings?.Value.TickQueueCapacity ?? 8192;
+            _fxFeedSettings = collectionSettings?.Value.ForexFeedConsistency ?? new();
+            if (_fxFeedSettings.GetValidationErrors().Count != 0)
+                throw new ArgumentException(string.Join(" ", _fxFeedSettings.GetValidationErrors()));
             _instruments = (tradingSettings?.Value ?? new TradingSettings()).GetConfiguredInstruments();
             _fxTrading = tradingSettings?.Value ?? new TradingSettings();
             _fxExecution = forexExecution?.Value ?? new ForexExecutionSettings();
@@ -69,6 +75,8 @@ namespace TradingBot.Infrastructure.Services
         public bool ManagedAccountsReceived => _managedAccountsReceived;
         public bool? ConfiguredAccountRecognized => _configuredAccountRecognized;
         public int? GetMarketDataErrorCode(string symbol) => _marketDataErrors.TryGetValue(symbol, out var code) ? code : null;
+        public IReadOnlyList<ForexFeedConsistencySnapshot> GetFeedConsistency() => _fxFeedGuards.Values
+            .Select(x => x.Snapshot()).OrderBy(x => x.InstrumentId).ToArray();
 
         public event Func<ConnectionStatus, Task>? ConnectionStatusChanged;
         public event Func<bool, Task>? ReadinessChanged;
@@ -223,6 +231,7 @@ namespace TradingBot.Infrastructure.Services
                     request.ParentBrokerOrderId,
                     request.Transmit);
 
+                EnsureForexEntryFeed(request, contract);
                 client.placeOrder(orderId, contract, order);
 
                 try
@@ -284,6 +293,7 @@ namespace TradingBot.Infrastructure.Services
                     request.LimitPrice,
                     request.StopPrice);
 
+                EnsureForexEntryFeed(request, contract);
                 client.placeOrder(orderId, contract, order);
 
                 try
@@ -445,18 +455,40 @@ namespace TradingBot.Infrastructure.Services
             var client = GetConnectedClient();
             var tradeId = GetNextRequestId();
             var quoteId = GetNextRequestId();
+            var referenceId = profile.RequestTrades ? 0 : GetNextRequestId();
             var subscription = new TickSubscription(instrumentId, symbol, _tickQueueCapacity, () =>
             {
                 _tickSubscriptions.TryRemove(tradeId, out _);
                 _tickSubscriptions.TryRemove(quoteId, out _);
+                if (referenceId != 0)
+                {
+                    _fxReferenceSubscriptions.TryRemove(referenceId, out _);
+                    TryBrokerCall(() => client.cancelMktData(referenceId), "cancel FX L1 reference");
+                }
                 if (profile.RequestTrades) TryBrokerCall(() => client.cancelTickByTickData(tradeId), "cancel trade tick data");
                 TryBrokerCall(() => client.cancelTickByTickData(quoteId), "cancel bid/ask tick data");
             }, profile.TickSource, profile.RequestTrades);
+            if (referenceId != 0)
+            {
+                var previous = _fxFeedGuards.GetValueOrDefault(instrumentId)?.Snapshot();
+                var guard = new ForexFeedConsistencyGuard(instrumentId, _fxFeedSettings, changed: snapshot =>
+                {
+                    var level = snapshot.State is "Healthy" or "WarmingUp" or "WaitingForReference" or "Stopped"
+                        ? LogLevel.Information : LogLevel.Error;
+                    _logger.Log(level, "FX feed consistency Instrument={Instrument} State={State} CanUsePrices={CanUsePrices} Reason={Reason}",
+                        snapshot.InstrumentId, snapshot.State, snapshot.CanUsePrices, snapshot.Reason);
+                    if (level == LogLevel.Error) subscription.Complete(snapshot.Reason);
+                }, previous: previous);
+                subscription.ConsistencyGuard = guard;
+                _fxFeedGuards[instrumentId] = guard;
+                _fxReferenceSubscriptions[referenceId] = subscription;
+            }
             if (profile.RequestTrades) _tickSubscriptions[tradeId] = subscription;
             _tickSubscriptions[quoteId] = subscription;
             try
             {
                 if (profile.RequestTrades) client.reqTickByTickData(tradeId, contract, "AllLast", 0, false);
+                if (referenceId != 0) client.reqMktData(referenceId, contract, "", false, false, []);
                 client.reqTickByTickData(quoteId, contract, "BidAsk", 0, false);
                 return Task.FromResult<ITickMarketDataSubscription>(subscription);
             }
@@ -575,9 +607,12 @@ namespace TradingBot.Infrastructure.Services
                 _marketDataErrors[tickSubscription.Symbol] = errorCode;
                 tickSubscription.Complete($"IBKR tick request error {errorCode}: {errorMsg}");
             }
+            if (_fxReferenceSubscriptions.TryGetValue(id, out var referenceSubscription))
+                referenceSubscription.Complete($"FX L1 reference request failed with broker code {errorCode}; tick prices blocked.");
 
             if (errorCode is 1100 or 1300)
             {
+                foreach (var guard in _fxFeedGuards.Values) guard.Disconnect();
                 Volatile.Write(ref _upstreamUnavailable, 1);
                 _ = PublishReadinessAsync(false);
                 _ = PublishConnectionStatusAsync(ConnectionStatus.Disconnected);
@@ -892,6 +927,24 @@ namespace TradingBot.Infrastructure.Services
                 subscription.PublishQuote(time, bidPrice, askPrice, bidSize, askSize);
                 _marketDataErrors.TryRemove(subscription.Symbol, out _);
             }
+        }
+
+        public override void tickPrice(int tickerId, int field, double price, TickAttrib attribs)
+        {
+            if (_fxReferenceSubscriptions.TryGetValue(tickerId, out var subscription))
+                subscription.ConsistencyGuard?.ReferencePrice(field, price);
+        }
+
+        public override void tickSize(int tickerId, int field, decimal size)
+        {
+            if (size >= 0 && size != decimal.MaxValue && _fxReferenceSubscriptions.TryGetValue(tickerId, out var subscription))
+                subscription.ConsistencyGuard?.ReferenceSize(field);
+        }
+
+        public override void marketDataType(int reqId, int marketDataType)
+        {
+            if (_fxReferenceSubscriptions.TryGetValue(reqId, out var subscription))
+                subscription.ConsistencyGuard?.ReferenceType(marketDataType);
         }
 
         public override void historicalDataUpdate(int reqId, Bar bar)
@@ -1471,6 +1524,7 @@ namespace TradingBot.Infrastructure.Services
 
         internal sealed class TickSubscription : ITickMarketDataSubscription
         {
+            internal ForexFeedConsistencyGuard? ConsistencyGuard { get; set; }
             private readonly Channel<CanonicalMarketDataEvent> _channel;
             private readonly Action _dispose;
             private readonly string _sessionId = Guid.NewGuid().ToString("N");
@@ -1506,6 +1560,12 @@ namespace TradingBot.Infrastructure.Services
 
             public void PublishQuote(long epochSeconds, double bidPrice, double askPrice, decimal bidSize, decimal askSize)
             {
+                if (_disposed != 0) return;
+                if (ConsistencyGuard != null && !ConsistencyGuard.Accept(bidPrice, askPrice, out var failure))
+                {
+                    if (failure != null) Complete(failure);
+                    return;
+                }
                 if (!_allowTrades)
                 {
                     // Validate the callback as a pair before writing either side. Otherwise a zero/NaN
@@ -1563,13 +1623,18 @@ namespace TradingBot.Infrastructure.Services
                 if (!_channel.Writer.TryWrite(marketEvent)) Interlocked.Increment(ref _droppedEvents);
             }
 
-            public void Complete(string reason) => _channel.Writer.TryComplete(new IOException(reason));
+            public void Complete(string reason)
+            {
+                ConsistencyGuard?.Fail(reason);
+                _channel.Writer.TryComplete(new IOException(reason));
+            }
 
             public ValueTask DisposeAsync()
             {
                 if (Interlocked.Exchange(ref _disposed, 1) == 0)
                 {
                     _dispose();
+                    ConsistencyGuard?.Stop();
                     _channel.Writer.TryComplete();
                 }
                 return ValueTask.CompletedTask;

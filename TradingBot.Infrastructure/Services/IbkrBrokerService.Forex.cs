@@ -109,6 +109,21 @@ public sealed partial class IbkrBrokerService
                 throw new InvalidOperationException("FX order price is off the broker price grid.");
     }
 
+    private void EnsureForexEntryFeed(OrderRequestDto request, Contract contract)
+    {
+        if (contract.SecType != "CASH" || request.Side != "BUY") return;
+        var instrument = ResolveInstrument(request.Symbol);
+        ValidateForexEntryFeed(contract.SecType, request.Side,
+            _fxFeedGuards.GetValueOrDefault(instrument.InstrumentId)?.Snapshot());
+    }
+
+    internal static void ValidateForexEntryFeed(string securityType, string side, ForexFeedConsistencySnapshot? feed)
+    {
+        // Protective SELL exits and cancellations remain available during a feed incident.
+        if (securityType == "CASH" && side == "BUY" && feed?.CanUsePrices != true)
+            throw new InvalidOperationException("FX entry blocked: fresh agreeing real-time L1 and tick bid/ask are required.");
+    }
+
     public override void execDetailsProtoBuf(IBApi.protobuf.ExecutionDetails data)
     {
         if (data.Contract == null || data.Execution == null) return;

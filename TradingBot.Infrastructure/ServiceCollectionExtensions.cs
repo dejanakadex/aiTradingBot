@@ -28,6 +28,7 @@ namespace TradingBot.Infrastructure
             services.TryAddSingleton<IPositionService>(sp => sp.GetRequiredService<IbkrBrokerService>());
             services.TryAddSingleton<IMarketDataService>(sp => sp.GetRequiredService<IbkrBrokerService>());
             services.TryAddSingleton<ITickMarketDataService>(sp => sp.GetRequiredService<IbkrBrokerService>());
+            services.TryAddSingleton<IForexFeedConsistencyDiagnostics>(sp => sp.GetRequiredService<IbkrBrokerService>());
             services.TryAddSingleton<IIbkrConnectionService, IbkrConnectionService>();
             services.AddSingleton<ITradingEngineStatusService, TradingEngineStatusService>();
             services.AddSingleton<IOperatingModeService, OperatingModeService>();

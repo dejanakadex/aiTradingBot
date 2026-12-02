@@ -4,6 +4,8 @@
 @inject TradingBot.Application.Interfaces.IInstrumentRegistryService Registry
 @inject TradingBot.Application.Interfaces.IInstrumentRolloutService Rollout
 @inject TradingBot.Application.Interfaces.ILatestMarketDataService Latest
+@inject TradingBot.Application.Interfaces.IForexFeedConsistencyDiagnostics FeedDiagnostics
+@implements IAsyncDisposable
 
 <PageTitle>Instruments &amp; readiness</PageTitle>
 <section class="table-page">
@@ -15,14 +17,34 @@
     {
         var quote = Latest.Get(item.InstrumentId);
         var evaluation = _evaluations.GetValueOrDefault(item.InstrumentId);
+        var feed = FeedDiagnostics.GetFeedConsistency().FirstOrDefault(x => x.InstrumentId == item.InstrumentId);
+        var blocked = item.InstrumentType == InstrumentType.Forex && feed?.CanUsePrices != true;
         <section class="panel">
             <h2>@item.DisplaySymbol — @item.Status</h2>
+            @if (blocked)
+            {
+                <div class="alert alert-danger" role="alert">
+                    <strong>FX prices are not verified. New entries are blocked.</strong>
+                    <p>@(feed?.Reason ?? "Waiting for independent real-time price confirmation.")</p>
+                </div>
+            }
+            @if (feed != null)
+            {
+                <p>Price check: <strong>@(feed.CanUsePrices ? "Verified" : feed.State)</strong>.
+                    Tick bid/ask: @feed.TickBid / @feed.TickAsk. Reference: @feed.ReferenceBid / @feed.ReferenceAsk.</p>
+                @if (feed.LastIncidentUtc.HasValue)
+                {
+                    <div class="alert alert-warning" role="status">
+                        Last price-feed incident (UTC): @feed.LastIncidentUtc.Value.ToString("u"). @feed.LastIncidentReason
+                    </div>
+                }
+            }
             <dl>
                 <dt>Instrument</dt><dd>@item.InstrumentId · @item.SecurityType · @item.Exchange</dd>
                 <dt>Collection configured</dt><dd>@item.CollectionEnabled</dd>
                 <dt>Trading requested</dt><dd>@item.TradingRequested</dd>
                 <dt>Quantity unit</dt><dd>@item.QuantityUnit</dd>
-                <dt>Bid / Ask (@item.PriceUnit)</dt><dd>@Price(quote?.Bid) / @Price(quote?.Ask)</dd>
+                <dt>Bid / Ask (@item.PriceUnit)</dt><dd>@(blocked ? "Unavailable — price check required" : $"{Price(quote?.Bid)} / {Price(quote?.Ask)}")</dd>
                 <dt>Quote time (UTC)</dt><dd>@(quote?.BidTimeUtc?.ToString("u") ?? "Unavailable")</dd>
                 <dt>Data basis</dt><dd>@(item.InstrumentType == InstrumentType.Forex ? "Bid/ask → short midpoint bars; minute MIDPOINT history; trade volume/VWAP unavailable" : "Trades, quotes and trade volume")</dd>
                 <dt>Strategies</dt><dd>@string.Join(", ", item.StrategyIds)</dd>
@@ -42,7 +64,29 @@
     private IReadOnlyList<InstrumentRegistrySnapshot> _instruments = [];
     private Dictionary<string, InstrumentRolloutEvaluation> _evaluations = [];
     private string? _error;
-    protected override Task OnInitializedAsync() => RefreshAsync();
+    private readonly CancellationTokenSource _refreshCancellation = new();
+    private Task? _feedRefresh;
+    protected override async Task OnInitializedAsync()
+    {
+        await RefreshAsync();
+        _feedRefresh = RefreshFeedAsync(_refreshCancellation.Token);
+    }
+    private async Task RefreshFeedAsync(CancellationToken token)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(2));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(token))
+                await InvokeAsync(StateHasChanged); // In-memory feed diagnostics only; no recurring database queries.
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+    }
+    public async ValueTask DisposeAsync()
+    {
+        await _refreshCancellation.CancelAsync();
+        if (_feedRefresh != null) await _feedRefresh;
+        _refreshCancellation.Dispose();
+    }
     private async Task RefreshAsync()
     {
         try

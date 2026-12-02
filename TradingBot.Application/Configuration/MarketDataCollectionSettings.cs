@@ -13,6 +13,7 @@ namespace TradingBot.Application.Configuration
         public int MaximumGapFillLookbackMinutes { get; set; } = 1440;
         public int TickHeartbeatTimeoutSeconds { get; set; } = 60;
         public int TickQueueCapacity { get; set; } = 8192;
+        public ForexFeedConsistencySettings ForexFeedConsistency { get; set; } = new();
         // Opt-in derived-state checkpoints for AnalysisOnly collection. Trading retains per-event persistence.
         public int QualityStateCheckpointMilliseconds { get; set; } = 0;
         public int QualityStateMaximumLagMilliseconds { get; set; } = 5000;
@@ -20,6 +21,7 @@ namespace TradingBot.Application.Configuration
         public IReadOnlyList<string> GetValidationErrors()
         {
             var errors = new List<string>();
+            errors.AddRange(ForexFeedConsistency?.GetValidationErrors() ?? ["ForexFeedConsistency settings required."]);
             if (MonitorIntervalSeconds <= 0) errors.Add("MarketDataCollection:MonitorIntervalSeconds must be greater than zero.");
             if (HeartbeatGraceSeconds < 0) errors.Add("MarketDataCollection:HeartbeatGraceSeconds cannot be negative.");
             if (HeartbeatIntervalMultiplier < 1m) errors.Add("MarketDataCollection:HeartbeatIntervalMultiplier must be at least 1.");
