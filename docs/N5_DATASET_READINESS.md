@@ -1,5 +1,7 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
+**Aktualno 3.12. navečer:** provjera nove zaštite i nova rezervacija v4 opisane su u [zadnjem odjeljku](#dnevna-provjera-zaštite-i-rezervacija-v4--3122026). Raniji kalendari i odbijeni krugovi ostaju povijesni dokazi.
+
 2.12.2026. **N5 je u tijeku.** Najnoviji nastavak i otvoreni problemi opisani su na kraju dokumenta. Implementirana je dodatna offline provjera i priprema istraživačkog skupa. Buduće reprezentativne sesije i završni uzorak još ne postoje; prolaz tehničkih testova nije završetak N5. Kolektor ostaje AnalysisOnly/read-only, bez naloga i model approvala. SPY i postojeći FX put ostaju sačuvani.
 
 ## Razvojni podaci i dokazi
@@ -427,3 +429,44 @@ Novi dijagnostički projekt gradi se bez upozorenja i provjeren je stvarnom read
 ## Automatska zaštita od neslaganja — 3.12.2026.
 
 **Automatska FX provjera cijena, 3.12.2026.:** zasebni real-time L1 i tick BidAsk istog ugovora uspoređuju se prije pohrane. Neslaganje blokira cijeli par i nove FX BUY naloge, bilježi upozorenje/coverage gap i zahtijeva ponovno potvrđivanje nakon obnove. UI prikazuje blokadu i posljednji incident. **893/893 Release testova** i IBKR publish/guards prolaze. Runtime `29c1457` provjeren je na stvarnom read-only feedu: do 00:15:46 Zagreb prihvaćeno 176 parova, 30 obnova reference, bez tick reconnecta. Obnova L1 ispravlja početne prekide zbog mirovanja cijena. Zamrznuta minuta ima 42 potpuna para po 1,08383–1,08388, ali samo 9/11 kratkih barova; to nije reprezentativna sesija. Baza i dalje ima nula naloga/modela. Uzrok incidenta 2.12. nije dokazan, krug v3 ostaje odbijen, N5/FX-12 ostaju otvoreni. [Pravila](FX_FEED_CONSISTENCY.md), [dokaz](evidence/fx-feed-consistency-2026-12-03.json).
+
+
+## Dnevna provjera zaštite i rezervacija v4 — 3.12.2026.
+
+Analiziran je cijeli fiksni raspon **09–17 Zagreb**, uz isti runtime `29c1457` i isti proces kolektora od 00:13. Nisu promijenjeni pragovi, konfiguracija, modeli ili dopuštenja naloga. [Strukturirani dokaz](evidence/n5-day-session-2026-12-03.json).
+
+### Stvarne reakcije zaštite
+
+U **06:02:32** i **06:02:48** L1 je vratio sentinel `-1`, odnosno nedostupnu cijenu. Zaštita je blokirala podatke, zapisala incident i ponovno potvrdila referencu u 06:03:08. To nije prihvaćena negativna tržišna cijena. Nema novog `Mismatch` upozorenja nalik incidentu s cijenama blizu nule od 2.12.
+
+U **06:27:43** TWS je prijavio 1100, gubitak veze s IBKR-om. Lokalni API socket ostao je otvoren, ali bot ispravno nije tvrdio da je feed ponovno spreman. Veza je vraćena nakon pokretanja novog TWS procesa u **10:28:02**; kolektor se sam spojio i ponovno potvrdio kotacije u **10:28:55**. Nije utvrđeno zašto se prethodni TWS nije ranije oporavio. Vrijeme novog procesa ne dokazuje tko ga je pokrenuo.
+
+U **18:52:03** referenca je bila stara **11,681 s**, pa je zaštita ponovno blokirala tok. TWS 1100 slijedi u 18:52:13, a 1102 u 18:52:16; nova provjera prolazi u 18:52:23. Vremenska povezanost podupire prekid feeda, ali nije dokaz njegova osnovnog uzroka. Posljednji incident ostaje vidljiv na `/instruments` nakon povratka stanja Healthy; HTTP prikaz i trajni coverage zapisi stvarno su provjereni.
+
+### Cijeli dnevni uzorak
+
+Zamrznute su **7.864 Parquet datoteke**, s **992.174 događaja / 496.087 potpunih parova**. Naknadna usporedba cijelog izvornog raspona potvrđuje iste file hashove. Streaming audit i odvojeni pregled kvalitete imaju isti canonical SHA, bez duplikata ili odbijenih parova. Cijene su **1,08065–1,08412**; odvojeni povijesni put ima 480 minutnih barova u rasponu 1,08066–1,08412. Minutni backfill nije zamjena za izgubljene tickove.
+
+Prvi uporabljiv par je u 10:28:55 Zagreb, posljednji neposredno prije 17:00. Postoje **392 opažene minute**, **4.692/5.759 finalnih zdravih 5s prozora (81,47%)** i **4.667 zagrijanih feature frameova**, u jednoj callback sesiji. Sve preostale dnevne praznine nalaze se prije oporavka, ali cijeli unaprijed određeni raspon ostaje nazivnik. Dan **ne prolazi** obveznih 95%; ne preimenujemo kasniji dobar odsječak u zamjenski puni dan.
+
+Nema stale parova ili prekoračenja future tolerancije; 198 događaja ima tolerirano brokerovo vrijeme ispred primitka, najviše 32,824 ms. U opaženom toku postoji 68 razmaka iznad konfigurirane quote-gap granice, najdulji 6,359 s. To samo po sebi nije dokaz gubitka feeda, a kratki barovi nisu dokaz potpunih izvršnih labela. Pravila su dostupna za sve parove; nisu generirani trade rezultati, labele ili modeli.
+
+U 389 log prozora koji završavaju unutar dana nema processing/storage grešaka. Pipeline max **133,34 ms**, queue max **343,80 ms**, flush max **4,360 s**, enqueue-to-durable max **9,994 s**. N3 kriteriji nisu zadovoljeni. Log prozori i točne granice quote audita nisu isti skup događaja. N5 i FX-12 ostaju otvoreni.
+
+### Pravila i sljedeći budući krug
+
+Ponovno je pregledana [službena IBKR tablica veličina](https://gdcdyn.interactivebrokers.com/en/trading/forexOrderSize.php), a odvojena read-only proba potvrdila je ugovor i cjenovna pravila. Jedanaesto opažanje je u **19:25:28 Zagreb**, s veličinama pregledanim u 19:24:59; valjanost najdulje do **4.12. u 19:24:59**. [Novi dokaz](evidence/n5-rules-2026-12-03.json). Lokalna konfiguracija `TestResults/n5-day-20261203/research-100.json` čuva svih deset prethodnih opažanja i ne mijenja strategiju, troškove ili kapital. Prvi pokušaj konfiguracije imao je UTC offset zapis koji stroga proba nije prihvatila kao DateTimeKind.Utc; zapis je ispravljen u `Z` bez promjene stvarnog vremena pregleda. Nije bilo poziva naloga.
+
+[Rezervacija v4](evidence/n5-reserved-splits-v4-2026-12-03.json) zapisana je **3.12. u 19:28:59 Zagreb**, prije svih budućih prozora. Četiri uzastopna radna dana izbjegavaju vikend:
+
+| Particija | Početak Zagreb | Završetak Zagreb, isključivo | Dnevne prihvatne sesije |
+| --- | --- | --- | --- |
+| Trening | 7.12. 09:00 | 9.12. 09:00 | 7. i 8.12., 09–17 |
+| Validacija | 9.12. 09:00 | 10.12. 09:00 | 9.12., 09–17 |
+| Završni holdout | 10.12. 09:00 | 11.12. 09:00 | 10.12., 09–17 |
+
+Sadašnji dijagnostički podaci nisu dio v4. Plan je prošao postojeći stvarni CLI validator uz nepromijenjene zahtjeve **2/1/1 dana**, buffer **120 s**, najmanje **šest opaženih sati i 95% zdravih 5s prozora po dnevnoj sesiji** te minimume labela **100/30/50**. Stari v3 ostaje odbijen; novi holdout nije pročitan niti je počela njegova sesija. Generičke replay/evaluate naredbe još zahtijevaju operativnu provjeru vezivanja plana uz stvarne završetke labela; rezervacija sama ne završava N6/N7.
+
+**Prije početka:** 4.12. napraviti dodatnu operativnu provjeru dostupnosti feeda, bez biranja strategije prema tom danu; 7.12. prije 09:00 potvrditi TWS prijavu, zdravu referencu i nova pravila. Današnja pravila ne vrijede do ponedjeljka. Pravila treba obnavljati prije isteka i tijekom kruga; nije instalirana automatska obnova ni raspoređena provjera. Za konačni pregled cijele particije holdouta treba pričekati **11.12. nakon 09:00**, a uspjeh i tada ovisi o kvaliteti, labelama i evaluaciji. Ako jutarnja veza ponovno nedostaje, dan odbiti bez pomicanja granica nakon uvida u rezultate.
+
+Provjere ovog checkpointa: snapshot/source hashovi, cijeli stream audit, zaseban pregled pravila i podataka, validacija budućeg plana, zadržano UI upozorenje te nula operativnih naloga, izvršenja, tradeova i modela. Produkcijski kod nije mijenjan; nije ponavljana puna regresija za dokumentacijski checkpoint. Posljednjih 893 testova i GitHub CI ostaju dokaz prethodne implementacije, ne današnjeg novog testa. Kolektor je ostavljen AnalysisOnly/read-only; svi lokalni artefakti su u `TestResults/n5-day-20261203`.

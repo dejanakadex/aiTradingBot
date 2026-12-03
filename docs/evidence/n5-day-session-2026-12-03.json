@@ -1,0 +1,258 @@
+{
+  "dateLocal": "2026-12-03",
+  "timezone": "Europe/Zagreb",
+  "scope": "Fixed 09-17 Zagreb diagnostic session after FX consistency deployment. Not an accepted N5 training/validation/holdout day. No strategy returns or model approval.",
+  "runtime": {
+    "CapturedUtc": "2026-12-03T18:31:06.3589864Z",
+    "ProcessId": 23144,
+    "ReadOnly": true,
+    "Disabled": true,
+    "AnalysisOnly": true,
+    "LiveDisabled": true,
+    "FxPaperDisabled": true,
+    "AutomaticSignalsDisabled": true,
+    "RuntimeVersion": "1.0.0+29c1457c274169ff15140d232d97564fcb2bfdfc"
+  },
+  "feedAtFinalCheck": {
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "state": "Healthy",
+    "canUsePrices": true,
+    "reason": "Real-time L1 and tick bid/ask agree within the configured tolerance.",
+    "updatedUtc": "2026-12-03T18:30:16.8231283Z",
+    "tickBid": "1.08105",
+    "tickAsk": "1.08107",
+    "referenceBid": "1.08105",
+    "referenceAsk": "1.08107",
+    "marketDataType": 1,
+    "consecutiveMatches": 5,
+    "acceptedPairs": 30091,
+    "withheldPairs": 4,
+    "lastIncidentUtc": "2026-12-03T17:52:03.3098702Z",
+    "lastIncidentReason": "FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld. Bid age=11.681s, ask age=11.681s, type=1.",
+    "maximumDeviationBps": 5,
+    "referenceBidAgeSeconds": 0.0842342,
+    "referenceAskAgeSeconds": 0.0842331,
+    "referenceRefreshes": 137
+  },
+  "ui": {
+    "HttpStatus": 200,
+    "HasPriceCheck": true,
+    "HasLastIncident": true,
+    "HasReferenceFailure": true
+  },
+  "brokerIncidents": {
+    "missingReferenceMinusOneLocal": [
+      "06:02:32",
+      "06:02:48"
+    ],
+    "upstreamDisconnectedLocal": "06:27:43",
+    "twsProcessStartedLocal": "10:28:02",
+    "feedResumedLocal": "10:28:55",
+    "referenceAgeFailureLocal": "18:52:03",
+    "referenceAgeSeconds": 11.681,
+    "subsequent1100Local": "18:52:13",
+    "subsequent1102Local": "18:52:16",
+    "feedRequalifiedLocal": "18:52:23",
+    "mismatchEventsObserved": 0,
+    "note": "No proof of underlying TWS/provider cause; current TWS process start correlates with morning recovery. -1 is unavailable L1, not a usable negative exchange price."
+  },
+  "coverageRecordsSinceDeployment": [
+    [
+      "2026-12-02 23:13:17.9902066",
+      "2026-12-02 23:13:42.8596776",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    ],
+    [
+      "2026-12-02 23:13:42.8596776",
+      "2026-12-02 23:13:46.5262878",
+      "FX cross-feed verification warmup; unverified ticks withheld."
+    ],
+    [
+      "2026-12-03 05:02:31.0577633",
+      "2026-12-03 05:02:32.9900841",
+      "FX L1 field 1 invalid price -1."
+    ],
+    [
+      "2026-12-03 05:02:32.9900841",
+      "2026-12-03 05:02:48.0179263",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    ],
+    [
+      "2026-12-03 05:02:48.0179263",
+      "2026-12-03 05:02:48.0925347",
+      "FX L1 field 1 invalid price -1."
+    ],
+    [
+      "2026-12-03 05:02:48.0925347",
+      "2026-12-03 05:03:03.0997405",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    ],
+    [
+      "2026-12-03 05:03:03.0997405",
+      "2026-12-03 05:03:08.5935618",
+      "FX cross-feed verification warmup; unverified ticks withheld."
+    ],
+    [
+      "2026-12-03 05:27:40.2229685",
+      "2026-12-03 05:27:43.2700798",
+      "FX consistency requires new reference data after disconnect."
+    ],
+    [
+      "2026-12-03 05:27:43.2700798",
+      "2026-12-03 09:28:51.8321279",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    ],
+    [
+      "2026-12-03 09:28:51.8321279",
+      "2026-12-03 09:28:55.580733",
+      "FX cross-feed verification warmup; unverified ticks withheld."
+    ],
+    [
+      "2026-12-03 17:51:55.3141992",
+      "2026-12-03 17:52:03.3117034",
+      "FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld. Bid age=11.681s, ask age=11.681s, type=1."
+    ],
+    [
+      "2026-12-03 17:52:03.3117034",
+      "2026-12-03 17:52:18.3343651",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    ],
+    [
+      "2026-12-03 17:52:18.3343651",
+      "2026-12-03 17:52:23.9331805",
+      "FX cross-feed verification warmup; unverified ticks withheld."
+    ]
+  ],
+  "fixedDay": {
+    "fromUtc": "2026-12-03T08:00:00Z",
+    "toUtc": "2026-12-03T16:00:00Z",
+    "files": 7864,
+    "events": 992174,
+    "completePairs": 496087,
+    "duplicateEvents": 0,
+    "rejectedPairs": 0,
+    "callbackSessions": 1,
+    "observedMinutes": 392,
+    "final5sBars": 4692,
+    "expectedFinal5sWindows": 5759,
+    "coveragePercent": 81.47247786073972,
+    "featureReadyFrames": 4667,
+    "firstReceivedUtc": "2026-12-03T09:28:55.5807331Z",
+    "lastReceivedUtc": "2026-12-03T15:59:59.9605259Z",
+    "minimumPrice": 1.08065,
+    "maximumPrice": 1.08412,
+    "diagnostics": {
+      "rejectedQuoteEvents": 0,
+      "lateQuotes": 0,
+      "incompleteQuotes": 0,
+      "futureQuoteEvents": 0,
+      "toleratedFutureQuoteEvents": 198,
+      "maximumFutureLeadMilliseconds": 32.8243,
+      "staleQuoteEvents": 0,
+      "resetCount": 0,
+      "windows": {
+        "5": {
+          "completed": 4692,
+          "suppressed": 0
+        },
+        "15": {
+          "completed": 1564,
+          "suppressed": 0
+        }
+      }
+    },
+    "ruleAvailability": [
+      {
+        "dayUtc": "2026-12-03T00:00:00Z",
+        "pairs": 496087,
+        "stalePairs": 0,
+        "rulesUnavailablePairs": 0,
+        "gapsOverMaximum": 68,
+        "maximumGapSeconds": 6.3586642,
+        "spreadSumPips": 68532.9,
+        "maximumSpreadPips": 2.5,
+        "meanSpreadPips": 0.1381469379362894,
+        "spreadBuckets": [
+          495796,
+          273,
+          16,
+          2,
+          0
+        ],
+        "firstQuoteUtc": "2026-12-03T09:28:55.5807331Z",
+        "lastQuoteUtc": "2026-12-03T15:59:59.9605259Z",
+        "observedMinutes": 392,
+        "meanObservedMinuteRangePips": 1.8096938775510205
+      }
+    ],
+    "historicalMinuteComparison": {
+      "count": 480,
+      "timeframes": [
+        0
+      ],
+      "minLow": 1.08066,
+      "maxHigh": 1.08412
+    },
+    "accepted": false,
+    "rejection": "Missing morning ticks; 81.47% is below fixed 95% threshold. Minute backfill is not tick recovery.",
+    "manifestSha256": "F008D3AC930D264BA494A58E6D3E5A664B98E8CE15F2995DD14BC4C57174CEEF",
+    "canonicalSha256": "e84798ec429bab1356903f2a4c243ca86ce0b3bce4c950419a99d8230fb7cd14",
+    "featureSha256": "CDBFD5B8B2A3EAF7E51EAF98647D9571F3CF933947944EA3BDDB96E557745070"
+  },
+  "performance": {
+    "tickWindows": 389,
+    "events": 992076,
+    "failedProcessing": 0,
+    "sourceAgeOverTwoSeconds": 0,
+    "maxPipelineMs": 133.3433,
+    "maxQueueMonotonicMs": 343.8042,
+    "maxFlushMs": 4360.3376,
+    "maxEnqueueToDurableMs": 9994.4271,
+    "storageFailures": 0,
+    "localLatencyThresholdsMet": false
+  },
+  "operationalCounts": {
+    "Trades": 0,
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "NumericalModelRecords": 0
+  },
+  "rules": {
+    "passed": true,
+    "observedUtc": "2026-12-03T18:25:28.9805358Z",
+    "validUntilUtc": "2026-12-04T18:24:59.689531+00:00",
+    "historicalSnapshots": 11,
+    "newRulesDoNotBackfillPast": true
+  },
+  "newPlan": {
+    "path": "docs/evidence/n5-reserved-splits-v4-2026-12-03.json",
+    "sha256": "8ee03f742c541836a759a2529e2af00d4dc0590d27179be048401cb0cf3d15b5",
+    "validatedBy": "Actual fx-dataset-review execution validated v4 against unchanged research/evaluation profile; current diagnostic day is before all v4 partitions.",
+    "minimumObservedHoursPerDay": 6,
+    "minimumHealthy5sCoveragePercent": 95,
+    "minimumLabelCountsUnchanged": [
+      100,
+      30,
+      50
+    ],
+    "noFutureOrHoldoutDataRead": true
+  },
+  "checks": [
+    "Immutable snapshot verified twice against all source-range file hashes.",
+    "Full streaming aggregate/feature audit and independent dataset/rule review agree on 992174 events and canonical SHA.",
+    "Current guards, zero order/model counts and retained UI incident checked read-only.",
+    "Production code/configuration/process unchanged; no full regression rerun for evidence-only checkpoint. Prior release/CI 893 passed."
+  ],
+  "artifacts": {
+    "audit.json": "54cc99f4f4ef9f75f04edce386d765e2fefbd466ff0f4e3e21e0bbb8b62d602c",
+    "review.json": "9c3630b2a37366eb5f05173d96ef2fc52d84436db54b260a2ae14725aa3c84f7",
+    "quote-prices.json": "4bf8cebe162d31c1c53d474ca864ee4ae024c1d29eb2662b6396fb9717577166",
+    "coverage.json": "77178bff7cb8bff2d18e8ad68fd5148014934eb5471a355a1cfb5659ad0616db",
+    "latency.json": "6200e3b2b2af9d492a5e13bee255760f0ed33591eb7c7cbda4819f5baab606cb",
+    "rules-evidence.json": "2e708b3861b63f5d1b4399c153451b6d31124a08bc5afb82b124c64ea11a288c",
+    "research-100.json": "bb6e2200d2e6d1a980270153487b04a2f3d423bab85a2528befe4f7ed286d10c",
+    "settled-manifest-check.json": "97570c59470604beb12b60e70c5948083c58866ad5ec419288547a8c3de14d51",
+    "feed-events.log": "a9b020d6545235ee20ffafa8c8b16daa8bf27afcea280e2e2f9464d507d20ac5"
+  },
+  "localArtifacts": "TestResults/n5-day-20261203"
+}

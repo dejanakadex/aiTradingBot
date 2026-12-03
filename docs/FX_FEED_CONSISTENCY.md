@@ -54,3 +54,7 @@ Objavljen je runtime `29c1457`, uz svih šest zabrana/ograničenja AnalysisOnly 
 Zamrznuti **00:14–00:15 Zagreb** uzorak ima 16 datoteka sa svim provjerenim hashovima; unutar raspona su 84 događaja / **42 potpuna para**, jedna callback sesija, cijene **1,08383–1,08388**, bez nepotpunih, odbijenih ili stale parova. Nastalo je samo **9/11 finalnih 5s prozora**, bez 26-bar framea; tihi noćni uzorak ne zatvara N5. Operativna baza ima nula naloga, izvršenja, tradeova i modela. **893/893 testova** prolaze, kao i stvarni SDK publish/integrity guardovi.
 
 [Strukturirani dokaz](evidence/fx-feed-consistency-2026-12-03.json) razdvaja prvi pokušaj, ispravak i stvarnu provjeru. Prvi pokušaj bez osvježavanja reference uzrokovao je 11 dodatnih prekida; ti zapisi nisu izbrisani niti se taj interval smije prikazati kao kontinuirano prikupljanje. Novu zaštitu treba dalje promatrati u duljoj dnevnoj sesiji prije novog prihvatnog istraživačkog kruga.
+
+## Dnevna provjera — 3.12. navečer
+
+[Audit cijele sesije i stvarnih upozorenja](N5_DATASET_READINESS.md#dnevna-provjera-zaštite-i-rezervacija-v4--3122026) nalazi 496.087 potpunih normalnih parova bez mismatcha. Nedostupna L1 referenca i kasniji brokerski prekid pravilno su blokirani; upozorenje ostaje vidljivo nakon oporavka. Oporavak TWS-a tek u 10:28 ostavlja 81,47% pokrivenosti cijelog dana, pa N5 nije zatvoren. Runtime i pragovi nisu mijenjani. Novi rezervirani krug v4 ima dnevne sesije 7.–10.12.; pravila i dostupnost moraju se ponovno provjeriti prije početka.
