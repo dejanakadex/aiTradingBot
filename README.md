@@ -15,7 +15,7 @@ Ongoing work uses one branch: `trading-bot-v2`.
 
 - [Current completion audit and next steps (20 November 2026)](docs/NEXT_STEPS_2026-11-20.md) — remaining FX-12/replay/shadow/paper work, research acceptance criteria and deferred strategy/UI work. Implemented features do not establish profitability or real broker execution.
 - [FX price consistency guard](docs/FX_FEED_CONSISTENCY.md) — mandatory real-time L1/tick comparison, blocked suspect pairs, reconnect qualification and visible alerts. No trading enablement.
-- [N5 dataset preparation](docs/N5_DATASET_READINESS.md) — frozen evidence, continuous aggregate/feature audit, explicit immutable derivation (`fx-derive`) with a complete exclusion ledger and mandatory coverage, and predeclared future splits. Representative-session acceptance remains open; [v4 reserves 7–10 December 2026](docs/evidence/n5-reserved-splits-v4-2026-12-03.json). No orders or model approval.
+- [N5 dataset preparation](docs/N5_DATASET_READINESS.md) — frozen evidence, continuous aggregate/feature audit, explicit immutable derivation (`fx-derive`) with a complete exclusion ledger and mandatory coverage, and predeclared future splits. Representative-session acceptance remains open; v4 failed its first day after collection stopped; [v5 reserves 8–11 December 2026](docs/evidence/n5-reserved-splits-v5-2026-12-07.json). No orders or model approval.
 
 - [Detailed project review](docs/PROJECT_REVIEW.md) — code findings, evidence, test gaps and verification limits (Croatian).
 - [Proposed v2 plan](docs/V2_PLAN.md) — implementation phases and acceptance criteria, pending confirmation (Croatian).

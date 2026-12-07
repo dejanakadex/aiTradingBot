@@ -1,0 +1,10 @@
+{
+  "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+  "strategyId": "eurusd-patterns",
+  "reservedUtc": "2026-12-07T10:33:01.364766Z",
+  "trainingFromUtc": "2026-12-08T08:00:00Z",
+  "validationFromUtc": "2026-12-10T08:00:00Z",
+  "holdoutFromUtc": "2026-12-11T08:00:00Z",
+  "holdoutToUtc": "2026-12-12T08:00:00Z",
+  "boundaryBufferSeconds": 120
+}
