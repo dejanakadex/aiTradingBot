@@ -1,6 +1,6 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
-**Aktualno 7.12.:** v4 ne može proći prvi dan jer je prikupljanje obnovljeno tek u 11:31. Provjeren je oporavak, obnovljena pravila i unaprijed rezerviran [v5 za 8.–11.12.](#oporavak-prikupljanja-i-rezervacija-v5--7122026). Raniji kalendari i odbijeni krugovi ostaju povijesni dokazi.
+**Aktualno 8.12.:** v5 se prikuplja od početka dnevne sesije. [Jutarnji audit](#noćni-audit-i-početak-v5--8122026) ima 99,11% zdravih 5s prozora; cijeli dnevni prihvat čeka 17:00. Pravila vrijede do 9.12. u 10:16. Raniji kalendari i odbijeni krugovi ostaju povijesni dokazi.
 
 2.12.2026. **N5 je u tijeku.** Najnoviji nastavak i otvoreni problemi opisani su na kraju dokumenta. Implementirana je dodatna offline provjera i priprema istraživačkog skupa. Buduće reprezentativne sesije i završni uzorak još ne postoje; prolaz tehničkih testova nije završetak N5. Kolektor ostaje AnalysisOnly/read-only, bez naloga i model approvala. SPY i postojeći FX put ostaju sačuvani.
 
@@ -503,3 +503,30 @@ Dnevni prihvat i dalje koristi fiksno 09–17, najmanje šest sati i 95% zdravih
 **Prije 8.12. u 09:00** provjeriti da su računalo budno, TWS prijavljen i kolektor aktivan. Tijekom dnevnih prozora ne uspavljivati računalo. Pravila obnoviti prije isteka u 11:31, poželjno pri jutarnjoj provjeri, te ih redovito obnavljati prije isteka idućih dana. Nisu uvedeni automatsko pokretanje Windows procesa, buđenje, obnova pravila ili zakazane provjere. Pri noćnom TWS logoutu potreban je ponovni login; svaki prekid ostaje u dokazima.
 
 Restore/publish postojećeg runtimea, SDK/izvršni guardovi, stvarni read-only probe, audit, dataset review i usporedba hashova prolaze. Izolirani plan checker nakon ponovnog restorea s dostupnim NuGetom ima build bez upozorenja/grešaka; početni NU1900 bio je ograničen mrežnim pristupom. Produkcijski kod nije mijenjan: ranijih 893/893 testova ostaje prethodni regresijski dokaz, ne nova lokalna testna serija. [Strukturirani dokaz](evidence/n5-start-2026-12-07.json) veže lokalne izvještaje, hashove, guardove i ograničenja.
+
+
+## Noćni audit i početak v5 — 8.12.2026.
+
+U 10:16 Zagreb isti read-only kolektor PID 16000 prima svježe EUR/USD kotacije, bez restarta ili izmjene produkcijskog koda. Potvrđeno je svih šest izvršnih zaštita na naredbenom retku procesa; operativna baza ima nula tradeova, naloga, izvršenja i numeričkih modela. Završna provjera u 10:20 pokazuje Healthy, 21.975 prihvaćenih parova od posljednje obnove pretplate i slaganje tick/L1 cijena unutar postojeće tolerancije. To nije neovisna potvrda cijena drugog pružatelja.
+
+### Noćno prikupljanje
+
+Fiksni raspon **7.12. 23:15 → 8.12. 09:00 Zagreb** ima **254.932 potpuna para**, 572 minute s uporabljivom kotacijom, **6.531/7.019 zdravih 5s prozora (93,05%)** i 4.469 zagrijanih frameova. Audit čuva 26 coverage intervala/faza, devet callback sesija i osam potisnutih parova. Agregator odbija 388 stale quote događaja; nema nepotpunih parova, duplikata ili future događaja izvan tolerancije. Broj minuta s kotacijom ne dokazuje neprekidnu pokrivenost.
+
+Nakon logouta u 23:45 feed je potvrđen u 23:57:19. Oko 01:57, 02:57, 03:57, 04:57 i 05:57 ponavljaju se prekidi zbog nedovoljno svježe L1 reference, s automatskim oporavkom; periodičnost je opažena, uzrok nije dokazan. Neispravna referenca `-1` u 06:02 također je blokirana. IBKR 1100 u 06:27:44 završava porukom 1102 u 06:29:32 i potvrđenim kotacijama u 06:29:49. Podaci se ne popravljaju umetnutim tickovima ili pomicanjem vremena. Noćni postotak ne služi zamjeni dnevnog prozora N5.
+
+### Početak prvog trening dana
+
+Fiksni raspon **09:00–10:15 Zagreb** ima **78.401 potpuni par, 75 minuta s uporabljivim kotacijama, 891/899 zdravih 5s barova (99,11%) i 841 zagrijani frame**. Potpunost cijelog dana još nije potvrđena. Tri coverage zapisa čuvaju prekid 09:57:45,814–09:58:23,519, uz jedan potisnuti par. Jedan dijagnostički bid zapis označen `Stale/CanPersist=false` ostaje u izvorniku i audit ga eksplicitno izuzima; ne postoji tvrdnja da je cijeli sirovi dataset spreman za strogi trade replay.
+
+Problematična kotacija primljena je s dobi **16,306 s**, dok su monotono čekanje u redu **0,062 ms** i pipeline **22,641 ms**. Kašnjenje je već prisutno pri primitku, a nije nastalo u tom internom redu; točan uzrok kod brokera/prijenosa nije dokazan. Zaštita je odbila događaj i pretplata se obnovila. Pragovi kvalitete nisu mijenjani.
+
+Zajednički zamrznuti snapshot sadrži 11.735 datoteka/666.809 manifest redaka; filtriranje granica provodi stvarni audit. Raspon pregledanih cijena je 1,08488–1,08774. Hashovi datoteka ponovno odgovaraju izvornom manifestu nakon stabilizacije. Izvještaji odvojeno vežu konfiguraciju, rezervaciju, coverage, kanonske događaje, izuzeća i feature hashove.
+
+### Pravila i sljedeći korak
+
+Ponovno je pregledana [službena IBKR tablica](https://gdcdyn.interactivebrokers.com/en/trading/forexOrderSize.php), a read-only ugovor/market-rule probe je prošao. [Novo opažanje](evidence/n5-rules-2026-12-08.json) dostupno je od **8.12. 10:16:38**, s valjanošću do **9.12. 10:16:37 Zagreb**. Današnje jutro pokrivaju prethodna valjana pravila; nema praznine između starog i novog opažanja. Lokalni `TestResults/n5-morning-20261208/research-v5-100.json` ima 13 snapshotova uz nepromijenjenih 12 prethodnih i sve ostale parametre. Ne potvrđuje marginu ili izvršivost naloga.
+
+**V5 rezervacija ostaje nepromijenjena.** Nastaviti današnje prikupljanje do 17:00, zatim provjeriti cijeli fiksni dnevni prozor uz izvorne kriterije najmanje šest sati i 95% zdravih finalnih 5s barova. Nema novog treninga, pregleda holdouta ili pomicanja datuma. Sutra obnoviti pravila prije 10:16; preporučena je provjera prije 09:00. Nije uvedena automatska obnova ili raspored provjera.
+
+N3 ostaje otvoren: enqueue-to-durable max **10,96 s noću / 9,73 s ujutro**, bez zabilježenih processing/storage failures u tim log prozorima. Mjerenje cijele sesije i stvarni paper ciklus još nedostaju. Oba postojeća stream audita, validacija plana/konfiguracije u CLI-ju, source hash provjera, read-only rules probe i izvršni guardovi prolaze. Produkcijski kod nije mijenjan pa nije ponavljana puna lokalna regresija; prethodni CI za `24b8ba1` uspješan je. [Strukturirani dokaz](evidence/n5-morning-2026-12-08.json) i lokalni artefakti čuvaju sve rezultate i ograničenja.

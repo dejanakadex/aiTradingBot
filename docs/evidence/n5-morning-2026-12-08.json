@@ -1,0 +1,472 @@
+{
+  "dateLocal": "2026-12-08",
+  "timezone": "Europe/Zagreb",
+  "scope": "Overnight collection and fixed 09:00-10:15 v5 morning audit; no strategy evaluation or orders.",
+  "plan": "docs/evidence/n5-reserved-splits-v5-2026-12-07.json",
+  "planUnchanged": true,
+  "guards": {
+    "CapturedUtc": "2026-12-08T09:19:06.4490211Z",
+    "ProcessId": 16000,
+    "ReadOnly": true,
+    "Disabled": true,
+    "AnalysisOnly": true,
+    "LiveDisabled": true,
+    "FxPaperDisabled": true,
+    "AutomaticSignalsDisabled": true
+  },
+  "operationalCounts": {
+    "Trades": 0,
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "NumericalModelRecords": 0
+  },
+  "feed": [
+    {
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "state": "Healthy",
+      "canUsePrices": true,
+      "reason": "Real-time L1 and tick bid/ask agree within the configured tolerance.",
+      "updatedUtc": "2026-12-08T09:20:09.3296549Z",
+      "tickBid": "1.08518",
+      "tickAsk": "1.0852",
+      "referenceBid": "1.08518",
+      "referenceAsk": "1.0852",
+      "marketDataType": 1,
+      "consecutiveMatches": 5,
+      "acceptedPairs": 21975,
+      "withheldPairs": 7,
+      "lastIncidentUtc": "2026-12-08T05:27:44.281791Z",
+      "lastIncidentReason": "FX consistency requires new reference data after disconnect.",
+      "maximumDeviationBps": 5,
+      "referenceBidAgeSeconds": 0.4947001,
+      "referenceAskAgeSeconds": 0.3939396,
+      "referenceRefreshes": 47
+    }
+  ],
+  "prices": {
+    "count": 666673,
+    "min": 1.08488,
+    "max": 1.08774,
+    "belowHalf": 0,
+    "from": "2026-12-07T22:15:00Z",
+    "to": "2026-12-08T09:15:00Z",
+    "note": "Event and receive cutoff applied; diagnostic numeric inspection, not independent broker-price validation. No source rows changed."
+  },
+  "settledSourceCheck": {
+    "files": 11735,
+    "identicalHashes": true,
+    "capturedUtc": "2026-12-08T09:20:09.578128+00:00"
+  },
+  "performance": {
+    "night": {
+      "tickWindows": 563,
+      "processingFailures": 0,
+      "sourceAgeMaxMs": 7820.9814,
+      "pipelineMaxMs": 65.3456,
+      "queueMaxMs": 210.2238,
+      "storageFailures": 0,
+      "durableMaxMs": 10962.3141
+    },
+    "morning": {
+      "tickWindows": 74,
+      "processingFailures": 0,
+      "sourceAgeMaxMs": 16306.354,
+      "pipelineMaxMs": 81.2895,
+      "queueMaxMs": 81.6915,
+      "storageFailures": 0,
+      "durableMaxMs": 9732.3303
+    }
+  },
+  "rules": {
+    "passed": true,
+    "observedUtc": "2026-12-08T09:16:38.2092485Z",
+    "reviewedUtc": "2026-12-08T09:16:37.917588Z",
+    "validUntilUtc": "2026-12-09T09:16:37.917588+00:00",
+    "historicalSnapshots": 13,
+    "previousSettingsAndRulesUnchanged": true,
+    "noGapBetweenOldAndNewRules": true
+  },
+  "audits": {
+    "night": {
+      "configSha256": "6C27A03AFEF24EDD888F98E2CF9977028E2FE06DEEB4070A87C84C730CD5459E",
+      "planSha256": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+      "version": "fx-collection-stream-audit-v1",
+      "canSendOrders": false,
+      "n5Complete": false,
+      "canUseAsExecutionDataset": false,
+      "fromUtc": "2026-12-07T22:15:00Z",
+      "toUtc": "2026-12-08T08:00:00Z",
+      "manifestSha256": "DF1196D27AC99D579355F56E348A1CA3284AB9BD85DE60E6EA1B4DA66A4850C4",
+      "canonicalSha256": "37de683f38151fcaed7af8b322c3c88690e553e687279f3d749b52c18677cc99",
+      "eventCount": 509864,
+      "duplicateEvents": 0,
+      "processedEvents": 509864,
+      "completeHealthyPairs": 254932,
+      "rejectedDiagnosticPairs": 0,
+      "rejectedDiagnosticEvents": 0,
+      "diagnosticExamples": [],
+      "diagnosticExamplesTruncated": false,
+      "coverageSuppressedPairs": 8,
+      "coverage": {
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "fromUtc": "2026-12-07T22:15:00Z",
+        "toUtc": "2026-12-08T08:00:00Z",
+        "source": "Read-only operational DB; original coverage clipped to fixed audit range, no source changes",
+        "interruptions": [
+          {
+            "startUtc": "2026-12-07T22:15:00Z",
+            "endUtc": "2026-12-07T22:15:41.0142596Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-07T22:15:41.0142596Z",
+            "endUtc": "2026-12-07T22:15:51.8195434Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-07T22:45:00.7882606Z",
+            "endUtc": "2026-12-07T22:45:00.9298073Z",
+            "reason": "IBKR exception callback."
+          },
+          {
+            "startUtc": "2026-12-07T22:45:00.9298073Z",
+            "endUtc": "2026-12-07T22:56:56.1628443Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-07T22:56:56.1628443Z",
+            "endUtc": "2026-12-07T22:57:19.0538185Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-08T00:57:03.0309835Z",
+            "endUtc": "2026-12-08T00:57:03.5433925Z",
+            "reason": "FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld. Bid age=5.397s, ask age=4.506s, type=1."
+          },
+          {
+            "startUtc": "2026-12-08T00:57:03.5433925Z",
+            "endUtc": "2026-12-08T00:57:18.5612856Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T00:57:18.5612856Z",
+            "endUtc": "2026-12-08T00:57:21.6811414Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-08T01:57:06.9384344Z",
+            "endUtc": "2026-12-08T01:57:11.6297777Z",
+            "reason": "FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld. Bid age=8.707s, ask age=6.703s, type=1."
+          },
+          {
+            "startUtc": "2026-12-08T01:57:11.6297777Z",
+            "endUtc": "2026-12-08T01:57:26.647873Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T01:57:26.647873Z",
+            "endUtc": "2026-12-08T01:57:30.2686545Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-08T02:57:10.8381266Z",
+            "endUtc": "2026-12-08T02:57:20.078835Z",
+            "reason": "FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld. Bid age=9.217s, ask age=9.551s, type=1."
+          },
+          {
+            "startUtc": "2026-12-08T02:57:20.078835Z",
+            "endUtc": "2026-12-08T02:57:35.1038273Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T02:57:35.1038273Z",
+            "endUtc": "2026-12-08T02:57:38.541901Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-08T03:57:15.1886274Z",
+            "endUtc": "2026-12-08T03:57:26.3400335Z",
+            "reason": "FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld. Bid age=9.151s, ask age=9.151s, type=1."
+          },
+          {
+            "startUtc": "2026-12-08T03:57:26.3400335Z",
+            "endUtc": "2026-12-08T03:57:41.3646522Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T03:57:41.3646522Z",
+            "endUtc": "2026-12-08T03:57:45.6104841Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-08T04:57:17.8644618Z",
+            "endUtc": "2026-12-08T04:57:39.0518021Z",
+            "reason": "FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld. Bid age=5.735s, ask age=7.883s, type=1."
+          },
+          {
+            "startUtc": "2026-12-08T04:57:39.0518021Z",
+            "endUtc": "2026-12-08T04:57:54.0761063Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T04:57:54.0761063Z",
+            "endUtc": "2026-12-08T04:57:57.1470177Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-08T05:02:31.8426475Z",
+            "endUtc": "2026-12-08T05:02:32.8590609Z",
+            "reason": "FX L1 field 1 invalid price -1."
+          },
+          {
+            "startUtc": "2026-12-08T05:02:32.8590609Z",
+            "endUtc": "2026-12-08T05:02:47.8753711Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T05:02:47.8753711Z",
+            "endUtc": "2026-12-08T05:02:51.8149265Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-08T05:27:43.5203223Z",
+            "endUtc": "2026-12-08T05:27:44.2840006Z",
+            "reason": "FX consistency requires new reference data after disconnect."
+          },
+          {
+            "startUtc": "2026-12-08T05:27:44.2840006Z",
+            "endUtc": "2026-12-08T05:29:33.258308Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T05:29:33.258308Z",
+            "endUtc": "2026-12-08T05:29:49.4611173Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          }
+        ]
+      },
+      "callbackSessions": 9,
+      "callbackSessionResets": 8,
+      "usableQuoteMinutes": 572,
+      "firstUsableReceivedUtc": "2026-12-07T22:15:51.8195435Z",
+      "lastUsableReceivedUtc": "2026-12-08T07:59:59.8807872Z",
+      "excludedContentSha256": "06584A32FC19ED41EF661F16EDD490C48A122E42C723261548A510902C01D2DF",
+      "featureSha256": "41CC622175B516A241B68BF619D7BE05BCAC9A8A3F95996C2DA011C767DBCFF0",
+      "intervals": [
+        {
+          "intervalSeconds": 5,
+          "expectedFinalWindows": 7019,
+          "windowsWithoutQuotes": 467,
+          "observedWindowsWithoutFinalBar": 21,
+          "missingBarsWithFutureQuotes": 0,
+          "missingBarsWithStaleQuotes": 9,
+          "finalBars": 6531,
+          "maximumConsecutiveFeatureBars": 512,
+          "framesWithAtLeast26Bars": 4469,
+          "priceFeatureReadyFrames": 4469,
+          "longestEmptyRun": 146
+        },
+        {
+          "intervalSeconds": 15,
+          "expectedFinalWindows": 2339,
+          "windowsWithoutQuotes": 80,
+          "observedWindowsWithoutFinalBar": 16,
+          "missingBarsWithFutureQuotes": 0,
+          "missingBarsWithStaleQuotes": 6,
+          "finalBars": 2243,
+          "maximumConsecutiveFeatureBars": 240,
+          "framesWithAtLeast26Bars": 1802,
+          "priceFeatureReadyFrames": 1802,
+          "longestEmptyRun": 48
+        }
+      ],
+      "diagnostics": {
+        "rejectedQuoteEvents": 388,
+        "lateQuotes": 0,
+        "incompleteQuotes": 0,
+        "futureQuoteEvents": 0,
+        "toleratedFutureQuoteEvents": 392,
+        "maximumFutureLeadMilliseconds": 47.2608,
+        "staleQuoteEvents": 388,
+        "resetCount": 40,
+        "windows": {
+          "5": {
+            "completed": 6531,
+            "suppressed": 7
+          },
+          "15": {
+            "completed": 2243,
+            "suppressed": 6
+          }
+        }
+      },
+      "limitations": [
+        "Quality reconstruction only: no cleaned dataset, execution labels, strategy outcomes or approvals.",
+        "Known rejected diagnostic pairs are retained in source, counted, hashed and reset aggregate state. Healthy orphan/conflicting/malformed pairs still fail.",
+        "Coverage suppresses pairs through the inclusive interruption end; supplied intervals reset warmup, including trailing gaps.",
+        "No input page resets; memory bounded by input batch and at most seven days of bar/window summaries, not constant total memory.",
+        "Only session-open full windows available by cutoff are counted; no fabricated empty bars. Missing quotes do not prove broker loss.",
+        "Source may contain diagnostic rows and is not thereby approved for strict trade replay. The final holdout remains separate."
+      ],
+      "healthy5sPercent": 93.04744265564895
+    },
+    "morning": {
+      "configSha256": "6C27A03AFEF24EDD888F98E2CF9977028E2FE06DEEB4070A87C84C730CD5459E",
+      "planSha256": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+      "version": "fx-collection-stream-audit-v1",
+      "canSendOrders": false,
+      "n5Complete": false,
+      "canUseAsExecutionDataset": false,
+      "fromUtc": "2026-12-08T08:00:00Z",
+      "toUtc": "2026-12-08T09:15:00Z",
+      "manifestSha256": "DF1196D27AC99D579355F56E348A1CA3284AB9BD85DE60E6EA1B4DA66A4850C4",
+      "canonicalSha256": "f9bf2b64ef072752b557422977e27b897b5deaf950a9d1e391990be0d18cb53c",
+      "eventCount": 156803,
+      "duplicateEvents": 0,
+      "processedEvents": 156803,
+      "completeHealthyPairs": 78401,
+      "rejectedDiagnosticPairs": 1,
+      "rejectedDiagnosticEvents": 1,
+      "diagnosticExamples": [
+        {
+          "eventId": "IBKR:FXQ:06e2aafd493a452b86afd201fbbdbb59:476251:bid",
+          "eventTimeUtc": "2026-12-08T08:57:49Z",
+          "receivedTimeUtc": "2026-12-08T08:58:05.306354Z",
+          "qualityStatus": "Stale",
+          "canPersist": false,
+          "qualityReason": "Event is stale at receipt."
+        }
+      ],
+      "diagnosticExamplesTruncated": false,
+      "coverageSuppressedPairs": 1,
+      "coverage": {
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "fromUtc": "2026-12-08T08:00:00Z",
+        "toUtc": "2026-12-08T09:15:00Z",
+        "source": "Read-only operational DB; original coverage clipped to fixed audit range, no source changes",
+        "interruptions": [
+          {
+            "startUtc": "2026-12-08T08:57:45.814345Z",
+            "endUtc": "2026-12-08T08:58:05.3367586Z",
+            "reason": "Tick quality rejected: Stale Event is stale at receipt."
+          },
+          {
+            "startUtc": "2026-12-08T08:58:05.3367586Z",
+            "endUtc": "2026-12-08T08:58:20.3438367Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T08:58:20.3438367Z",
+            "endUtc": "2026-12-08T08:58:23.5190185Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          }
+        ]
+      },
+      "callbackSessions": 2,
+      "callbackSessionResets": 1,
+      "usableQuoteMinutes": 75,
+      "firstUsableReceivedUtc": "2026-12-08T08:00:00.1677703Z",
+      "lastUsableReceivedUtc": "2026-12-08T09:14:58.2482106Z",
+      "excludedContentSha256": "A2AF9209959E4F5D990384B131D55176D7976B31C4B5A0BE84FE7833452D121A",
+      "featureSha256": "18137C16B791F477F1CA010848AEB0D09B5C52AF09558F1D69423A68FC9CA46A",
+      "intervals": [
+        {
+          "intervalSeconds": 5,
+          "expectedFinalWindows": 899,
+          "windowsWithoutQuotes": 6,
+          "observedWindowsWithoutFinalBar": 2,
+          "missingBarsWithFutureQuotes": 0,
+          "missingBarsWithStaleQuotes": 1,
+          "finalBars": 891,
+          "maximumConsecutiveFeatureBars": 512,
+          "framesWithAtLeast26Bars": 841,
+          "priceFeatureReadyFrames": 841,
+          "longestEmptyRun": 6
+        },
+        {
+          "intervalSeconds": 15,
+          "expectedFinalWindows": 299,
+          "windowsWithoutQuotes": 1,
+          "observedWindowsWithoutFinalBar": 2,
+          "missingBarsWithFutureQuotes": 0,
+          "missingBarsWithStaleQuotes": 1,
+          "finalBars": 296,
+          "maximumConsecutiveFeatureBars": 230,
+          "framesWithAtLeast26Bars": 246,
+          "priceFeatureReadyFrames": 246,
+          "longestEmptyRun": 1
+        }
+      ],
+      "diagnostics": {
+        "rejectedQuoteEvents": 0,
+        "lateQuotes": 0,
+        "incompleteQuotes": 0,
+        "futureQuoteEvents": 0,
+        "toleratedFutureQuoteEvents": 278,
+        "maximumFutureLeadMilliseconds": 47.4097,
+        "staleQuoteEvents": 0,
+        "resetCount": 6,
+        "windows": {
+          "5": {
+            "completed": 891,
+            "suppressed": 0
+          },
+          "15": {
+            "completed": 296,
+            "suppressed": 0
+          }
+        }
+      },
+      "limitations": [
+        "Quality reconstruction only: no cleaned dataset, execution labels, strategy outcomes or approvals.",
+        "Known rejected diagnostic pairs are retained in source, counted, hashed and reset aggregate state. Healthy orphan/conflicting/malformed pairs still fail.",
+        "Coverage suppresses pairs through the inclusive interruption end; supplied intervals reset warmup, including trailing gaps.",
+        "No input page resets; memory bounded by input batch and at most seven days of bar/window summaries, not constant total memory.",
+        "Only session-open full windows available by cutoff are counted; no fabricated empty bars. Missing quotes do not prove broker loss.",
+        "Source may contain diagnostic rows and is not thereby approved for strict trade replay. The final holdout remains separate."
+      ],
+      "healthy5sPercent": 99.11012235817574
+    }
+  },
+  "morningIncident": {
+    "coverageFromUtc": "2026-12-08T08:57:45.814345Z",
+    "healthyAgainUtc": "2026-12-08T08:58:23.519018Z",
+    "eventAgeAtReceiptMs": 16306.354,
+    "queueMonotonicMs": 0.0615,
+    "pipelineMs": 22.6407,
+    "reason": "Stale event rejected at receipt, subscription renewed and reference verified again. Source/transit delay observed; exact upstream cause not established."
+  },
+  "readiness": {
+    "collectorActive": true,
+    "rulesValidForToday": true,
+    "morningCoverageAbove95Percent": true,
+    "fullDayAccepted": false,
+    "n5Complete": false,
+    "nextCheck": "Fixed 09-17 Zagreb session review after 17:00. At least 6 observed hours and 95% healthy 5s windows remain required.",
+    "nextRulesRenewalBeforeLocal": "2026-12-09T10:16:37.917588+01:00"
+  },
+  "limitations": [
+    "Night coverage is not a substitute for fixed daytime acceptance.",
+    "One rejected diagnostic event remains in source; raw source not approved for strict execution replay.",
+    "N3 durable latency remains open.",
+    "Repeated roughly hourly reference-age interruptions observed overnight; no confirmed root cause.",
+    "No automatic scheduled checking or rule renewal installed."
+  ],
+  "localArtifacts": "TestResults\\n5-morning-20261208",
+  "artifacts": {
+    "audit-morning.json": "4407b8adc2d4e8a522599b9f385384200273e68f7ed09a41a3d6afc66517bd95",
+    "audit-night.json": "7657be36b74a6020d0ebcc3c9fb668b5e84d68ca89ca1e5157d685790e74935b",
+    "coverage-morning.json": "2fe5ab349fbe66d542f79a1b26b0d042b5e6707e957c55aea598e30e0afd66a8",
+    "coverage-night.json": "0eb2bf7bf9689321f315dea61868ba6df756b94a54a7797009ae9cf861062b8d",
+    "feed-final.json": "1e793dd5f02816c9d05d27775b1d95dbcb8524b527a4490f14a8014025d8aea1",
+    "gaps.json": "efced55e61df3ff86936c70e42f906c2b2687b0a100ee1dca58cb0244b0d9a7f",
+    "guards.json": "653c5a962916726ee4648450e21e19433f5a2325c2d1b5421f3201c192a7a94d",
+    "latency.json": "8e3bafa75eba077260606af49fd453e360bb35160d77ea34bef1cfa4de184a72",
+    "operational-counts.json": "28807c60e7e6a11c109bfc0a230124291e92466f76dbf93740f609fa060290ab",
+    "quote-prices.json": "ef156299c9d92cc2695560355603abf3df4a0ba0ce90314bc5ac9c566619217e",
+    "research-v5-100.json": "6c27a03afef24edd888f98e2cf9977028e2fe06deeb4070a87c84c730cd5459e",
+    "rules-evidence.json": "f90521a65ae7bc8a97eac6a69b32eb97016632c1de52eabc61a70449548040f3",
+    "rules-probe.json": "fb0e6720977db29b51ab738626ce3e780f3a01e879860060e4aabb68be21d54d",
+    "settled-manifest-check.json": "8663fdbfd1b11d7acd0f35ecebc98175ddf62a485e38f2992ffbb2b301a65400"
+  }
+}
