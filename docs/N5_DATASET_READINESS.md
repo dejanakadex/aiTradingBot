@@ -1,6 +1,6 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
-**Aktualno 8.12.:** v5 se prikuplja od početka dnevne sesije. [Jutarnji audit](#noćni-audit-i-početak-v5--8122026) ima 99,11% zdravih 5s prozora; cijeli dnevni prihvat čeka 17:00. Pravila vrijede do 9.12. u 10:16. Raniji kalendari i odbijeni krugovi ostaju povijesni dokazi.
+**Aktualno 8.12. u 12:35:** [međuprovjera v5](#međuprovjera-v5--8122026-u-1235) ima 99,61% zdravih 5s prozora od 09:00. Cijeli dnevni prihvat čeka 17:00; pravila vrijede do 9.12. u 10:16. Raniji kalendari i odbijeni krugovi ostaju povijesni dokazi.
 
 2.12.2026. **N5 je u tijeku.** Najnoviji nastavak i otvoreni problemi opisani su na kraju dokumenta. Implementirana je dodatna offline provjera i priprema istraživačkog skupa. Buduće reprezentativne sesije i završni uzorak još ne postoje; prolaz tehničkih testova nije završetak N5. Kolektor ostaje AnalysisOnly/read-only, bez naloga i model approvala. SPY i postojeći FX put ostaju sačuvani.
 
@@ -530,3 +530,16 @@ Ponovno je pregledana [službena IBKR tablica](https://gdcdyn.interactivebrokers
 **V5 rezervacija ostaje nepromijenjena.** Nastaviti današnje prikupljanje do 17:00, zatim provjeriti cijeli fiksni dnevni prozor uz izvorne kriterije najmanje šest sati i 95% zdravih finalnih 5s barova. Nema novog treninga, pregleda holdouta ili pomicanja datuma. Sutra obnoviti pravila prije 10:16; preporučena je provjera prije 09:00. Nije uvedena automatska obnova ili raspored provjera.
 
 N3 ostaje otvoren: enqueue-to-durable max **10,96 s noću / 9,73 s ujutro**, bez zabilježenih processing/storage failures u tim log prozorima. Mjerenje cijele sesije i stvarni paper ciklus još nedostaju. Oba postojeća stream audita, validacija plana/konfiguracije u CLI-ju, source hash provjera, read-only rules probe i izvršni guardovi prolaze. Produkcijski kod nije mijenjan pa nije ponavljana puna lokalna regresija; prethodni CI za `24b8ba1` uspješan je. [Strukturirani dokaz](evidence/n5-morning-2026-12-08.json) i lokalni artefakti čuvaju sve rezultate i ograničenja.
+
+
+## Međuprovjera v5 — 8.12.2026. u 12:35
+
+Isti kolektor PID 16000 radi bez restarta. Fiksni raspon **09:00–12:35 Zagreb** ima **192.030 potpunih parova, 215 uporabljivih quote minuta, 2.569/2.579 zdravih finalnih 5s barova (99,61%) i 2.469 zagrijanih frameova**. Za 15s ima 855/859 barova i 780 zagrijanih frameova. Uporabljiva minuta ne znači cijelu minutu neprekinute pokrivenosti; ovo još nije šest sati niti prihvat cijelog dana.
+
+Coverage ostaje isti kao ujutro: tri faze prekida oko 09:58, bez novih brokerskih/consistency prekida do kraja provjere. Jedan spremljeni odbijeni stale dijagnostički događaj ostaje u sirovom izvoru, uz jedan coverage-potisnuti par; agregator dodatno odbija osam stale quote događaja. Nema duplikata/nepotpunih parova ni future događaja izvan tolerancije. Pregledani raspon cijena je 1,08461–1,08678. Snapshot sadrži 4.219 datoteka/384.287 manifest redaka; audit filtrira granice na 384.061 događaj, uz ponovno potvrđene source hashove.
+
+U 12:38 feed je Healthy i L1/tick referenca se slaže. Svih šest izvršnih zaštita ostaje aktivno; baza ima nula tradeova/naloga/izvršenja/modela. Istraživačka konfiguracija identična je jutarnjoj, pravila vrijede do **9.12. u 10:16** pa nova obnova nije potrebna. Rezervacija v5 i kriteriji ostaju nepromijenjeni.
+
+Od 10:15 do 12:35 nema processing/storage failures, pipeline max je 45,31 ms, monotoni red max 56,14 ms. Ipak, enqueue-to-durable doseže **16,66 s** u prozoru prijavljenom u 12:08; najsporiji flush iz tog prozora traje 6,11 s, od čega manifest write 4,90 s. Vrijeme se preklapa s lokalnim build/test radom, ali uzročnost nije dokazana. **N3 ostaje otvoren.** Zakašnjele quote događaje audit zadržava kao ograničenje kvalitete; uspješno spremanje nije jamstvo izvršivosti.
+
+Postojeći stream audit, numerički pregled cijena, source hash provjera i provjera konfiguracije/guardova prolaze. Produkcijski kod nije mijenjan niti je ponavljana regresija za ovu provjeru podataka. Prethodni CI za razvojne skillove (`489293a`) sada je uspješan. **Nastaviti do 17:00 i tada pregledati cijeli fiksni dnevni prozor; N5/FX-12 ostaju otvoreni.** [Dokaz](evidence/n5-midday-2026-12-08.json); lokalni artefakti su u `TestResults/n5-midday-20261208`.
