@@ -1,6 +1,6 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
-**Aktualno 8.12. u 12:35:** [međuprovjera v5](#međuprovjera-v5--8122026-u-1235) ima 99,61% zdravih 5s prozora od 09:00. Cijeli dnevni prihvat čeka 17:00; pravila vrijede do 9.12. u 10:16. Raniji kalendari i odbijeni krugovi ostaju povijesni dokazi.
+**Aktualno 8.12. navečer:** [prvi trening dan v5 prihvaćen je prema kriterijima prikupljanja](#prvi-prihvaćeni-trening-dan-v5--8122026): 99,53% zdravih 5s prozora u cijeloj sesiji 09–17. N5 nije završen; slijede preostali dani i labele. Pravila vrijede do 9.12. u 10:16.
 
 2.12.2026. **N5 je u tijeku.** Najnoviji nastavak i otvoreni problemi opisani su na kraju dokumenta. Implementirana je dodatna offline provjera i priprema istraživačkog skupa. Buduće reprezentativne sesije i završni uzorak još ne postoje; prolaz tehničkih testova nije završetak N5. Kolektor ostaje AnalysisOnly/read-only, bez naloga i model approvala. SPY i postojeći FX put ostaju sačuvani.
 
@@ -543,3 +543,37 @@ U 12:38 feed je Healthy i L1/tick referenca se slaže. Svih šest izvršnih zaš
 Od 10:15 do 12:35 nema processing/storage failures, pipeline max je 45,31 ms, monotoni red max 56,14 ms. Ipak, enqueue-to-durable doseže **16,66 s** u prozoru prijavljenom u 12:08; najsporiji flush iz tog prozora traje 6,11 s, od čega manifest write 4,90 s. Vrijeme se preklapa s lokalnim build/test radom, ali uzročnost nije dokazana. **N3 ostaje otvoren.** Zakašnjele quote događaje audit zadržava kao ograničenje kvalitete; uspješno spremanje nije jamstvo izvršivosti.
 
 Postojeći stream audit, numerički pregled cijena, source hash provjera i provjera konfiguracije/guardova prolaze. Produkcijski kod nije mijenjan niti je ponavljana regresija za ovu provjeru podataka. Prethodni CI za razvojne skillove (`489293a`) sada je uspješan. **Nastaviti do 17:00 i tada pregledati cijeli fiksni dnevni prozor; N5/FX-12 ostaju otvoreni.** [Dokaz](evidence/n5-midday-2026-12-08.json); lokalni artefakti su u `TestResults/n5-midday-20261208`.
+
+
+## Prvi prihvaćeni trening dan v5 — 8.12.2026.
+
+**Prvi trening dan prolazi unaprijed zadane kriterije prikupljanja.** Odluka se odnosi na cijeli fiksni prozor 09:00–17:00 Europe/Zagreb (08:00–16:00 UTC), ne na naknadno odabran povoljan odsječak. Rezervacija v5, kriteriji, troškovi i istraživačka konfiguracija ostaju nepromijenjeni.
+
+| Kriterij | Rezultat | Ocjena |
+| --- | --- | --- |
+| Najmanje 6 sati promatranja | 480 minuta s uporabljivim kotacijama | prolazi |
+| Najmanje 95% zdravih finalnih 5s prozora | 5.732 / 5.759 = 99,53% | prolazi |
+| Dostupna i neistekla pravila za pregledane parove | 0 / 502.412 parova bez pravila | prolazi |
+| Izvor, prekidi i izuzeća sljedivi | snapshot/hashovi, vezani coverage i potpuni exclusion ledger | prolazi |
+
+Minute s kotacijom same ne dokazuju neprekidnu likvidnost; pokrivenost finalnim barovima mjeri se zasebno. Audit daje **502.412 potpunih parova i 5.557 frameova s barem 26 uzastopnih 5s barova**. Za 15s ima 1.908/1.919 finalnih barova i 1.758 zagrijanih frameova. Maksimum niza 512 ograničen je retentionom. Pregledane cijene izvedenog skupa su **1,08355–1,08753**, prosječan quote-weighted spread **0,135 pipa**, maksimalan **0,4 pipa**; to nije procjena izvršive likvidnosti niti neovisna potvrda cijena drugog pružatelja.
+
+Četiri kraća prekida oko 09:58, 13:28, 15:14 i 16:14 ostaju u **14 izvornih coverage faza**. Četiri para su potisnuta zbog coveragea. Jedan spremljeni odbijeni stale dijagnostički događaj ostaje u sirovom izvoru, a agregator dodatno odbija osam stale quote događaja (četiri para). Nema duplikata/nepotpunih zdravih parova ili future događaja izvan konfigurirane tolerancije; najveći tolerirani lead je 126,61 ms. Log ne sadrži mismatch cijena u dnevnom prozoru. Oporavak ne briše prekide.
+
+### Ponovljiv skup i provjere
+
+Snapshot `TestResults/n5-day-20261208/quotes` sadrži **8.497 datoteka / 1.006.020 manifest redaka**; filtriranje granica daje **1.004.825 događaja**. Hashovi odabranih datoteka ponovno odgovaraju izvorniku. Postojeći `fx-collection-stream-audit` čuva sve prekide i dijagnostiku.
+
+Postojeći `fx-derive` zapisao je zasebni `quotes-derived`, uklonivši **samo jedan eksplicitno odbijeni dijagnostički događaj**, uz ledger i obvezno vezane prekide. Zadržano je 1.004.824 događaja; raw podaci nisu izmijenjeni. `fx-dataset-review` provjerava 502.412 parova: sva pravila dostupna, četiri stale para i 204 razmaka iznad konfiguriranog limita (najduži 37,705 s). Zadržani stale parovi i prekidi ostaju predmet postojećih izvršnih quality gateova.
+
+Ponovni audit izvedenog skupa koristi njegov vezani coverage. Početni pokušaj s izvornim coverage overrideom ispravno je odbijen jer bi odbacio dodatni derivation zapis prekida; naredba je ponovljena bez overridea. **Feature hash, finalni barovi i zagrijani frameovi jednaki su sirovom auditu.** Dijagnostički `missingBarsWithStaleQuotes` pada s 2 na 1 za oba intervala jer je odbijeni događaj izdvojen; nije tvrdnja da su svi dijagnostički brojači identični. Derivacija potvrđuje strukturu ulaza, ne odobrenje modela, profitabilnost ili rezultate trgovanja.
+
+### Otvoreno i nastavak
+
+Kolektor PID 16000 nastavlja bez restarta, sa svih šest izvršnih zaštita; nula tradeova/naloga/izvršenja/numeričkih modela. Nisu pokrenuti novi replay rezultati strategije, generiranje labela, trening ili model approval. U ovoj provjeri nisu ponavljani regresijski testovi jer produkcijski kod nije mijenjan; korišteni su postojeći audit/derive/review CLI-ji, feature paritet i hash provjere.
+
+**N3 nije zatvoren:** monotono čekanje u redu do 1,091 s, pipeline do 118 ms, enqueue-to-durable do **16,66 s**, SQLite commit do **2,026 s**, bez zabilježenih processing/storage failures u dnevnim log prozorima. To ostaje zasebno ograničenje spremnosti za izvršenje.
+
+Sljedeći je **drugi trening dan 9.12. 09–17**, zatim validacija 10.12. i holdout 11.12.; cijela rezervirana holdout particija završava 12.12. u 09:00. Pravila iz jutarnje provjere vrijede do **9.12. u 10:16**, pa ih treba obnoviti prije isteka, poželjno pri provjeri prije 09:00. Noćni logout zahtijeva ponovni TWS login. Nisu postavljene automatske provjere/obnova pravila.
+
+**N5 i FX-12 ostaju otvoreni.** Minimalnih 100/30/50 labela, pripadnost njihovih stvarnih završetaka particijama, preostali dani i konačna evaluacija tek trebaju biti provjereni. Prihvat prvog dana nije prihvat cijelog trening skupa ili strategije. [Strukturirani dokaz](evidence/n5-day-session-2026-12-08.json) povezuje izvještaje, hashove i točne granice.
