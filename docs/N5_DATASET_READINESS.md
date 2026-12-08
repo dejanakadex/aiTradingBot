@@ -1,6 +1,6 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
-**Aktualno 8.12. navečer:** [prvi trening dan v5 prihvaćen je prema kriterijima prikupljanja](#prvi-prihvaćeni-trening-dan-v5--8122026): 99,53% zdravih 5s prozora u cijeloj sesiji 09–17. N5 nije završen; slijede preostali dani i labele. Pravila vrijede do 9.12. u 10:16.
+**Aktualno 8.12. navečer:** [prvi trening dan v5 prihvaćen je prema kriterijima prikupljanja](#prvi-prihvaćeni-trening-dan-v5--8122026): 99,53% zdravih 5s prozora u cijeloj sesiji 09–17. N5 nije završen; slijede preostali dani i labele. Pravila su večernjom obnovom produljena do 9.12. u 22:12 Zagreb.
 
 2.12.2026. **N5 je u tijeku.** Najnoviji nastavak i otvoreni problemi opisani su na kraju dokumenta. Implementirana je dodatna offline provjera i priprema istraživačkog skupa. Buduće reprezentativne sesije i završni uzorak još ne postoje; prolaz tehničkih testova nije završetak N5. Kolektor ostaje AnalysisOnly/read-only, bez naloga i model approvala. SPY i postojeći FX put ostaju sačuvani.
 
@@ -577,3 +577,20 @@ Kolektor PID 16000 nastavlja bez restarta, sa svih šest izvršnih zaštita; nul
 Sljedeći je **drugi trening dan 9.12. 09–17**, zatim validacija 10.12. i holdout 11.12.; cijela rezervirana holdout particija završava 12.12. u 09:00. Pravila iz jutarnje provjere vrijede do **9.12. u 10:16**, pa ih treba obnoviti prije isteka, poželjno pri provjeri prije 09:00. Noćni logout zahtijeva ponovni TWS login. Nisu postavljene automatske provjere/obnova pravila.
 
 **N5 i FX-12 ostaju otvoreni.** Minimalnih 100/30/50 labela, pripadnost njihovih stvarnih završetaka particijama, preostali dani i konačna evaluacija tek trebaju biti provjereni. Prihvat prvog dana nije prihvat cijelog trening skupa ili strategije. [Strukturirani dokaz](evidence/n5-day-session-2026-12-08.json) povezuje izvještaje, hashove i točne granice.
+
+
+## Večernja obnova i priprema drugog dana v5 — 8.12.2026.
+
+Provjera je završena **8.12. oko 22:16 Zagreb**. Noć 8./9.12. još nije završila, a drugi trening dan **9.12. 09–17** tek slijedi; ovaj zapis nije njegov prihvat niti potvrda cijele noći. Prvi trening dan ostaje prihvaćen prema zasebnom dnevnom dokazu.
+
+Postojeći ModelOps snapshot/stream audit/dataset review za **8.12. 17:00–22:10 Zagreb** potvrđuju **191.003 potpuna para, 310 uporabljivih quote minuta, 3.694/3.719 zdravih finalnih 5s barova (99,33%) i 3.229 frameova s barem 26 uzastopnih barova**. Za 15s ima 1.239/1.239 barova i 1.214 zagrijanih frameova. Nema odbijenih dijagnostičkih, stale ili nepotpunih parova, coverage prekida ni resetiranja callback sesije. Praznih 25 petosekundnih prozora ostaje prazno; 487 razmaka iznad istraživačkog limita (najviše 17,012 s) nije automatski dokaz gubitka feeda. Nema future događaja izvan tolerancije; najveći tolerirani lead je 127,34 ms. Prosječan spread je 0,142 pipa, najveći 0,4 pipa.
+
+Zamrznuti snapshot sadrži 4.954 datoteke / 382.050 manifest redaka; filtriranje granica daje 382.006 događaja. Hashovi odabranih datoteka odgovaraju izvornom manifestu. Svi pregledani parovi imaju tada dostupna pravila. Isti kolektor PID 16000 radi bez restarta, feed je Healthy, svih šest izvršnih zaštita je aktivno, a broj tradeova/naloga/izvršenja/modela ostaje nula.
+
+Ponovno je pregledana [službena IBKR tablica](https://gdcdyn.interactivebrokers.com/en/trading/forexOrderSize.php), a read-only TWS probe potvrdio je ugovor i pravilo 3188 / 0,00005. [Večernje opažanje](evidence/n5-rules-2026-12-08-evening.json) dostupno je od **8.12. 22:12:56**, s valjanošću do **9.12. 22:12:56 Zagreb**. Time su pokriveni planirani sati drugog trening dana. Nova izolirana konfiguracija `TestResults/n5-evening-20261208/research-v5-100.json` dodaje 14. snapshot; prethodnih 13, svi drugi parametri i rezervacija v5 ostaju nepromijenjeni. Opažanje nije retroaktivno i ne potvrđuje marginu ili izvršivost naloga.
+
+Logovi imaju 307 tick prozora, bez processing/storage failures ili kotacija starijih od dvije sekunde. Pipeline max je 132,53 ms, monotoni red max 238,97 ms. **N3 ipak ne prolazi:** najgori minutni queue P99 upper bound je 133,58 ms, flush max 5,61 s, enqueue-to-durable max **12,65 s**. Kvaliteta prikupljenih barova ne zatvara problem kašnjenja spremanja.
+
+Za drugi trening dan priprema je dostupna. Računalo treba ostati budno, a nakon TWS logouta u 23:45 potrebno je dovršiti prijavu. Prije 09:00 provjeriti stvarno noćno prikupljanje i aktualni feed; nakon 17:00 ocijeniti cijeli fiksni dnevni prozor uz izvornih najmanje šest sati i 95% zdravih finalnih 5s barova. Nema automatskog nadzora ili obnove pravila. N5/FX-12 ostaju otvoreni.
+
+[Strukturirani dokaz](evidence/n5-evening-2026-12-08.json) veže konfiguraciju, rezervaciju, snapshot, coverage, audit i opažanje pravila. Postojeće provjere stvarnih podataka i TWS proba prolaze. Produkcijski kod nije mijenjan pa nije ponavljana regresijska testna zbirka; nema treninga, naloga, model approvala, pregleda holdouta ili promjene aktivne baze/postavki.

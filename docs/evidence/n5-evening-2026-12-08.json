@@ -1,0 +1,274 @@
+{
+  "checkedLocal": "2026-12-08 22:16 Europe/Zagreb",
+  "scope": "Evening collection and next-day readiness; night 8/9 December and second training day are still in the future",
+  "codeCommit": "90baf17daf15e08d9b74af326e0c188df012fbf3",
+  "planPath": "docs/evidence/n5-reserved-splits-v5-2026-12-07.json",
+  "planUnchanged": true,
+  "secondTrainingDayLocal": "2026-12-09 09:00-17:00 Europe/Zagreb",
+  "secondTrainingDayAccepted": false,
+  "secondTrainingDayObserved": false,
+  "night8To9Complete": false,
+  "n5Complete": false,
+  "eveningHealthy5sPercent": 99.3277762839473,
+  "audit": {
+    "configSha256": "FC2B8B86A5ED0AB5CF354C0F7223099CBFF6E5575EBD3110FB57DF3A0CDA9941",
+    "planSha256": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+    "review": {
+      "version": "fx-collection-stream-audit-v1",
+      "canSendOrders": false,
+      "n5Complete": false,
+      "canUseAsExecutionDataset": false,
+      "fromUtc": "2026-12-08T16:00:00Z",
+      "toUtc": "2026-12-08T21:10:00Z",
+      "manifestSha256": "CB942EB4A912F1473F3249C4D29838919E523A329549247414F2EB2C094244F4",
+      "canonicalSha256": "36a07128133e57439826a7c1e51cdfe3782d6205710b0f0f0eb313bb3f95f7d8",
+      "eventCount": 382006,
+      "duplicateEvents": 0,
+      "processedEvents": 382006,
+      "completeHealthyPairs": 191003,
+      "rejectedDiagnosticPairs": 0,
+      "rejectedDiagnosticEvents": 0,
+      "diagnosticExamples": [],
+      "diagnosticExamplesTruncated": false,
+      "coverageSuppressedPairs": 0,
+      "coverage": {
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "fromUtc": "2026-12-08T16:00:00Z",
+        "toUtc": "2026-12-08T21:10:00Z",
+        "source": "Evening diagnostic 17:00-22:10 Zagreb; not the future overnight or second training day",
+        "interruptions": []
+      },
+      "callbackSessions": 1,
+      "callbackSessionResets": 0,
+      "usableQuoteMinutes": 310,
+      "firstUsableReceivedUtc": "2026-12-08T16:00:00.0662489Z",
+      "lastUsableReceivedUtc": "2026-12-08T21:09:58.305135Z",
+      "excludedContentSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "featureSha256": "66A7F1F1005CA5C24FF07EDAB3CC040EF42410383267EEA34621663EB09B9268",
+      "intervals": [
+        {
+          "intervalSeconds": 5,
+          "expectedFinalWindows": 3719,
+          "windowsWithoutQuotes": 25,
+          "observedWindowsWithoutFinalBar": 0,
+          "missingBarsWithFutureQuotes": 0,
+          "missingBarsWithStaleQuotes": 0,
+          "finalBars": 3694,
+          "maximumConsecutiveFeatureBars": 512,
+          "framesWithAtLeast26Bars": 3229,
+          "priceFeatureReadyFrames": 3229,
+          "longestEmptyRun": 3
+        },
+        {
+          "intervalSeconds": 15,
+          "expectedFinalWindows": 1239,
+          "windowsWithoutQuotes": 0,
+          "observedWindowsWithoutFinalBar": 0,
+          "missingBarsWithFutureQuotes": 0,
+          "missingBarsWithStaleQuotes": 0,
+          "finalBars": 1239,
+          "maximumConsecutiveFeatureBars": 512,
+          "framesWithAtLeast26Bars": 1214,
+          "priceFeatureReadyFrames": 1214,
+          "longestEmptyRun": 0
+        }
+      ],
+      "diagnostics": {
+        "rejectedQuoteEvents": 0,
+        "lateQuotes": 0,
+        "incompleteQuotes": 0,
+        "futureQuoteEvents": 0,
+        "toleratedFutureQuoteEvents": 1438,
+        "maximumFutureLeadMilliseconds": 127.3433,
+        "staleQuoteEvents": 0,
+        "resetCount": 0,
+        "windows": {
+          "5": {
+            "completed": 3694,
+            "suppressed": 0
+          },
+          "15": {
+            "completed": 1239,
+            "suppressed": 0
+          }
+        }
+      },
+      "limitations": [
+        "Quality reconstruction only: no cleaned dataset, execution labels, strategy outcomes or approvals.",
+        "Known rejected diagnostic pairs are retained in source, counted, hashed and reset aggregate state. Healthy orphan/conflicting/malformed pairs still fail.",
+        "Coverage suppresses pairs through the inclusive interruption end; supplied intervals reset warmup, including trailing gaps.",
+        "No input page resets; memory bounded by input batch and at most seven days of bar/window summaries, not constant total memory.",
+        "Only session-open full windows available by cutoff are counted; no fabricated empty bars. Missing quotes do not prove broker loss.",
+        "Source may contain diagnostic rows and is not thereby approved for strict trade replay. The final holdout remains separate."
+      ]
+    }
+  },
+  "datasetReview": {
+    "configSha256": "FC2B8B86A5ED0AB5CF354C0F7223099CBFF6E5575EBD3110FB57DF3A0CDA9941",
+    "planSha256": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+    "review": {
+      "version": "fx-dataset-review-v1",
+      "canSendOrders": false,
+      "n5Complete": false,
+      "fromUtc": "2026-12-08T16:00:00Z",
+      "toUtc": "2026-12-08T21:10:00Z",
+      "manifestSha256": "CB942EB4A912F1473F3249C4D29838919E523A329549247414F2EB2C094244F4",
+      "canonicalSha256": "36a07128133e57439826a7c1e51cdfe3782d6205710b0f0f0eb313bb3f95f7d8",
+      "eventCount": 382006,
+      "duplicateEvents": 0,
+      "days": [
+        {
+          "dayUtc": "2026-12-08T00:00:00Z",
+          "pairs": 191003,
+          "stalePairs": 0,
+          "rulesUnavailablePairs": 0,
+          "gapsOverMaximum": 487,
+          "maximumGapSeconds": 17.0120478,
+          "spreadSumPips": 27117.8,
+          "maximumSpreadPips": 0.4,
+          "meanSpreadPips": 0.14197578048512327,
+          "spreadBuckets": [
+            191003,
+            0,
+            0,
+            0,
+            0
+          ],
+          "firstQuoteUtc": "2026-12-08T16:00:00.0662489Z",
+          "lastQuoteUtc": "2026-12-08T21:09:58.305135Z",
+          "observedMinutes": 310,
+          "meanObservedMinuteRangePips": 1.0090322580645161
+        }
+      ],
+      "plan": {
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "strategyId": "eurusd-patterns",
+        "reservedUtc": "2026-12-07T10:33:01.364766Z",
+        "trainingFromUtc": "2026-12-08T08:00:00Z",
+        "validationFromUtc": "2026-12-10T08:00:00Z",
+        "holdoutFromUtc": "2026-12-11T08:00:00Z",
+        "holdoutToUtc": "2026-12-12T08:00:00Z",
+        "boundaryBufferSeconds": 120
+      },
+      "spreadBucketUpperBoundsPips": [
+        0.5,
+        1,
+        2,
+        5,
+        null
+      ],
+      "limitations": [
+        "Integrity and quote quality only; no labels, strategy returns, training or holdout prices read.",
+        "Observed minutes and quote-weighted spread are not continuous session coverage or feature-ready bars.",
+        "Minute high-low is an observed range proxy, not an unbiased volatility estimate.",
+        "Gaps include closed sessions and planned interruptions; they are not automatically broker data loss.",
+        "Rules availability counts check observation/expiry only, not all execution risk or account conditions.",
+        "Review does not certify N5: multiple representative sessions, rules, exclusions and untouched final data still require acceptance.",
+        "Plan label membership must be applied to actual completed labels in subsequent research; other CLI commands do not enforce this reservation."
+      ]
+    }
+  },
+  "latency": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-08T16:00:00+00:00",
+    "toUtc": "2026-12-08T21:10:00+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 307,
+    "events": 384628,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 0,
+    "worstWindowPipelineP99UpperMs": 0.3091268053287076,
+    "maxPipelineMs": 132.531,
+    "worstWindowQueueP99UpperMs": 133.5826,
+    "maxQueueMonotonicMs": 238.9701,
+    "maxQualityReadMs": null,
+    "maxQualitySaveMs": null,
+    "storageWindows": 288,
+    "maxFlushMs": 5613.5073,
+    "maxEnqueueToDurableMs": 12646.3249,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": 3.73332691549031,
+    "maxWorkingSetBytes": 1109557248,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": false,
+    "minimum60TickWindowsPresent": true,
+    "processIds": [
+      16000
+    ],
+    "remainingChecks": [
+      "Gap/drop/reconnect evidence from collection status and SQLite",
+      "Explain outliers and compare equivalent market/load sessions",
+      "Source timestamp resolution and Windows clock synchronization",
+      "Feature/signal parity and repeat after restart"
+    ]
+  },
+  "guards": {
+    "CapturedUtc": "2026-12-08T21:16:15.8795266Z",
+    "ProcessId": 16000,
+    "ReadOnly": true,
+    "Disabled": true,
+    "AnalysisOnly": true,
+    "LiveDisabled": true,
+    "FxPaperDisabled": true,
+    "AutomaticSignalsDisabled": true
+  },
+  "feed": {
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "state": "Healthy",
+    "canUsePrices": true,
+    "reason": "Real-time L1 and tick bid/ask agree within the configured tolerance.",
+    "updatedUtc": "2026-12-08T21:16:14.7066778Z",
+    "tickBid": "1.08633",
+    "tickAsk": "1.08634",
+    "referenceBid": "1.08633",
+    "referenceAsk": "1.08634",
+    "marketDataType": 1,
+    "consecutiveMatches": 5,
+    "acceptedPairs": 267151,
+    "withheldPairs": 49,
+    "lastIncidentUtc": "2026-12-08T15:14:00.7504284Z",
+    "lastIncidentReason": "FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld. Bid age=9.115s, ask age=9.115s, type=1.",
+    "maximumDeviationBps": 5,
+    "referenceBidAgeSeconds": 1.7182104,
+    "referenceAskAgeSeconds": 1.71821,
+    "referenceRefreshes": 1781
+  },
+  "operationalCounts": {
+    "Trades": 0,
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "NumericalModelRecords": 0
+  },
+  "sourceManifestParity": {
+    "filesChecked": 4954,
+    "sourceManifestHashParity": true,
+    "mismatchCount": 0
+  },
+  "rulesEvidencePath": "docs/evidence/n5-rules-2026-12-08-evening.json",
+  "rulesValidUntilUtc": "2026-12-09T21:12:56.232777+00:00",
+  "historicalRulesCount": 14,
+  "previousRulesAndOtherSettingsUnchanged": true,
+  "localArtifacts": "TestResults/n5-evening-20261208",
+  "checks": [
+    "Existing fx-snapshot, fx-collection-stream-audit and fx-dataset-review completed successfully",
+    "Read-only TWS contract/market-rule probe passed; official EUR size table reviewed",
+    "Selected manifest hashes match source; previous rules/settings preserved",
+    "Production code unchanged; regression suite not rerun for this data-only check"
+  ],
+  "limitations": [
+    "Evening data do not substitute for the fixed 09-17 training window",
+    "No model training, labels, orders, approvals or collector restart",
+    "No margin, odd-lot or actual paper execution proof",
+    "N3 storage/latency thresholds still fail",
+    "No scheduled monitoring or automatic rule renewal installed"
+  ]
+}
