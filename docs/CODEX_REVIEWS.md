@@ -1,0 +1,98 @@
+# Codex review skills
+
+Repository skills are in `.agents/skills/strategy-validation` and
+`.agents/skills/order-execution-review`. Invoke them with `$strategy-validation`
+or `$order-execution-review`, followed by the change, strategy or incident to review.
+They also support automatic selection for relevant review requests; neither is an
+automatic approval gate or permission to operate a broker.
+
+## Repeatable offline checks
+
+From the repository root, with PowerShell 7, Git and the SDK selected by `global.json`:
+
+```powershell
+./scripts/verify-review-checks.ps1
+# Narrow a review when only one area changed:
+./scripts/verify-review-checks.ps1 -Scope Strategy
+./scripts/verify-review-checks.ps1 -Scope Orders
+```
+
+The default restores/builds the existing solution in Release and runs the selected
+existing xUnit tests. It verifies the pinned IBKR DLL, requires nonempty passing TRX
+results and requires every selected test class to appear. Each run creates a new
+`TestResults/review-checks/<id>` directory with command logs, TRX and `summary.json`
+(commit, dirty-tree flag, SDK, filter, counts and assembly/TRX hashes). Keep the diff
+alongside the report when reviewing uncommitted changes. A passing subset is not a
+claim that the entire suite passed. `-SkipBuild` is only for a Release build of the
+same working tree; stale binaries are not detected by source hashing.
+
+The runner accepts no runtime database/dataset path, starts no Web host or TWS,
+and calls no ModelOps approval/training commands. The tests exercise the production
+services with temporary SQLite/Parquet fixtures, fake brokers and synthetic adapter
+callbacks. CI continues to run the full suite; the wrapper's failure handling has
+separate tests: `python -m unittest discover -s scripts/tests -p test_review_checks.py`.
+
+## Existing real-data workflow (separate from the runner)
+
+Read `docs/N5_DATASET_READINESS.md` and the current reserved split JSON before
+touching research data. The runner does **not** accept N5 days or finish FX-12.
+Use the existing ModelOps executable after building; do not start Web to run a review:
+
+```powershell
+$ops = 'TradingBot.ModelOps/bin/Release/net10.0/TradingBot.ModelOps.dll'
+dotnet $ops --help
+```
+
+The CLI usage introduction currently understates the DB-free commands; dispatch
+in `TradingBot.ModelOps/ModelOpsProgram.cs` is authoritative. The following
+commands do not need `--db`:
+
+```text
+fx-snapshot --dataset ABSOLUTE_SOURCE --output-dir NEW_ABSOLUTE_SNAPSHOT --instrument-id ID --from UTC --to UTC
+fx-collection-stream-audit --dataset ABSOLUTE_FROZEN --config JSON --plan RESERVED_JSON --from UTC --to UTC --coverage JSON --output NEW_ABSOLUTE_REPORT
+fx-dataset-review --dataset ABSOLUTE_FROZEN --config JSON --plan RESERVED_JSON --from UTC --to UTC --output NEW_ABSOLUTE_REPORT
+fx-derive --dataset ABSOLUTE_RAW_FROZEN --derived-dataset NEW_ABSOLUTE_DIR --config JSON --plan RESERVED_JSON --coverage JSON --from UTC --to UTC --output NEW_ABSOLUTE_REPORT
+```
+
+Use new destinations. Preserve event/receipt times, quality flags, coverage gaps
+and hashes; raw diagnostic rows must not be silently deleted. `fx-derive` records
+exclusions and binds coverage; it does not repair missing tick history. Review/audit
+refuse a snapshot containing the reserved holdout. Do not feed an active collector
+directory to replay or alter any reserved dataset just to obtain a passing review.
+
+When a user actually requests a replay, use a **new disposable research DB** and an
+explicit research config, not the collector DB. ModelOps `migrate` and `fx-replay`
+write that DB; `evaluate` and `train` also write state. For example, after resolving
+and checking paths, dates, split membership and snapshot hashes:
+
+```text
+migrate --db NEW_ABSOLUTE_RESEARCH_DB --config JSON
+fx-replay --db RESEARCH_DB --config JSON --dataset ABSOLUTE_FROZEN --instrument-id ID --strategy-id ID --from UTC --to UTC --coverage JSON
+fx-replay-status --db RESEARCH_DB --config JSON
+evaluate --db RESEARCH_DB --config JSON --instrument-id ID --strategy-id ID --horizon-seconds N --from UTC --to UTC --replay-run-id GUID
+```
+
+`fx-replay`/`evaluate` do not automatically enforce the reserved plan JSON. Verify
+actual decision and label end times against `ForexDatasetPlan.ContainsLabel`, the
+boundary buffer, purging and the configured fold/holdout dates **before** running
+them. Do not inspect holdout outcomes to select thresholds. For stocks the existing
+`ReplayBacktestService`/`ReplayTradeSimulator` are exercised by
+`DeterministicReplayServiceTests` and `ReplayTradeSimulatorTests`; there is no
+invented stock-backtest CLI here. Reuse those services/tests rather than creating
+another simulator. The skills require code and evidence review in addition to tests.
+
+## MCP configuration and limits
+
+The project `.codex/config.toml` adds `openaiDeveloperDocs` at the
+[official documentation-only MCP endpoint](https://developers.openai.com/learn/docs-mcp).
+No credentials are stored. Existing user-level servers are left intact. Project
+configuration is loaded only for a trusted project; confirm with `codex mcp list`
+from this checkout. See the [Codex MCP configuration guide](https://learn.chatgpt.com/docs/extend/mcp?surface=cli).
+If the current chat does not expose newly configured tools, reload/start a new
+Codex session for this repository; a successful HTTP probe is not proof of tool
+availability in an already running chat. Do not weaken trust/sandbox settings.
+
+OpenAI Docs provides OpenAI documentation, not IBKR entitlements, market data or
+trading approval. Use official IBKR sources for broker rules. Offline tests,
+historical simulation, shadow evidence and real IBKR paper fills are distinct
+evidence levels; none by itself establishes profitability or live readiness.

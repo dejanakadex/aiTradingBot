@@ -1,0 +1,3 @@
+# Repository-scoped, documentation-only MCP. Existing user servers are preserved.
+[mcp_servers.openaiDeveloperDocs]
+url = "https://developers.openai.com/mcp"

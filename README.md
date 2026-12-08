@@ -13,6 +13,12 @@ The local end-to-end suite drives onboarding through protected exit with SQLite 
 
 Ongoing work uses one branch: `trading-bot-v2`.
 
+- [Codex review skills and offline checks](docs/CODEX_REVIEWS.md) — invoke `$strategy-validation`
+  or `$order-execution-review`; run `./scripts/verify-review-checks.ps1` for the shared
+  existing-test procedure. Project instructions are in `AGENTS.md`; `.codex/config.toml`
+  adds the documentation-only OpenAI Docs MCP. These tools do not operate the collector
+  or approve models/orders.
+
 - [Current completion audit and next steps (20 November 2026)](docs/NEXT_STEPS_2026-11-20.md) — remaining FX-12/replay/shadow/paper work, research acceptance criteria and deferred strategy/UI work. Implemented features do not establish profitability or real broker execution.
 - [FX price consistency guard](docs/FX_FEED_CONSISTENCY.md) — mandatory real-time L1/tick comparison, blocked suspect pairs, reconnect qualification and visible alerts. No trading enablement.
 - [N5 dataset preparation](docs/N5_DATASET_READINESS.md) — frozen evidence, continuous aggregate/feature audit, explicit immutable derivation (`fx-derive`) with a complete exclusion ledger and mandatory coverage, and predeclared future splits. Representative-session acceptance remains open; v4 failed its first day after collection stopped; [v5 reserves 8–11 December 2026](docs/evidence/n5-reserved-splits-v5-2026-12-07.json). No orders or model approval.

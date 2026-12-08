@@ -1,0 +1,66 @@
+{
+  "dateLocal": "2026-12-08",
+  "scope": "Repository review skills and offline validation wrapper; no production trading/runtime changes",
+  "baseCommit": "377748eab6ad83ec472adcedb596c2e14eb25715",
+  "offlineTests": {
+    "passed": true,
+    "counts": {
+      "passed": 414,
+      "total": 414,
+      "executed": 414,
+      "failed": 0
+    },
+    "sdk": "10.0.404",
+    "classes": 37,
+    "runPath": "TestResults\\review-checks\\0aba894c4337445fbd15be735c7abb93",
+    "trxSha256": "A6D377FD6975FF64A4F00DAE7A8BF0071AD1786F49E3B74D06FE8E1627FC7FDF",
+    "testAssemblySha256": "20E42EDDC1D0AA90FAEBA90691641F576B5A9E3F815EDFE975984A0BD202AA0D",
+    "ibkrAssemblySha256": "6CAA826F09F5C9860E1729FDAC95E7EAB4E58C9CE1F60DCDE09F4069C9BB8D3D"
+  },
+  "wrapperTests": {
+    "passed": 5,
+    "cases": "All/Strategy/Orders selections, missing TRX, zero/skipped tests, missing class, failed counter, native test failure and restore failure; fake dotnet in disposable directories"
+  },
+  "skills": {
+    "frontmatterValidation": "Both pass bundled quick_validate.py with temporary PyYAML dependency",
+    "relativeLinks": "Both resolved to repository procedure",
+    "interactiveSelectionNotVerified": true
+  },
+  "mcp": {
+    "checkedUtc": "2026-12-08T11:09:27.306310+00:00",
+    "endpoint": "https://developers.openai.com/mcp",
+    "initialize": true,
+    "toolsList": true,
+    "search": true,
+    "toolsExposedInCurrentChat": false,
+    "scope": "Only public documentation queries; no project or account data sent.",
+    "fetch": true,
+    "fetchUrl": "https://developers.openai.com/api/docs/guides/tools",
+    "fetchCharacters": 33603
+  },
+  "preservation": {
+    "collectorProcessId": 16000,
+    "collectorStillRunning": true,
+    "runtimeChanges": false,
+    "reservedSplitsModified": false,
+    "modelApprovalChanges": false,
+    "tradingModeChanges": false,
+    "userMcpConfigModified": false
+  },
+  "artifactHashes": {
+    ".agents/skills/strategy-validation/SKILL.md": "0504cf279c0cc6575f6d81ba83f783970d59c3a23169a425d5fc7c22ee95915c",
+    ".agents/skills/order-execution-review/SKILL.md": "1f44828833430c75ca03af702ae4601f4b9d64dd16d0ed812927375b01541eb5",
+    ".codex/config.toml": "d0e1a99201e2fb57afa8d4a8a4e902219ddb7ba2dc95d871583dbecacaf1f53d",
+    "AGENTS.md": "fa38e63aca2dba11c47cc029c9eb81fe75245b1a2d5b13c093ae531d66df550a",
+    "scripts/verify-review-checks.ps1": "c5f3d160ce895452ad59c536b4121d5b62ed97d842dc41ca47008793c8f84243",
+    "scripts/tests/test_review_checks.py": "8408e4387fcab976ad8cb7507f515feeee294228bd9bb814c818eb8a98a4ed55",
+    "docs/CODEX_REVIEWS.md": "876f35c0f9cfa46453062f5fff5795c75861563770c5dcf83c0766dfe8ed6b0f"
+  },
+  "limits": [
+    "414 selected tests are not a fresh full 893-test suite.",
+    "The final failed-counter check was covered by wrapper tests after the real suite; no production code changed.",
+    "No strategy profitability evaluation, reserved-data replay, real broker order, model training or approval performed.",
+    "MCP HTTP protocol/search/fetch and Codex configuration discovery tested; current chat does not expose newly registered tools.",
+    "PyYAML was installed only in ignored TestResults/skill-validation-deps for validation."
+  ]
+}
