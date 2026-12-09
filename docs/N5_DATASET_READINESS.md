@@ -1,6 +1,6 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
-**Aktualno 8.12. navečer:** [prvi trening dan v5 prihvaćen je prema kriterijima prikupljanja](#prvi-prihvaćeni-trening-dan-v5--8122026): 99,53% zdravih 5s prozora u cijeloj sesiji 09–17. N5 nije završen; slijede preostali dani i labele. Pravila su večernjom obnovom produljena do 9.12. u 22:12 Zagreb.
+**Aktualno 9.12. u 11:20:** drugi trening dan v5 ne može proći fiksni prihvat 09–17: kolektor je ugašen nakon noćnog restarta Windowsa, bez kotacija od 01:17. Korisnik traži samo provjeru, pa nije pokrenut. Prvi dan ostaje prihvaćen; rezervacija v5 nije izmijenjena. Pravila vrijede do 9.12. u 22:12. N5/FX-12 ostaju otvoreni.
 
 2.12.2026. **N5 je u tijeku.** Najnoviji nastavak i otvoreni problemi opisani su na kraju dokumenta. Implementirana je dodatna offline provjera i priprema istraživačkog skupa. Buduće reprezentativne sesije i završni uzorak još ne postoje; prolaz tehničkih testova nije završetak N5. Kolektor ostaje AnalysisOnly/read-only, bez naloga i model approvala. SPY i postojeći FX put ostaju sačuvani.
 
@@ -594,3 +594,31 @@ Logovi imaju 307 tick prozora, bez processing/storage failures ili kotacija star
 Za drugi trening dan priprema je dostupna. Računalo treba ostati budno, a nakon TWS logouta u 23:45 potrebno je dovršiti prijavu. Prije 09:00 provjeriti stvarno noćno prikupljanje i aktualni feed; nakon 17:00 ocijeniti cijeli fiksni dnevni prozor uz izvornih najmanje šest sati i 95% zdravih finalnih 5s barova. Nema automatskog nadzora ili obnove pravila. N5/FX-12 ostaju otvoreni.
 
 [Strukturirani dokaz](evidence/n5-evening-2026-12-08.json) veže konfiguraciju, rezervaciju, snapshot, coverage, audit i opažanje pravila. Postojeće provjere stvarnih podataka i TWS proba prolaze. Produkcijski kod nije mijenjan pa nije ponavljana regresijska testna zbirka; nema treninga, naloga, model approvala, pregleda holdouta ili promjene aktivne baze/postavki.
+
+## Noćni prekid Windowsa i neprihvatljiv drugi dan v5 — 9.12.2026.
+
+**Prikupljanje trenutačno ne radi.** U provjeri oko 11:14–11:20 kolektor PID 16000 više ne postoji, localhost 5098 odbija vezu, a posljednji log je od **01:17:13**. TWS je pokrenut u **11:13:11** i paper API 7497 sada sluša; to samo po sebi ne pokreće kolektor. Korisnik je izričito odabrao **samo završiti provjeru**, pa kolektor nije ponovno pokrenut niti su mijenjani runtime, DB ili trading postavke.
+
+### Uzrok i opseg nedostajućih podataka
+
+Windows System log potvrđuje pokretanja OS-a u **01:19:40 i 01:23:18**. Događaj 1074 u **01:23:04** navodi `TrustedInstaller.exe`, razlog `Operating System: Upgrade (Planned)` i kod `0x80020003`. Time je dokazan noćni restart zbog nadogradnje, a ne samo TWS logout. Točan trenutak i razlog izlaska kolektora prije prvog restarta nije zasebno zabilježen. Raniji TWS prekid u 23:45 oporavio se u 00:09:01 i nije posljednji prekid.
+
+Izvorni manifest i stvarni audit završavaju kotacijom **9.12. u 01:17:09** (primitak 01:17:09,3344817). Za današnji raspon **09:00–11:10** nema nijedne quote datoteke. Postojeći jutarnji stream audit ispravno završava kodom 1 i porukom **`ModelOps: No FX paired quote data.`** To nije prolaz praznog uzorka.
+
+SQLite ima 19 završenih noćnih coverage faza i nula jutarnjih zapisa. Ugašen proces nije mogao upisivati trajajući prekid; **nula zapisa nije dokaz neprekinute pokrivenosti**. Praznina je vidljiva u izvornom manifestu i cijelom vremenskom rasponu audita. Operativna baza nije naknadno popravljana, nema umetanja tickova ili pomicanja timestampova.
+
+### Noćni audit dostupnih podataka
+
+Fiksni raspon **8.12. 22:10 → 9.12. 09:00 Zagreb**, uključujući nedostajuće kasnije sate, sadrži **17.788 potpunih parova, 144 uporabljive quote minute i 1.358/7.619 zdravih finalnih 5s barova (17,82%)**. Samo 137 frameova ima barem 26 uzastopnih 5s barova; za 15s ima 543/2.539 finalnih barova i 339 zagrijanih frameova. Nema stale/nepotpunih/duplih quote događaja u spremljenom podskupu; pet parova potisnuto je coverage pravilima, a šest callback sesija čuva oporavke. To ne potvrđuje cjelovitost noći.
+
+Snapshot ima **1.885 datoteka / 35.586 manifest redaka**, uz 35.576 događaja nakon filtriranja granica. Svi odabrani hashovi odgovaraju izvorniku. Konfiguracija je identična večernjoj s 14 povijesnih opažanja pravila; postojeća pravila vrijede do **9.12. 22:12**, pa nisu uzrok nedostajućih podataka. Nova obnova nije bila potrebna za današnji prozor.
+
+Noćni logovi prije prestanka rada imaju nula processing/storage failures i nula prijavljenih kotacija starijih od dvije sekunde pri primitku, ali red doseže **2,24 s**, flush **11,30 s**, enqueue-to-durable **20,44 s**. **N3 i dalje ne prolazi.** Nepostojanje logova nakon 01:17 nije razdoblje bez grešaka niti dokaz rada.
+
+### Odluka za v5
+
+**Drugi trening dan ne može proći izvorne kriterije.** Već do 11:10 nedostaje 130 minuta početka fiksnog prozora 09–17; čak i uz savršen nastavak tada bi ostalo najviše 350 minuta (5 h 50 min), manje od traženih šest sati, uz manje od 95% mogućeg pokrića cijelog prozora. Kasniji restart ne može nadoknaditi propuštene tickove.
+
+Prvi prihvaćeni dan 8.12. i rezervacija v5 ostaju sačuvani. Nema premještanja validacije/holdouta u trening, snižavanja kriterija ili automatske nove rezervacije. Prije novog pokušaja treba zasebno obnoviti prikupljanje, riješiti oporavak nakon Windows restarta i unaprijed dogovoriti novu rezervaciju. **N5/FX-12 ostaju otvoreni.** Nema treninga, labela, novih naloga ili model approvala; sva četiri operativna brojila ostaju nula.
+
+[Strukturirani dokaz](evidence/n5-morning-2026-12-09.json) i lokalni `TestResults/n5-morning-20261209` sadrže snapshot, coverage, audit, provjeru izvora i izvještaj kašnjenja. Nema izmjena produkcijskog koda pa regresijska testna zbirka nije ponovno pokretana. Jutarnji audit odbijen je zbog stvarnog nedostatka podataka, ne zbog promjene kriterija.

@@ -1,0 +1,322 @@
+{
+  "checkedLocal": "2026-12-09 11:14-11:20 Europe/Zagreb",
+  "scope": "Overnight data and second N5 v5 training-day readiness; read-only checks, no restart requested by user",
+  "codeCommit": "ef5034d8f1cf6ebca5fac67ab44fb07d65c95d35",
+  "planPath": "docs/evidence/n5-reserved-splits-v5-2026-12-07.json",
+  "planUnchanged": true,
+  "nightAudit": {
+    "configSha256": "FC2B8B86A5ED0AB5CF354C0F7223099CBFF6E5575EBD3110FB57DF3A0CDA9941",
+    "planSha256": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+    "review": {
+      "version": "fx-collection-stream-audit-v1",
+      "canSendOrders": false,
+      "n5Complete": false,
+      "canUseAsExecutionDataset": false,
+      "fromUtc": "2026-12-08T21:10:00Z",
+      "toUtc": "2026-12-09T08:00:00Z",
+      "manifestSha256": "50785175E552B4E1D5B205B5194451D691CADCD4BBD3C50D030CC5B3B2CE617D",
+      "canonicalSha256": "d2ab2df467242816b362e175e8f6aa58e048e9f107c09d2c026dba4dca84f02e",
+      "eventCount": 35576,
+      "duplicateEvents": 0,
+      "processedEvents": 35576,
+      "completeHealthyPairs": 17788,
+      "rejectedDiagnosticPairs": 0,
+      "rejectedDiagnosticEvents": 0,
+      "diagnosticExamples": [],
+      "diagnosticExamplesTruncated": false,
+      "coverageSuppressedPairs": 5,
+      "coverage": {
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "fromUtc": "2026-12-08T21:10:00Z",
+        "toUtc": "2026-12-09T08:00:00Z",
+        "source": "Read-only operational coverage; original times and reasons preserved",
+        "interruptions": [
+          {
+            "startUtc": "2026-12-08T21:30:51.0535332Z",
+            "endUtc": "2026-12-08T21:31:12.4726734Z",
+            "reason": "FX consistency requires new reference data after disconnect."
+          },
+          {
+            "startUtc": "2026-12-08T21:31:12.4726734Z",
+            "endUtc": "2026-12-08T21:31:28.4984635Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T21:31:28.4984635Z",
+            "endUtc": "2026-12-08T21:31:33.1487556Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-08T21:59:59.3297864Z",
+            "endUtc": "2026-12-08T22:00:00Z",
+            "reason": "FX L1 field 1 invalid price -1."
+          },
+          {
+            "startUtc": "2026-12-08T22:15:00Z",
+            "endUtc": "2026-12-08T22:15:34.0254337Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T22:15:34.0254337Z",
+            "endUtc": "2026-12-08T22:15:46.2716281Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-08T22:23:38.1823152Z",
+            "endUtc": "2026-12-08T22:24:38.259838Z",
+            "reason": "Tick heartbeat timeout."
+          },
+          {
+            "startUtc": "2026-12-08T22:24:38.259838Z",
+            "endUtc": "2026-12-08T22:24:53.273342Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T22:24:53.273342Z",
+            "endUtc": "2026-12-08T22:25:28.5586312Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-08T22:25:32.8689389Z",
+            "endUtc": "2026-12-08T22:26:32.9897991Z",
+            "reason": "Tick heartbeat timeout."
+          },
+          {
+            "startUtc": "2026-12-08T22:26:32.9897991Z",
+            "endUtc": "2026-12-08T22:26:47.9951511Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T22:26:47.9951511Z",
+            "endUtc": "2026-12-08T22:27:48.097131Z",
+            "reason": "Tick heartbeat timeout."
+          },
+          {
+            "startUtc": "2026-12-08T22:27:48.097131Z",
+            "endUtc": "2026-12-08T22:28:03.1188863Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T22:28:03.1188863Z",
+            "endUtc": "2026-12-08T22:29:03.2198289Z",
+            "reason": "Tick heartbeat timeout."
+          },
+          {
+            "startUtc": "2026-12-08T22:29:03.2198289Z",
+            "endUtc": "2026-12-08T22:29:18.2415648Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T22:29:18.2415648Z",
+            "endUtc": "2026-12-08T22:30:00.5971886Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-08T22:44:29.3726753Z",
+            "endUtc": "2026-12-08T22:45:01.2742444Z",
+            "reason": "IBKR exception callback."
+          },
+          {
+            "startUtc": "2026-12-08T22:45:01.2742444Z",
+            "endUtc": "2026-12-08T23:08:25.0860893Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-08T23:08:25.0860893Z",
+            "endUtc": "2026-12-08T23:09:01.0659551Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          }
+        ]
+      },
+      "callbackSessions": 6,
+      "callbackSessionResets": 5,
+      "usableQuoteMinutes": 144,
+      "firstUsableReceivedUtc": "2026-12-08T21:10:00.5939202Z",
+      "lastUsableReceivedUtc": "2026-12-09T00:17:09.3344817Z",
+      "excludedContentSha256": "FAA33348C197AA77AFC3A0413BB17E0B014B176EBDE9CDB24F26293F824D61EC",
+      "featureSha256": "030ADE146C59210E02945FF0B43507B176347CB67848F628EF8B2541B3ED6446",
+      "intervals": [
+        {
+          "intervalSeconds": 5,
+          "expectedFinalWindows": 7619,
+          "windowsWithoutQuotes": 6255,
+          "observedWindowsWithoutFinalBar": 6,
+          "missingBarsWithFutureQuotes": 0,
+          "missingBarsWithStaleQuotes": 0,
+          "finalBars": 1358,
+          "maximumConsecutiveFeatureBars": 69,
+          "framesWithAtLeast26Bars": 137,
+          "priceFeatureReadyFrames": 137,
+          "longestEmptyRun": 5553
+        },
+        {
+          "intervalSeconds": 15,
+          "expectedFinalWindows": 2539,
+          "windowsWithoutQuotes": 1991,
+          "observedWindowsWithoutFinalBar": 5,
+          "missingBarsWithFutureQuotes": 0,
+          "missingBarsWithStaleQuotes": 0,
+          "finalBars": 543,
+          "maximumConsecutiveFeatureBars": 273,
+          "framesWithAtLeast26Bars": 339,
+          "priceFeatureReadyFrames": 339,
+          "longestEmptyRun": 1850
+        }
+      ],
+      "diagnostics": {
+        "rejectedQuoteEvents": 0,
+        "lateQuotes": 0,
+        "incompleteQuotes": 0,
+        "futureQuoteEvents": 0,
+        "toleratedFutureQuoteEvents": 82,
+        "maximumFutureLeadMilliseconds": 39.0056,
+        "staleQuoteEvents": 0,
+        "resetCount": 29,
+        "windows": {
+          "5": {
+            "completed": 1358,
+            "suppressed": 0
+          },
+          "15": {
+            "completed": 543,
+            "suppressed": 0
+          }
+        }
+      },
+      "limitations": [
+        "Quality reconstruction only: no cleaned dataset, execution labels, strategy outcomes or approvals.",
+        "Known rejected diagnostic pairs are retained in source, counted, hashed and reset aggregate state. Healthy orphan/conflicting/malformed pairs still fail.",
+        "Coverage suppresses pairs through the inclusive interruption end; supplied intervals reset warmup, including trailing gaps.",
+        "No input page resets; memory bounded by input batch and at most seven days of bar/window summaries, not constant total memory.",
+        "Only session-open full windows available by cutoff are counted; no fabricated empty bars. Missing quotes do not prove broker loss.",
+        "Source may contain diagnostic rows and is not thereby approved for strict trade replay. The final holdout remains separate."
+      ]
+    }
+  },
+  "nightHealthy5sPercent": 17.823861399133744,
+  "sourceCheck": {
+    "snapshotFiles": 1885,
+    "sourceHashParity": true,
+    "mismatches": 0,
+    "lastSourceQuoteEventUtc": "2026-12-09T00:17:09Z",
+    "morningQuoteFiles": 0,
+    "configUnchangedFromEvening": true
+  },
+  "latency": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-08T21:10:00+00:00",
+    "toUtc": "2026-12-09T08:00:00+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 145,
+    "events": 35504,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 0,
+    "worstWindowPipelineP99UpperMs": 3.1104,
+    "maxPipelineMs": 30.2043,
+    "worstWindowQueueP99UpperMs": 1642.3977066398552,
+    "maxQueueMonotonicMs": 2242.3232,
+    "maxQualityReadMs": null,
+    "maxQualitySaveMs": null,
+    "storageWindows": 138,
+    "maxFlushMs": 11296.5304,
+    "maxEnqueueToDurableMs": 20440.3777,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": 3.71250214092164,
+    "maxWorkingSetBytes": 1126809600,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": false,
+    "minimum60TickWindowsPresent": true,
+    "processIds": [
+      16000
+    ],
+    "remainingChecks": [
+      "Gap/drop/reconnect evidence from collection status and SQLite",
+      "Explain outliers and compare equivalent market/load sessions",
+      "Source timestamp resolution and Windows clock synchronization",
+      "Feature/signal parity and repeat after restart"
+    ]
+  },
+  "operationalCounts": {
+    "Trades": 0,
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "NumericalModelRecords": 0
+  },
+  "runtime": {
+    "collectorRunning": false,
+    "port5098Listening": false,
+    "staleCollectorJsonPid": 16000,
+    "lastLogLocal": "2026-12-09 01:17:13.4388",
+    "twsRunning": true,
+    "twsPid": 15736,
+    "twsStartedLocal": "2026-12-09 11:13:11.501855",
+    "paperApi7497Listening": true,
+    "noCollectorRestart": true,
+    "userDecision": "Only finish the check; do not start collection"
+  },
+  "windowsEvidence": {
+    "osBootTimesLocal": [
+      "2026-12-09 01:19:40.500",
+      "2026-12-09 01:23:18.500"
+    ],
+    "event1074Local": "2026-12-09 01:23:04.4380371",
+    "initiator": "Windows servicing TrustedInstaller.exe",
+    "reason": "Operating System: Upgrade (Planned)",
+    "reasonCode": "0x80020003",
+    "scope": "Windows restart confirmed. Exact time/reason of collector process termination before the first reboot was not logged."
+  },
+  "coverageLimitation": "SQLite contains 19 completed night phases and no morning gaps. Absent process could not record its ongoing outage. No morning gaps does not mean coverage. Full-range audit and source file absence preserve missing data; no active DB edits.",
+  "morningCheck": {
+    "fromUtc": "2026-12-09T08:00:00Z",
+    "toUtc": "2026-12-09T10:10:00Z",
+    "quoteFiles": 0,
+    "auditSucceeded": false,
+    "exitCode": 1,
+    "error": "ModelOps: No FX paired quote data."
+  },
+  "acceptance": {
+    "secondTrainingDayAccepted": false,
+    "canStillMeetFixedDayCriteria": false,
+    "minimumObservedMinutes": 360,
+    "missingOpeningMinutesAtCutoff": 130,
+    "maximumRemainingMinutesAtCutoff": 350,
+    "minimumHealthy5sPercent": 95,
+    "fullDayLabel": "2026-12-09 09:00-17:00 Europe/Zagreb",
+    "firstTrainingDayRemainsAccepted": true,
+    "n5Complete": false,
+    "fx12Complete": false,
+    "reservationReplaced": false
+  },
+  "rules": {
+    "evidence": "docs/evidence/n5-rules-2026-12-08-evening.json",
+    "validUntilUtc": "2026-12-09T21:12:56.232777Z",
+    "coversTodaysFixedDay": true,
+    "renewedThisCheck": false,
+    "configurationUnchanged": true
+  },
+  "checks": [
+    "Existing fx-snapshot and night fx-collection-stream-audit successful",
+    "Morning audit correctly rejects no paired quote data",
+    "All 1885 selected manifest hashes match source",
+    "Existing latency report executed for full night range",
+    "Read-only process, listener, Windows event and SQLite count checks",
+    "No source/code changes; regression suite not rerun"
+  ],
+  "localArtifacts": "TestResults/n5-morning-20261209",
+  "limitations": [
+    "Snapshot contains only available pre-shutdown data; does not repair missing ticks",
+    "No overnight continuity or second-day acceptance",
+    "Stored quote health does not prove execution readiness",
+    "No new labels, replay outcomes, training, model approvals, orders or runtime changes",
+    "New research dates require a separate predeclared reservation before collection; no retroactive reuse of validation/holdout"
+  ]
+}
