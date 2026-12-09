@@ -1,0 +1,271 @@
+{
+  "dateLocal": "2026-12-09",
+  "scope": "Authorized collector start, Windows recovery and predeclared N5 v6 reservation; no orders",
+  "baseCommit": "1df1363a91f0d2496f8ce6cdc35c09125ddde564",
+  "collectorStartedLocal": "2026-12-09 17:25:10 Europe/Zagreb",
+  "publishedRuntimeRebuilt": false,
+  "guards": {
+    "CapturedUtc": "2026-12-09T16:33:15.3556872Z",
+    "ProcessId": 16096,
+    "ReadOnly": true,
+    "Disabled": true,
+    "AnalysisOnly": true,
+    "LiveDisabled": true,
+    "FxPaperDisabled": true,
+    "AutomaticSignalsDisabled": true
+  },
+  "taskDefinition": {
+    "BootTriggers": 1,
+    "LogonTriggers": 1,
+    "RepeatInterval": "PT1M",
+    "LogonType": "S4U",
+    "RunLevel": "LeastPrivilege",
+    "MultipleInstances": "IgnoreNew",
+    "Executable": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+  },
+  "installedTask": {
+    "TaskName": "aiTradingBot-EURUSD-Collection-Recovery",
+    "State": "Ready",
+    "LastRunTime": "2026-12-09T17:34:30.0000000+01:00",
+    "LastTaskResult": 0,
+    "NextRunTime": "2026-12-09T17:35:29.0000000+01:00",
+    "LogonType": "S4U",
+    "RunLevel": "Limited",
+    "MultipleInstances": "IgnoreNew",
+    "ExecutionTimeLimit": "PT2M"
+  },
+  "deployedScriptsMatch": {
+    "start-forex-collection.ps1": true,
+    "watch-forex-collection.ps1": true
+  },
+  "recoveryStatus": {
+    "CheckedUtc": "2026-12-09T16:34:30.9748090Z",
+    "State": "Healthy",
+    "CanUsePrices": true,
+    "StartResult": "Collector already running: 16096.",
+    "FeedState": "Healthy",
+    "FeedUpdatedUtc": "2026-12-09T16:34:30.8404058Z"
+  },
+  "feed": {
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "state": "Healthy",
+    "canUsePrices": true,
+    "reason": "Real-time L1 and tick bid/ask agree within the configured tolerance.",
+    "updatedUtc": "2026-12-09T16:34:34.7403509Z",
+    "tickBid": "1.08773",
+    "tickAsk": "1.08774",
+    "referenceBid": "1.08773",
+    "referenceAsk": "1.08774",
+    "marketDataType": 1,
+    "consecutiveMatches": 5,
+    "acceptedPairs": 6101,
+    "withheldPairs": 7,
+    "lastIncidentUtc": null,
+    "lastIncidentReason": null,
+    "maximumDeviationBps": 5,
+    "referenceBidAgeSeconds": 0.8423152,
+    "referenceAskAgeSeconds": 0.8423152,
+    "referenceRefreshes": 27
+  },
+  "operationalCounts": {
+    "Trades": 0,
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "NumericalModelRecords": 0
+  },
+  "restartCoveragePreserved": [
+    [
+      "2026-12-09 00:17:14.5461965",
+      "2026-12-09 16:25:14.4935906",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    ],
+    [
+      "2026-12-09 16:25:14.4935906",
+      "2026-12-09 16:25:18.1909824",
+      "FX cross-feed verification warmup; unverified ticks withheld."
+    ]
+  ],
+  "audit": {
+    "configSha256": "FC2B8B86A5ED0AB5CF354C0F7223099CBFF6E5575EBD3110FB57DF3A0CDA9941",
+    "planSha256": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6",
+    "review": {
+      "version": "fx-collection-stream-audit-v1",
+      "canSendOrders": false,
+      "n5Complete": false,
+      "canUseAsExecutionDataset": false,
+      "fromUtc": "2026-12-09T16:26:00Z",
+      "toUtc": "2026-12-09T16:31:00Z",
+      "manifestSha256": "9A4D999C17248AC5E5F61766A4F854089537115855BDD62DEA718649186822DE",
+      "canonicalSha256": "40e1db7faea3ce744bf07e049f2b3d047b8581b8b40fb1f8f9f67f44cdd015a6",
+      "eventCount": 7148,
+      "duplicateEvents": 0,
+      "processedEvents": 7148,
+      "completeHealthyPairs": 3574,
+      "rejectedDiagnosticPairs": 0,
+      "rejectedDiagnosticEvents": 0,
+      "diagnosticExamples": [],
+      "diagnosticExamplesTruncated": false,
+      "coverageSuppressedPairs": 0,
+      "coverage": {
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "fromUtc": "2026-12-09T16:26:00Z",
+        "toUtc": "2026-12-09T16:31:00Z",
+        "source": "Post-restart diagnostic only; not a replacement N5 training day",
+        "interruptions": []
+      },
+      "callbackSessions": 1,
+      "callbackSessionResets": 0,
+      "usableQuoteMinutes": 5,
+      "firstUsableReceivedUtc": "2026-12-09T16:26:00.5770636Z",
+      "lastUsableReceivedUtc": "2026-12-09T16:30:59.198674Z",
+      "excludedContentSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "featureSha256": "AC4B8FD44580F0BB2EF9587E1215A95CD873A30A6D23FAF69B63686DB0198ABC",
+      "intervals": [
+        {
+          "intervalSeconds": 5,
+          "expectedFinalWindows": 59,
+          "windowsWithoutQuotes": 0,
+          "observedWindowsWithoutFinalBar": 0,
+          "missingBarsWithFutureQuotes": 0,
+          "missingBarsWithStaleQuotes": 0,
+          "finalBars": 59,
+          "maximumConsecutiveFeatureBars": 59,
+          "framesWithAtLeast26Bars": 34,
+          "priceFeatureReadyFrames": 34,
+          "longestEmptyRun": 0
+        },
+        {
+          "intervalSeconds": 15,
+          "expectedFinalWindows": 19,
+          "windowsWithoutQuotes": 0,
+          "observedWindowsWithoutFinalBar": 0,
+          "missingBarsWithFutureQuotes": 0,
+          "missingBarsWithStaleQuotes": 0,
+          "finalBars": 19,
+          "maximumConsecutiveFeatureBars": 19,
+          "framesWithAtLeast26Bars": 0,
+          "priceFeatureReadyFrames": 0,
+          "longestEmptyRun": 0
+        }
+      ],
+      "diagnostics": {
+        "rejectedQuoteEvents": 0,
+        "lateQuotes": 0,
+        "incompleteQuotes": 0,
+        "futureQuoteEvents": 0,
+        "toleratedFutureQuoteEvents": 0,
+        "maximumFutureLeadMilliseconds": 0,
+        "staleQuoteEvents": 0,
+        "resetCount": 0,
+        "windows": {
+          "5": {
+            "completed": 59,
+            "suppressed": 0
+          },
+          "15": {
+            "completed": 19,
+            "suppressed": 0
+          }
+        }
+      },
+      "limitations": [
+        "Quality reconstruction only: no cleaned dataset, execution labels, strategy outcomes or approvals.",
+        "Known rejected diagnostic pairs are retained in source, counted, hashed and reset aggregate state. Healthy orphan/conflicting/malformed pairs still fail.",
+        "Coverage suppresses pairs through the inclusive interruption end; supplied intervals reset warmup, including trailing gaps.",
+        "No input page resets; memory bounded by input batch and at most seven days of bar/window summaries, not constant total memory.",
+        "Only session-open full windows available by cutoff are counted; no fabricated empty bars. Missing quotes do not prove broker loss.",
+        "Source may contain diagnostic rows and is not thereby approved for strict trade replay. The final holdout remains separate."
+      ]
+    }
+  },
+  "sourceCheck": {
+    "files": 86,
+    "sourceHashParity": true
+  },
+  "tests": {
+    "recoveryScriptTests": 5,
+    "recoveryScriptTestsPassed": 5,
+    "existingOfflineReview": {
+      "scope": "All",
+      "startedUtc": "2026-12-09T16:31:38.8818515Z",
+      "completedUtc": "2026-12-09T16:33:33.3460910Z",
+      "commit": "1df1363a91f0d2496f8ce6cdc35c09125ddde564",
+      "workingTreeDirty": true,
+      "sdk": "10.0.405",
+      "skippedBuild": false,
+      "testClasses": [
+        "TradingBot.Tests.AppSettingsSafetyTests",
+        "TradingBot.Tests.BrokerStateReconciliationTests",
+        "TradingBot.Tests.CandidateLabelCalculatorTests",
+        "TradingBot.Tests.CanonicalMarketDataTests",
+        "TradingBot.Tests.CompletedTradeAnalysisTests",
+        "TradingBot.Tests.DeterministicReplayServiceTests",
+        "TradingBot.Tests.ExitManagementHostedServiceTests",
+        "TradingBot.Tests.ExitManagementServiceTests",
+        "TradingBot.Tests.FakeIbkrOrderLifecycleTests",
+        "TradingBot.Tests.FeatureEngineTests",
+        "TradingBot.Tests.ForexClockSkewTests",
+        "TradingBot.Tests.ForexCollectionStreamAuditTests",
+        "TradingBot.Tests.ForexDatasetDerivationTests",
+        "TradingBot.Tests.ForexDatasetReviewTests",
+        "TradingBot.Tests.ForexDatasetSnapshotTests",
+        "TradingBot.Tests.ForexFeatureTests",
+        "TradingBot.Tests.ForexFeedConsistencyTests",
+        "TradingBot.Tests.ForexPaperLifecycleTests",
+        "TradingBot.Tests.ForexReplayCoverageTests",
+        "TradingBot.Tests.ForexResearchPreparationTests",
+        "TradingBot.Tests.ForexResearchTests",
+        "TradingBot.Tests.ForexStreamingReplayTests",
+        "TradingBot.Tests.IbkrConnectionServiceTests",
+        "TradingBot.Tests.IbkrForexLifecycleAdapterTests",
+        "TradingBot.Tests.MarketSnapshotServiceTests",
+        "TradingBot.Tests.NumericalModelServiceTests",
+        "TradingBot.Tests.OperationalSafetyTests",
+        "TradingBot.Tests.OrderManagerTests",
+        "TradingBot.Tests.PaperFlowEndToEndTests",
+        "TradingBot.Tests.ParquetMarketDatasetStoreTests",
+        "TradingBot.Tests.PortfolioRiskServiceTests",
+        "TradingBot.Tests.ReplayTradeSimulatorTests",
+        "TradingBot.Tests.ResearchEvaluationCalculatorTests",
+        "TradingBot.Tests.ResearchEvaluationServiceTests",
+        "TradingBot.Tests.SignalArbitrationServiceTests",
+        "TradingBot.Tests.StockCompatibilityBaselineTests",
+        "TradingBot.Tests.TradingExecutionGuardTests"
+      ],
+      "filter": "FullyQualifiedName~TradingBot.Tests.AppSettingsSafetyTests.|FullyQualifiedName~TradingBot.Tests.BrokerStateReconciliationTests.|FullyQualifiedName~TradingBot.Tests.CandidateLabelCalculatorTests.|FullyQualifiedName~TradingBot.Tests.CanonicalMarketDataTests.|FullyQualifiedName~TradingBot.Tests.CompletedTradeAnalysisTests.|FullyQualifiedName~TradingBot.Tests.DeterministicReplayServiceTests.|FullyQualifiedName~TradingBot.Tests.ExitManagementHostedServiceTests.|FullyQualifiedName~TradingBot.Tests.ExitManagementServiceTests.|FullyQualifiedName~TradingBot.Tests.FakeIbkrOrderLifecycleTests.|FullyQualifiedName~TradingBot.Tests.FeatureEngineTests.|FullyQualifiedName~TradingBot.Tests.ForexClockSkewTests.|FullyQualifiedName~TradingBot.Tests.ForexCollectionStreamAuditTests.|FullyQualifiedName~TradingBot.Tests.ForexDatasetDerivationTests.|FullyQualifiedName~TradingBot.Tests.ForexDatasetReviewTests.|FullyQualifiedName~TradingBot.Tests.ForexDatasetSnapshotTests.|FullyQualifiedName~TradingBot.Tests.ForexFeatureTests.|FullyQualifiedName~TradingBot.Tests.ForexFeedConsistencyTests.|FullyQualifiedName~TradingBot.Tests.ForexPaperLifecycleTests.|FullyQualifiedName~TradingBot.Tests.ForexReplayCoverageTests.|FullyQualifiedName~TradingBot.Tests.ForexResearchPreparationTests.|FullyQualifiedName~TradingBot.Tests.ForexResearchTests.|FullyQualifiedName~TradingBot.Tests.ForexStreamingReplayTests.|FullyQualifiedName~TradingBot.Tests.IbkrConnectionServiceTests.|FullyQualifiedName~TradingBot.Tests.IbkrForexLifecycleAdapterTests.|FullyQualifiedName~TradingBot.Tests.MarketSnapshotServiceTests.|FullyQualifiedName~TradingBot.Tests.NumericalModelServiceTests.|FullyQualifiedName~TradingBot.Tests.OperationalSafetyTests.|FullyQualifiedName~TradingBot.Tests.OrderManagerTests.|FullyQualifiedName~TradingBot.Tests.PaperFlowEndToEndTests.|FullyQualifiedName~TradingBot.Tests.ParquetMarketDatasetStoreTests.|FullyQualifiedName~TradingBot.Tests.PortfolioRiskServiceTests.|FullyQualifiedName~TradingBot.Tests.ReplayTradeSimulatorTests.|FullyQualifiedName~TradingBot.Tests.ResearchEvaluationCalculatorTests.|FullyQualifiedName~TradingBot.Tests.ResearchEvaluationServiceTests.|FullyQualifiedName~TradingBot.Tests.SignalArbitrationServiceTests.|FullyQualifiedName~TradingBot.Tests.StockCompatibilityBaselineTests.|FullyQualifiedName~TradingBot.Tests.TradingExecutionGuardTests.",
+      "passed": true,
+      "counts": {
+        "total": 414,
+        "failed": 0,
+        "passed": 414,
+        "executed": 414
+      },
+      "testAssemblySha256": "9021720E7CA3C4006F023DDF0AC7B15D541DAA6771D4534923CDCA9172EEFFB8",
+      "ibkrAssemblySha256": "6CAA826F09F5C9860E1729FDAC95E7EAB4E58C9CE1F60DCDE09F4069C9BB8D3D",
+      "trxSha256": "F12D0C58CB8D3B2E4F4D88542D5F81B7E5E5B23EA5E9474307B3D8A9151F8121",
+      "error": null,
+      "canSendOrders": false,
+      "evidenceLevel": "Offline tests with simulated brokers"
+    },
+    "ciStatus": "Pending commit/push; see workflow run for final result"
+  },
+  "reservation": "docs/evidence/n5-reserved-splits-v6-2026-12-09.json",
+  "reservationSha256": "da0fa1d67cd0e5982cb40586a52281ef8432a0626b7f55a501e5b667bcd16ea6",
+  "previousReservationsUnchanged": true,
+  "researchConfigUnchangedFromV5": true,
+  "planValidation": {
+    "command": "fx-dataset-review",
+    "result": "Passed existing ForexDatasetPlan validation with v6 and unchanged research configuration",
+    "diagnosticInput": "Previously inspected 2026-12-08 17-22:10 snapshot; not future reserved data",
+    "newLabelsOrTraining": false
+  },
+  "localArtifacts": "TestResults/n5-recovery-20261209",
+  "limitations": [
+    "Windows reboot with automatic absent-process launch under S4U not yet observed",
+    "TWS login remains manual; collector cannot collect during its absence or Windows sleep/shutdown",
+    "Task is process recovery plus local status logging, not an external notification service or hang-killer",
+    "Rules renewal remains manual and must precede expiry during new research sessions",
+    "N3, N5, FX-12 and actual paper execution remain open; no new model approvals or orders",
+    "Prior failed v5 and earlier holdout data are preserved; no retrospective shift or relaxed criteria"
+  ]
+}

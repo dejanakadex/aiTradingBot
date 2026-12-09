@@ -1,6 +1,6 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
-**Aktualno 9.12. u 11:20:** drugi trening dan v5 ne može proći fiksni prihvat 09–17: kolektor je ugašen nakon noćnog restarta Windowsa, bez kotacija od 01:17. Korisnik traži samo provjeru, pa nije pokrenut. Prvi dan ostaje prihvaćen; rezervacija v5 nije izmijenjena. Pravila vrijede do 9.12. u 22:12. N5/FX-12 ostaju otvoreni.
+**Aktualno 9.12. navečer:** kolektor ponovno radi od 17:25, a Windows recovery zadatak je instaliran i periodične provjere prolaze. Novi v6 rezerviran je unaprijed za trening 14./15.12., validaciju 16.12. i holdout 17.12. V5 ostaje neuspjeli plan zbog izostanka drugog dana; raniji prihvat 8.12. je sačuvan. N3/N5/FX-12 ostaju otvoreni.
 
 2.12.2026. **N5 je u tijeku.** Najnoviji nastavak i otvoreni problemi opisani su na kraju dokumenta. Implementirana je dodatna offline provjera i priprema istraživačkog skupa. Buduće reprezentativne sesije i završni uzorak još ne postoje; prolaz tehničkih testova nije završetak N5. Kolektor ostaje AnalysisOnly/read-only, bez naloga i model approvala. SPY i postojeći FX put ostaju sačuvani.
 
@@ -622,3 +622,28 @@ Noćni logovi prije prestanka rada imaju nula processing/storage failures i nula
 Prvi prihvaćeni dan 8.12. i rezervacija v5 ostaju sačuvani. Nema premještanja validacije/holdouta u trening, snižavanja kriterija ili automatske nove rezervacije. Prije novog pokušaja treba zasebno obnoviti prikupljanje, riješiti oporavak nakon Windows restarta i unaprijed dogovoriti novu rezervaciju. **N5/FX-12 ostaju otvoreni.** Nema treninga, labela, novih naloga ili model approvala; sva četiri operativna brojila ostaju nula.
 
 [Strukturirani dokaz](evidence/n5-morning-2026-12-09.json) i lokalni `TestResults/n5-morning-20261209` sadrže snapshot, coverage, audit, provjeru izvora i izvještaj kašnjenja. Nema izmjena produkcijskog koda pa regresijska testna zbirka nije ponovno pokretana. Jutarnji audit odbijen je zbog stvarnog nedostatka podataka, ne zbog promjene kriterija.
+
+## Oporavak i nova rezervacija v6 — 9.12.2026.
+
+Po novoj korisnikovoj uputi kolektor je ponovno pokrenut **9.12. u 17:25:10 Zagreb**, bez publisha i uz svih šest izvršnih guardova. Zasebno je instaliran [Windows oporavak](FOREX_COLLECTION_RECOVERY.md): startup, logon i jednominutna provjera pod istim korisnikom, bez spremanja lozinke. Više stvarnih provjera vratilo je rezultat 0 i zadržalo isti PID 16096. Korisnik je administratorskom naredbom dovršio registraciju nakon `0x80070005`. Puni reboot test još nije opažen; TWS prijava ostaje ručna.
+
+Kratki post-restart audit **17:26–17:31** potvrđuje 3.574 potpuna para, 59/59 zdravih finalnih 5s barova i 34 zagrijana framea, bez odbijenih ili stale parova. Prekid od ranijeg prestanka prikupljanja ostaje u operativnoj bazi; backfill nije zamjena za izgubljene tickove. Ovaj dijagnostički uzorak ne popravlja današnji neuspjeli trening dan.
+
+### Unaprijed rezervirani v6
+
+[Rezervacija v6](evidence/n5-reserved-splits-v6-2026-12-09.json) zapisana je **9.12. u 17:28:54 Zagreb**, prije svih novih podataka. Raniji v5 i njegovi rezultati ostaju netaknuti. Novi prozori počinju nakon završetka ranije rezerviranog holdouta 12.12. u 09:00; 10./11.12. nisu prenamijenjeni u trening. Vikend nije računat kao reprezentativni dnevni FX trening.
+
+| Namjena | Lokalni dnevni prozor (Europe/Zagreb) |
+| --- | --- |
+| Trening, prvi dan | ponedjeljak **14.12.2026. 09–17** |
+| Trening, drugi dan | utorak **15.12.2026. 09–17** |
+| Validacija | srijeda **16.12.2026. 09–17** |
+| Netaknuti holdout | četvrtak **17.12.2026. 09–17** |
+
+Strojne particije su **trening 14.12. 09:00 → 16.12. 09:00**, **validacija 16.12. 09:00 → 17.12. 09:00**, **holdout 17.12. 09:00 → 18.12. 09:00**, sve Zagreb. JSON koristi UTC. Dnevni prihvat provodi se zasebno u fiksnom 09–17 prozoru. Ostaju isti minimum šest sati/360 quote minuta i 95% zdravih finalnih 5s barova, minimumi labela 100/30/50, 120s buffer, purging prema stvarnom izlazu, troškovi i quality/risk pragovi. Budući label i konačni prihvat još ne postoje.
+
+`TestResults/n5-recovery-20261209/research-v6-100.json` identičan je posljednjoj v5 konfiguraciji; starih 14 opažanja pravila nije mijenjano. Postojeći ModelOps `fx-dataset-review` potvrdio je valjanost novog plana s tom konfiguracijom koristeći isključivo već pregledani dijagnostički uzorak od 8.12. Nije čitao buduće rezervirane podatke niti trenirao model.
+
+**Prije 14.12. u 09:00 treba novo stvarno opažanje brokerskih pravila**, a zatim obnova prije svakog 24-satnog isteka, tako da pokrije sve dane. Današnje staro pravilo vrijedi samo do 9.12. u 22:12 i ne pokriva v6. Recovery zadatak ne obnavlja pravila. Svakog dana provjeriti TWS prijavu i prikupljanje; po završetku 17:00 prihvatiti cijeli fiksni prozor, bez naknadnog izbora povoljnih sati. Ako neki dan zakaže, čuva se neuspjeh umjesto tihe izmjene rezervacije.
+
+**5/5 novih skriptnih testova, 414/414 postojećih offline strategy/order testova**, build bez upozorenja i kratki stvarni audit prolaze. Stvarni Windows task radi, ali puna reboot/absent-process provjera još nije opažena. Nema naloga/modela, promjene odobrenja ili popravka starih podataka. [Dokaz](evidence/n5-recovery-2026-12-09.json). **N3, N5, FX-12 i stvarno paper izvršavanje ostaju otvoreni.**
