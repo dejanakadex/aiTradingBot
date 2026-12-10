@@ -1,5 +1,7 @@
 # N3 — dijagnostika i pouzdanost prikupljanja
 
+**Aktualno 10.12.2026.: N3 je ponovno otvoren prema novim opažanjima.** Povijesni prihvat 23.11. ostaje dokaz te sesije, ali ne vrijedi za današnji povećani inventar. Nova analiza niže potvrđuje veliki trošak manifesta; produkcijska optimizacija i novi prihvat još nisu provedeni.
+
 23.11.2026. **N3 prihvat prikupljanja EUR/USD u AnalysisOnly načinu je završen.** Nova sesija od 69 aktivnih minutnih prozora prolazi zadane pragove, uz hash-provjerene podatke i potvrdu pariteta stare/nove quality putanje. Fizičko SQLite/NVMe čekanje i latencija paper izvršavanja nisu proglašeni riješenima. FX-12 i 25/30/31 ostaju otvoreni; N4 je sljedeći korak, nije započet.
 
 ## Što je promijenjeno
@@ -262,3 +264,50 @@ Zasebni regresijski test `QualityCheckpointsPreserveAcceptedSignalAndDurableCool
 Dokazi i hashovi: [prihvatna sesija](evidence/n3-checkpoint-session-2026-11-23.json). Lokalni artefakti: `TestResults/n3-checkpoint-session-20261123`. **803/803 Release testa**, IBKR publish/missing/changed-DLL guards i build offline dijagnostike prolaze. CI dodatno gradi dijagnostički alat. Ovaj korak dodaje provjeru, test i dokumentaciju; produkcijski kod/konfiguracija, kolektor, baza i odobrenja nisu mijenjani. Nalozi, izvršenja, tradeovi, rezervacije i modeli ostaju nula.
 
 Preostalo za sljedeće točke: stvarno vremensko ponašanje timer/model signalnog toka, trajnost i latencija izvršavanja pod SQL zastojem, puni brokerski paper ciklus te višednevna strategijska evaluacija. Ovaj prolaz ne dokazuje profitabilnost. Ponoviti collection mjerenje ako se profil/opterećenje promijeni ili se pojave novi prekidi.
+
+## Rast manifesta i odvojena SQLite kašnjenja — 10.12.2026.
+
+**Potvrđen je zaseban skalirajući trošak u Parquet writeru.** Aktivni `_manifest.json` u 19:38 ima **125.061.454 bajta**. Do 19:30 log bilježi **237.129 datoteka**, naspram 11.899–30.701 tijekom 23.11. Postojeći `WriteBatchAsync` pri svakom trajnom batchu učitava cijeli JSON, dodaje novi unos, sortira cijeli inventar, serijalizira ga u privremenu datoteku s WriteThrough, ponovno računa SHA-256 i zamjenjuje manifest/hash. To se događa i kada batch sadrži samo mali broj novih kotacija. Ranije uklanjanje uvlačenja JSON-a smanjilo je veličinu, ali nije uklonilo taj obrazac.
+
+### Stvarna mjerenja prije dijagnostičkog opterećenja
+
+Za **10.12. 00:00–19:30 Zagreb** (raspon završava prije novog benchmarka) postoje **1.077 storage prozora / 10.539 flushova**, bez storage failures. Enqueue-to-durable maksimum je **13,44 s**, a lokalni monotoni red **1,27 s**; N3 ne prolazi. Posebni SQL logovi dosežu **2.021,69 ms** i ne proglašavaju se riješenima.
+
+Od svakog storage prozora već se logira jedan najsporiji flush sa svojim fazama. U tih **1.077 odabranih flushova**, ukupno čitanje i zapis manifesta čine **80,13% zbroja njihova vremena**. To nije udio svih flushova niti globalni p99; nisu zbrojeni nepovezani maksimumi različitih histograma. Medijan ovog odabranog podskupa je 1.517,82 ms.
+
+Najsporiji zabilježeni flush u 17:27:15 traje **7.021,48 ms** za 115 redaka: manifest read **539,23 ms**, manifest write **5.378,62 ms**, Parquet serialize **77,76 ms**, gate **0,0008 ms**. Ostatak vremena nije obuhvaćen navedenim fazama (npr. sortiranje, hash datoteke i drugi troškovi). Poziv Parquet writera ne izvršava SQLite; zajedničko opterećenje diska/GC-a može povezati pojave, ali ti fazni logovi ne dokazuju uzrok fizičkih SQL outliera.
+
+Povijesna usporedba najsporijeg flusha po prozoru:
+
+| Lokalni dan | Broj manifest datoteka, min–max iz loga | Medijan odabranih flushova | Udio manifest read + write |
+| --- | ---: | ---: | ---: |
+| 23.11. | 11.899–30.701 | 222 ms | 66,44% |
+| 8.12. | 180.911–206.583 | 2.413 ms | 86,79% |
+| 9.12. | 206.584–214.906 | 1.105 ms | 81,19% |
+| 10.12. do 19:30 | 214.907–237.129 | 1.518 ms | 80,13% |
+
+Dani nisu kontrolirani eksperimenti: razlikuju se opterećenje, promet, prekidi i verzije/runtime. Sama tablica ne dokazuje uzročnost.
+
+### Izolirani sintetički test postojećeg writera
+
+Dodana je [ponovljiva dijagnostika](../scripts/ManifestWriteBenchmark/README.md) koja poziva **isti produkcijski `ParquetMarketDatasetStore.WriteBatchAsync`**. Ne koristi SQLite, TWS, stvarne cijene, rezervirane skupove ili novi simulator. Jedan neprijavljeni slučaj zagrijava JIT/Parquet; za svaku veličinu inventara mjeri se tri puta isti oblik batcha od 100 sintetičkih bid/ask događaja. Svaki poziv stvara novu mapu u TestResults.
+
+| Unosi prije prvog batcha | Početni manifest | Medijan zapisa | Min–max | Medijan alociranih bajtova po zapisu |
+| --- | ---: | ---: | ---: | ---: |
+| 1.000 | 0,52 MB | **35,95 ms** | 35,75–37,73 ms | 2,35 MB |
+| 25.000 | 13,00 MB | **330,94 ms** | 233,93–484,58 ms | 21,07 MB |
+| 250.000 | 130,00 MB | **1.497,81 ms** | 1.212,11–1.916,46 ms | 195,45 MB |
+
+Veliki inventar u ovom mjerenju daje približno **42 puta** dulji medijan za isti broj novih događaja, bez ijednog SQLite poziva. To je konkretan dokaz troška rasta manifesta. Nije izolirani test SSD-a: cache je topao, slučajevi su sekvencijalni, a kolektor i ostatak računala rade istodobno. Alokacije nisu resident memory. Rezultati ne dokazuju da je manifest jedini uzrok svih queue/SQL outliera.
+
+Seed inventar namjerno ima reference bez fizičkih starih Parquet datoteka; **output nije valjan replay/trening dataset** i tako je označen. Provjereni su rezultati devet stvarnih append poziva i hash svakog novog manifesta, ne integritet nepostojećih seed datoteka. Prvi exploratory run ostaje lokalno sačuvan; objavljeni rezultat ponovljen je nakon preciznijeg ograničavanja GC brojila na sam zapis, prije zasebne hash provjere.
+
+### Implementirano i preostalo
+
+Proširen je postojeći `analyze-collection-latency.py` sa `storageAttribution` i zasebnim maksimumom usporenih SQL operacija. Dodan je test koji provjerava uparivanje faza iz istog flusha i deduplikaciju logova. **3/3 testa izvještaja i 4/4 postojeća Parquet store testa prolaze**; benchmark build ima nula upozorenja/grešaka, tri nevaljana/osjetljiva argumenta odbijena su prije stvaranja outputa. CI dobiva mali 10/20-entry smoke test bez performansnog praga. Potpuni postojeći CI ostaje odvojen od lokalnog ciljanog testa.
+
+**Produkcijski writer još nije promijenjen.** Sljedeća ciljana optimizacija treba ukloniti cjelovito čitanje/sortiranje/pisanje globalnog manifesta iz svakog append-a, primjerice malim nepromjenjivim zapisima novih datoteka i periodičnim checkpointom. Nije dovoljno samo povećati flush interval, smanjiti zaštitu trajnosti ili sakriti prekide. Promjena mora sačuvati stari format i javni dataset API, atomsku vidljivost snapshotova, SHA-256 provjere, idempotenciju, oporavak nakon prekida na svakom koraku i nepromijenjene replay/feature rezultate za stock i FX. Prvo se provjerava na izoliranom skupu, bez migracije aktivnog izvora kao nuspojave.
+
+Nakon toga slijedi odvojeni deploy i nova reprezentativna ≥60-minutna prihvatna sesija prema istim pragovima. **N3 nije završen**, a fizički SQLite zastoji ostaju zaseban predmet provjere.
+
+Kolektor PID 16096, trading način, automatski oporavak, brokerska pravila i N5 v6 nisu mijenjani. Feed je nakon dijagnostike Healthy; nema naloga/modela. Rezervirani validacijski/holdout ishodi nisu čitani. [Strukturirani dokaz](evidence/n3-manifest-growth-2026-12-10.json) veže logove, uzorkovanje, benchmark i ograničenja; lokalni artefakti su u `TestResults/n3-manifest-20261210` i navedenom benchmark outputu.

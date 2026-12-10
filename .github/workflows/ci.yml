@@ -66,6 +66,9 @@ jobs:
       - name: Verify collection diagnostics report
         run: python3 -m unittest discover -s scripts/tests -p test_collection_latency.py
 
+      - name: Smoke test isolated manifest writer diagnostic (synthetic metadata only)
+        run: dotnet run --project scripts/ManifestWriteBenchmark/ManifestWriteBenchmark.csproj --configuration Release -- --counts 10,20 --samples 1
+
       - name: Verify offline review runner failure handling
         run: python3 -m unittest discover -s scripts/tests -p test_review_checks.py
 

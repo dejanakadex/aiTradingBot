@@ -1,0 +1,552 @@
+{
+  "dateLocal": "2026-12-10",
+  "scope": "N3 storage attribution and isolated synthetic manifest-scale diagnostic; no collector deployment",
+  "baseCommit": "e8b2fb14314e3645acf6ff0c93f9a8a4828003ce",
+  "currentManifestObservedBytes": 125061454,
+  "dayRangeUtc": [
+    "2026-12-09T23:00:00Z",
+    "2026-12-10T18:30:00Z"
+  ],
+  "historicalLogComparison": {
+    "scope": "Slowest flush of each logged window, not all flushes or global percentiles; days not controlled experiments",
+    "days": [
+      {
+        "dayLocal": "2026-11-23",
+        "storageWindows": 812,
+        "manifestFileCountMin": 11899,
+        "manifestFileCountMax": 30701,
+        "flushCount": 8993,
+        "durableMaxMs": 8623.2994,
+        "storageFailures": 0,
+        "slowestPerWindowSampleCount": 812,
+        "slowestPerWindowWallSumMs": 223859.339,
+        "slowestPerWindowPhasesSumMs": {
+          "ManifestRead": 49060.9084,
+          "ManifestWrite": 99681.1982,
+          "ParquetSerialize": 17392.307099999998,
+          "DatasetWriteGate": 1.0632
+        },
+        "slowestPerWindowManifestSharePercent": 66.44445001242498,
+        "slowestPerWindowMedianMs": 222.42110000000002,
+        "worstFlush": {
+          "AtUtc": "2026-11-23T16:36:09.6139151Z",
+          "Milliseconds": 3613.1751,
+          "Rows": 313,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0014,
+            "ManifestRead": 21.0981,
+            "ParquetSerialize": 14.0435,
+            "ManifestWrite": 3527.9522
+          }
+        },
+        "qualityMaxFlushMs": 2175.6216,
+        "qualityMaxPendingMs": 3003.0394,
+        "slowSqlLogCount": 329
+      },
+      {
+        "dayLocal": "2026-12-08",
+        "storageWindows": 1321,
+        "manifestFileCountMin": 180911,
+        "manifestFileCountMax": 206583,
+        "flushCount": 12156,
+        "durableMaxMs": 16662.7344,
+        "storageFailures": 0,
+        "slowestPerWindowSampleCount": 1321,
+        "slowestPerWindowWallSumMs": 3001249.4851,
+        "slowestPerWindowPhasesSumMs": {
+          "ManifestRead": 1015360.6709,
+          "ManifestWrite": 1589434.229,
+          "ParquetSerialize": 42661.1024,
+          "DatasetWriteGate": 1.6716
+        },
+        "slowestPerWindowManifestSharePercent": 86.79034891406936,
+        "slowestPerWindowMedianMs": 2412.5314,
+        "worstFlush": {
+          "AtUtc": "2026-12-08T11:07:50.5193487Z",
+          "Milliseconds": 6106.8276,
+          "Rows": 434,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0015,
+            "ManifestRead": 994.3849,
+            "ParquetSerialize": 35.629,
+            "ManifestWrite": 4895.898
+          }
+        },
+        "qualityMaxFlushMs": 2083.5548,
+        "qualityMaxPendingMs": 2940.3646,
+        "slowSqlLogCount": 1726
+      },
+      {
+        "dayLocal": "2026-12-09",
+        "storageWindows": 410,
+        "manifestFileCountMin": 206584,
+        "manifestFileCountMax": 214906,
+        "flushCount": 3953,
+        "durableMaxMs": 20440.3777,
+        "storageFailures": 0,
+        "slowestPerWindowSampleCount": 410,
+        "slowestPerWindowWallSumMs": 778644.4438,
+        "slowestPerWindowPhasesSumMs": {
+          "ManifestRead": 175728.7844,
+          "ManifestWrite": 456468.8748,
+          "ParquetSerialize": 10437.3014,
+          "DatasetWriteGate": 0.4395
+        },
+        "slowestPerWindowManifestSharePercent": 81.19208506962443,
+        "slowestPerWindowMedianMs": 1104.58465,
+        "worstFlush": {
+          "AtUtc": "2026-12-08T23:28:03.8957767Z",
+          "Milliseconds": 11296.5304,
+          "Rows": 24,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0007,
+            "ManifestRead": 3113.6793,
+            "ParquetSerialize": 16.6668,
+            "ManifestWrite": 7808.679
+          }
+        },
+        "qualityMaxFlushMs": 2143.6724,
+        "qualityMaxPendingMs": 3035.1288,
+        "slowSqlLogCount": 561
+      },
+      {
+        "dayLocal": "2026-12-10",
+        "storageWindows": 1077,
+        "manifestFileCountMin": 214907,
+        "manifestFileCountMax": 237129,
+        "flushCount": 10539,
+        "durableMaxMs": 13436.6765,
+        "storageFailures": 0,
+        "slowestPerWindowSampleCount": 1077,
+        "slowestPerWindowWallSumMs": 2024807.8407,
+        "slowestPerWindowPhasesSumMs": {
+          "ManifestRead": 550573.2039,
+          "ManifestWrite": 1071930.0977,
+          "ParquetSerialize": 23015.7499,
+          "DatasetWriteGate": 1.2929
+        },
+        "slowestPerWindowManifestSharePercent": 80.13122376289698,
+        "slowestPerWindowMedianMs": 1517.8195,
+        "worstFlush": {
+          "AtUtc": "2026-12-10T16:27:15.8676635Z",
+          "Milliseconds": 7021.4791,
+          "Rows": 115,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0008,
+            "ManifestRead": 539.2323,
+            "ParquetSerialize": 77.7569,
+            "ManifestWrite": 5378.6193
+          }
+        },
+        "qualityMaxFlushMs": 2028.5085,
+        "qualityMaxPendingMs": 2947.7275,
+        "slowSqlLogCount": 860
+      }
+    ]
+  },
+  "currentDayReport": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-09T23:00:00+00:00",
+    "toUtc": "2026-12-10T18:30:00+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 1135,
+    "events": 2413228,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 94,
+    "worstWindowPipelineP99UpperMs": 0.28102436848064327,
+    "maxPipelineMs": 99.7448,
+    "worstWindowQueueP99UpperMs": 1265.4641,
+    "maxQueueMonotonicMs": 1265.4641,
+    "maxQualityReadMs": null,
+    "maxQualitySaveMs": null,
+    "storageWindows": 1077,
+    "maxFlushMs": 7021.4791,
+    "maxEnqueueToDurableMs": 13436.6765,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": 3.349791244536824,
+    "maxWorkingSetBytes": 1056657408,
+    "storageAttribution": {
+      "scope": "Slowest flush per reporting window only; not all flushes/global percentiles. Phase intervals exclude uninstrumented work.",
+      "sampleCount": 1077,
+      "sampledWallSumMs": 2024807.8407,
+      "sampledPhaseTotalsMs": {
+        "DatasetWriteGate": 1.2929,
+        "ManifestRead": 550573.2039,
+        "ParquetSerialize": 23015.7499,
+        "ManifestWrite": 1071930.0977
+      },
+      "sampledMedianFlushMs": 1517.8195,
+      "sampledManifestSharePercent": 80.13122376289698,
+      "largestFlushes": [
+        {
+          "AtUtc": "2026-12-10T16:27:15.8676635Z",
+          "Milliseconds": 7021.4791,
+          "Rows": 115,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0008,
+            "ManifestRead": 539.2323,
+            "ParquetSerialize": 77.7569,
+            "ManifestWrite": 5378.6193
+          }
+        },
+        {
+          "AtUtc": "2026-12-10T09:16:46.8708915Z",
+          "Milliseconds": 6175.0025,
+          "Rows": 348,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0012,
+            "ManifestRead": 530.2762,
+            "ParquetSerialize": 20.3036,
+            "ManifestWrite": 3664.0411
+          }
+        },
+        {
+          "AtUtc": "2026-12-10T10:45:10.3240587Z",
+          "Milliseconds": 5766.0994,
+          "Rows": 116,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.001,
+            "ManifestRead": 505.9806,
+            "ParquetSerialize": 107.3784,
+            "ManifestWrite": 3633.5973
+          }
+        },
+        {
+          "AtUtc": "2026-12-10T12:59:54.0992277Z",
+          "Milliseconds": 5737.3472,
+          "Rows": 162,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0015,
+            "ManifestRead": 474.4477,
+            "ParquetSerialize": 100.04429999999999,
+            "ManifestWrite": 3482.1061
+          }
+        },
+        {
+          "AtUtc": "2026-12-10T09:07:24.3983103Z",
+          "Milliseconds": 5590.1189,
+          "Rows": 192,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0007,
+            "ManifestRead": 507.5762,
+            "ParquetSerialize": 19.6598,
+            "ManifestWrite": 3346.095
+          }
+        }
+      ]
+    },
+    "maxSlowDatabaseMilliseconds": 2021.6884,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": false,
+    "minimum60TickWindowsPresent": true,
+    "processIds": [
+      16096
+    ]
+  },
+  "benchmarkSummary": [
+    {
+      "baseInventoryEntries": 1000,
+      "samples": 3,
+      "manifestBytesInitial": 520114,
+      "writeMedianMs": 35.9509,
+      "writeMinMs": 35.7528,
+      "writeMaxMs": 37.7281,
+      "allocatedMedianBytes": 2354776
+    },
+    {
+      "baseInventoryEntries": 25000,
+      "samples": 3,
+      "manifestBytesInitial": 13000114,
+      "writeMedianMs": 330.9396,
+      "writeMinMs": 233.9263,
+      "writeMaxMs": 484.5794,
+      "allocatedMedianBytes": 21066560
+    },
+    {
+      "baseInventoryEntries": 250000,
+      "samples": 3,
+      "manifestBytesInitial": 130000114,
+      "writeMedianMs": 1497.8067,
+      "writeMinMs": 1212.1053,
+      "writeMaxMs": 1916.4605,
+      "allocatedMedianBytes": 195452552
+    }
+  ],
+  "benchmark": {
+    "version": "manifest-write-benchmark-v1",
+    "createdUtc": "2026-12-10T18:43:11.1324315Z",
+    "counts": [
+      1000,
+      25000,
+      250000
+    ],
+    "samples": 3,
+    "infrastructureSha256": "701DABEA1518D832120ECE3FCD3CE7EEECC3DF346275A4BC401B277B11797970",
+    "scope": "Synthetic metadata inventory; production WriteBatchAsync, no SQLite/broker/live data. Not a valid replay dataset.",
+    "limitations": [
+      "Sequential warm-cache experiment, not an isolated disk or cold-cache benchmark.",
+      "Active collector/other processes may share CPU and disk; timestamps identify interference.",
+      "Append timings do not include producer queue/flush interval; no profitability or N3 acceptance claim."
+    ],
+    "results": [
+      {
+        "inventoryEntriesBefore": 1000,
+        "sample": 1,
+        "startedUtc": "2026-12-10T18:43:04.372281Z",
+        "manifestBytesBefore": 520114,
+        "writeMilliseconds": 35.9509,
+        "allocatedBytes": 2376480,
+        "gcCollections": [
+          0,
+          0,
+          0
+        ],
+        "phases": {
+          "DatasetWriteGate": 0.0009,
+          "ManifestRead": 7.7935,
+          "ParquetSerialize": 12.6286,
+          "ManifestWrite": 6.8412
+        },
+        "filesCreated": 2,
+        "rowsWritten": 100,
+        "manifestHashVerified": true
+      },
+      {
+        "inventoryEntriesBefore": 1002,
+        "sample": 2,
+        "startedUtc": "2026-12-10T18:43:04.4176895Z",
+        "manifestBytesBefore": 521164,
+        "writeMilliseconds": 35.7528,
+        "allocatedBytes": 2354776,
+        "gcCollections": [
+          1,
+          0,
+          0
+        ],
+        "phases": {
+          "DatasetWriteGate": 0.001,
+          "ManifestRead": 7.5987,
+          "ParquetSerialize": 12.9723,
+          "ManifestWrite": 6.4413
+        },
+        "filesCreated": 2,
+        "rowsWritten": 100,
+        "manifestHashVerified": true
+      },
+      {
+        "inventoryEntriesBefore": 1004,
+        "sample": 3,
+        "startedUtc": "2026-12-10T18:43:04.4548671Z",
+        "manifestBytesBefore": 522214,
+        "writeMilliseconds": 37.7281,
+        "allocatedBytes": 2345240,
+        "gcCollections": [
+          1,
+          1,
+          1
+        ],
+        "phases": {
+          "DatasetWriteGate": 0.0009,
+          "ManifestRead": 7.7303,
+          "ParquetSerialize": 16.9883,
+          "ManifestWrite": 7.4101
+        },
+        "filesCreated": 2,
+        "rowsWritten": 100,
+        "manifestHashVerified": true
+      },
+      {
+        "inventoryEntriesBefore": 25000,
+        "sample": 1,
+        "startedUtc": "2026-12-10T18:43:04.5827567Z",
+        "manifestBytesBefore": 13000114,
+        "writeMilliseconds": 330.9396,
+        "allocatedBytes": 21066160,
+        "gcCollections": [
+          4,
+          2,
+          1
+        ],
+        "phases": {
+          "DatasetWriteGate": 0.0008,
+          "ManifestRead": 185.7561,
+          "ParquetSerialize": 11.8865,
+          "ManifestWrite": 107.2808
+        },
+        "filesCreated": 2,
+        "rowsWritten": 100,
+        "manifestHashVerified": true
+      },
+      {
+        "inventoryEntriesBefore": 25002,
+        "sample": 2,
+        "startedUtc": "2026-12-10T18:43:04.924583Z",
+        "manifestBytesBefore": 13001164,
+        "writeMilliseconds": 484.5794,
+        "allocatedBytes": 21110928,
+        "gcCollections": [
+          4,
+          3,
+          1
+        ],
+        "phases": {
+          "DatasetWriteGate": 0.002,
+          "ManifestRead": 217.1385,
+          "ParquetSerialize": 60.052499999999995,
+          "ManifestWrite": 171.6289
+        },
+        "filesCreated": 2,
+        "rowsWritten": 100,
+        "manifestHashVerified": true
+      },
+      {
+        "inventoryEntriesBefore": 25004,
+        "sample": 3,
+        "startedUtc": "2026-12-10T18:43:05.4218137Z",
+        "manifestBytesBefore": 13002214,
+        "writeMilliseconds": 233.9263,
+        "allocatedBytes": 21066560,
+        "gcCollections": [
+          4,
+          2,
+          1
+        ],
+        "phases": {
+          "DatasetWriteGate": 0.0012,
+          "ManifestRead": 112.0268,
+          "ParquetSerialize": 16.904200000000003,
+          "ManifestWrite": 84.6623
+        },
+        "filesCreated": 2,
+        "rowsWritten": 100,
+        "manifestHashVerified": true
+      },
+      {
+        "inventoryEntriesBefore": 250000,
+        "sample": 1,
+        "startedUtc": "2026-12-10T18:43:06.1570601Z",
+        "manifestBytesBefore": 130000114,
+        "writeMilliseconds": 1916.4605,
+        "allocatedBytes": 195443448,
+        "gcCollections": [
+          31,
+          17,
+          1
+        ],
+        "phases": {
+          "DatasetWriteGate": 0.0021,
+          "ManifestRead": 665.0572,
+          "ParquetSerialize": 13.8088,
+          "ManifestWrite": 637.2059
+        },
+        "filesCreated": 2,
+        "rowsWritten": 100,
+        "manifestHashVerified": true
+      },
+      {
+        "inventoryEntriesBefore": 250002,
+        "sample": 2,
+        "startedUtc": "2026-12-10T18:43:08.1879327Z",
+        "manifestBytesBefore": 130001164,
+        "writeMilliseconds": 1212.1053,
+        "allocatedBytes": 195452552,
+        "gcCollections": [
+          33,
+          18,
+          4
+        ],
+        "phases": {
+          "DatasetWriteGate": 0.0014,
+          "ManifestRead": 442.4788,
+          "ParquetSerialize": 11.4072,
+          "ManifestWrite": 583.3517
+        },
+        "filesCreated": 2,
+        "rowsWritten": 100,
+        "manifestHashVerified": true
+      },
+      {
+        "inventoryEntriesBefore": 250004,
+        "sample": 3,
+        "startedUtc": "2026-12-10T18:43:09.5187656Z",
+        "manifestBytesBefore": 130002214,
+        "writeMilliseconds": 1497.8067,
+        "allocatedBytes": 195453336,
+        "gcCollections": [
+          33,
+          19,
+          4
+        ],
+        "phases": {
+          "DatasetWriteGate": 0.001,
+          "ManifestRead": 526.4145,
+          "ParquetSerialize": 13.1016,
+          "ManifestWrite": 763.9677
+        },
+        "filesCreated": 2,
+        "rowsWritten": 100,
+        "manifestHashVerified": true
+      }
+    ],
+    "canSendOrders": false
+  },
+  "benchmarkReportSha256": "85e0da7607d8151c65b3d177918e07f6e22a74b2e5f3f53672e2ed05642b6e9b",
+  "benchmarkPath": "TestResults/manifest-write-benchmark/0436c0599b9644b88a2998043f6e4a72/report.json",
+  "localArtifacts": "TestResults/n3-manifest-20261210",
+  "validation": {
+    "diagnosticBuildWarnings": 0,
+    "diagnosticBuildErrors": 0,
+    "logAnalyzerTestsPassed": 3,
+    "existingParquetStoreTestsPassed": 4,
+    "syntheticMeasuredWrites": 9,
+    "allMeasuredManifestHashesVerified": true,
+    "invalidInputCasesRejectedBeforeCreatingOutputs": 3,
+    "ci": "Added bounded synthetic smoke run to existing CI; final run status is external to this pre-push evidence"
+  },
+  "feed": {
+    "state": "Healthy",
+    "canUsePrices": true,
+    "updatedUtc": "2026-12-10T18:44:43.6114799Z",
+    "lastIncidentUtc": "2026-12-10T13:30:01.3759419Z"
+  },
+  "recovery": {
+    "CheckedUtc": "2026-12-10T18:44:30.7331618Z",
+    "State": "Healthy",
+    "CanUsePrices": true,
+    "StartResult": "Collector already running: 16096.",
+    "FeedState": "Healthy",
+    "FeedUpdatedUtc": "2026-12-10T18:44:30.1979744Z"
+  },
+  "productionCodeChanged": false,
+  "collectorRestarted": false,
+  "reservedMarketDataReadOrModified": false,
+  "n5V6ReservationUnchanged": true,
+  "newOrdersOrModelApprovals": false,
+  "n3Complete": false,
+  "limitations": [
+    "Slowest-per-window attribution is not a full-flush/global percentile breakdown",
+    "Historical days differ in traffic, runtime and machine load; correlation alone is not causal proof",
+    "Synthetic writer experiment uses no SQLite but shares host CPU/disk with collector; not an isolated/cold-cache benchmark",
+    "Synthetic old inventory entries have no physical files and are invalid for replay/training; only rewritten manifest hashes verified",
+    "Manifest scaling is established; exact cause of separate physical SQLite delays and quote-queue spikes remains unresolved",
+    "No production storage format, flush interval, durability flags, quality criteria or model/trading state changed"
+  ]
+}

@@ -4,6 +4,7 @@ import datetime as dt
 import json
 import pathlib
 import re
+import statistics
 
 
 def utc(value):
@@ -72,6 +73,24 @@ def analyze(paths, start, end, instrument="FX-CASH-EUR-USD-IDEALPRO"):
         "worstPipelineEvents": [x["metrics"]["WorstPipelineEvent"] for x in ticks if x["metrics"].get("WorstPipelineEvent")],
         "slowDatabaseCommands": slow_sql,
     }
+    # These are the slowest flushes of reporting windows, NOT all writes or a global p99.
+    # Sum phases from the same observation; adding separate histogram maxima invents a flush.
+    sampled = [x["metrics"]["SlowestFlush"] for x in storage if x["metrics"].get("SlowestFlush")]
+    sampled_wall = sum(x["Milliseconds"] for x in sampled)
+    phase_totals = {phase: sum(x.get("Phases", {}).get(phase, 0) for x in sampled)
+                    for phase in ("DatasetWriteGate", "ManifestRead", "ParquetSerialize", "ManifestWrite")}
+    report["storageAttribution"] = {
+        "scope": "Slowest flush per reporting window only; not all flushes/global percentiles. Phase intervals exclude uninstrumented work.",
+        "sampleCount": len(sampled),
+        "sampledWallSumMs": sampled_wall,
+        "sampledPhaseTotalsMs": phase_totals,
+        "sampledMedianFlushMs": statistics.median(x["Milliseconds"] for x in sampled) if sampled else None,
+        "sampledManifestSharePercent": ((phase_totals["ManifestRead"] + phase_totals["ManifestWrite"])
+                                        / sampled_wall * 100) if sampled_wall else None,
+        "largestFlushes": sorted(sampled, key=lambda x: x["Milliseconds"], reverse=True)[:5],
+    }
+    sql_ms = [float(m[1]) for line in slow_sql if (m := re.search(r"\bMilliseconds=([\d.]+)", line))]
+    report["maxSlowDatabaseMilliseconds"] = max(sql_ms, default=None)
     thresholds = {"worstWindowPipelineP99UpperMs": 50, "maxPipelineMs": 250,
                   "worstWindowQueueP99UpperMs": 100, "maxQueueMonotonicMs": 500,
                   "maxFlushMs": 2000, "maxEnqueueToDurableMs": 7500}
