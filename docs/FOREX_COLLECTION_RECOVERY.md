@@ -1,5 +1,20 @@
 # EUR/USD kolektor — oporavak nakon Windows restarta
 
+## Kontrolirano održavanje 10.12.2026.
+
+Pri uključivanju manifest journala recovery je pauziran markerom, a stari PID
+16096 uredno zaustavljen kroz Ctrl+C u provjerenoj zasebnoj konzoli. Nakon backupa
+i prebacivanja aplikacije novi PID 25628 pokrenut je postojećim launcherom, sa svih
+šest zabrana naloga. Marker je uklonjen nakon potvrde procesa. Stvarni zakazani
+pozivi ponovno potvrđuju Healthy i rezultat 0, bez duplikata ili restarta.
+
+Recovery skripte i zadatak nisu mijenjani. Journal opcija i interval 4096 čuvaju se
+u runtime `app/appsettings.ForexCollection.json`; ostale postavke i NLog su očuvani.
+Recovery i dalje koristi `-SkipPublish`, pa ne prepisuje tu konfiguraciju.
+Pri budućem ručnom publishu treba sačuvati operativni profil. Postojeći journal
+dataset mora čitati journal-sposobna verzija; ne vraćati staru aplikaciju/manifest
+preko novih zapisa. [N3 zapis aktivacije](N3_COLLECTION_LATENCY.md#kontrolirano-uključivanje--10122026).
+
 ## Instalirano 9.12.2026.
 
 Windows zadatak `aiTradingBot-EURUSD-Collection-Recovery` pokreće provjeru pri

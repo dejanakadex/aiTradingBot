@@ -1,7 +1,10 @@
 # Incremental dataset manifest
 
-This is an **opt-in storage implementation**, not an active collector migration or
-an N3 acceptance result. `DatasetStorage:UseManifestJournal` defaults to `false`.
+This is an **opt-in storage implementation**, not an N3 acceptance result.
+The EUR/USD collector was explicitly migrated on 10 December 2026 at 22:42 Zagreb;
+see the [controlled activation record](N3_COLLECTION_LATENCY.md#kontrolirano-uključivanje--10122026).
+`DatasetStorage:UseManifestJournal` still defaults to `false` in the project; the
+dedicated runtime profile enables it with a checkpoint interval of 4096 batches.
 The raw dataset schema, source/receipt timestamps, Parquet serialization, replay
 engine, model approvals and trading settings are unchanged.
 

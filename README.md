@@ -31,7 +31,7 @@ Ongoing work uses one branch: `trading-bot-v2`.
 - [EUR/USD research preparation](docs/FX12_RESEARCH_PREPARATION.md) — read-only rules capture, `fx-prepare`, immutable `fx-snapshot`, isolated capital/cost scenarios and the first real-data replay. No model approval or order permission.
 - [Operational EUR/USD collector](docs/FOREX_COLLECTION.md) — Windows launcher, persistent SQLite/Parquet paths, order blocking and offline `fx-collection-audit`. Actual paired quotes verified on 25 October; the overnight connection failed and continuity/model-shadow checks remain open.
 - [Local collection logs](docs/FOREX_COLLECTION.md#lokalni-logovi-i-pristup-bazi) — NLog SQL noise filter, per-minute FX rejection/continuity summaries and read-only SQLite diagnostics.
-- [Incremental manifest storage](docs/MANIFEST_JOURNAL.md) — opt-in journal/checkpoint writer, crash retry, verified legacy snapshot export and offline compatibility checks. Not deployed to the active collector; N3 acceptance remains open.
+- [Incremental manifest storage](docs/MANIFEST_JOURNAL.md) — opt-in journal/checkpoint writer, crash retry, verified legacy snapshot export and offline compatibility checks. Enabled in the EUR/USD collector on 10 December; N3 measurement is in progress and acceptance remains open.
 - [FX clock tolerance](docs/FOREX_COLLECTION.md#vremenska-tolerancija--19112026) — bounded, versioned collection/replay policy; raw timestamps and stale/execution guards remain intact. Clock skew and delayed quotes are measured separately.
 - [Stock compatibility baseline](docs/STOCK_COMPATIBILITY_BASELINE.md) — existing features, FX gaps and fixed regression expectations (Croatian).
 

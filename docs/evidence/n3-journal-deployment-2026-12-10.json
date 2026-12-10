@@ -1,0 +1,353 @@
+{
+  "version": "n3-journal-deployment-v1",
+  "recordedUtc": "2026-12-10T22:03:43.602662+00:00",
+  "scope": "User-authorized controlled collector rollout and measurement start. No orders, model approvals or N5 reservation changes.",
+  "sourceCommit": "9f10862fceea29bc4c3342aca37721ab2ef42ffa",
+  "preparation": {
+    "preparedUtc": "2026-12-10T21:38:27.719199+00:00",
+    "sourceCommit": "9f10862fceea29bc4c3342aca37721ab2ef42ffa",
+    "runtime": "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection",
+    "priorPid": 16096,
+    "countsBefore": {
+      "OrderRecords": 0,
+      "ExecutionRecords": 0,
+      "Trades": 0,
+      "NumericalModelRecords": 0,
+      "NumericalModelDecisionRecords": 0
+    },
+    "n5ReservationHashes": {
+      "n5-reserved-splits-2026-11-23.json": "5A4CEFD00727F102DCF9EC2D8014A2089B714C2CC8FAC5F3DA1B4DCB9D1CCEA9",
+      "n5-reserved-splits-v2-2026-11-25.json": "C9F25272147AA0CCD24D80B3AD484D7D3DEA426AFB6233519149B19C3D738EFB",
+      "n5-reserved-splits-v3-2026-11-30.json": "A2534837EF271DD2E6AEAECB83CEEF5720C130669DE4224D149774E4323D7625",
+      "n5-reserved-splits-v4-2026-12-03.json": "8EE03F742C541836A759A2529E2AF00D4DC0590D27179BE048401CB0CF3D15B5",
+      "n5-reserved-splits-v5-2026-12-07.json": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+      "n5-reserved-splits-v6-2026-12-09.json": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6"
+    },
+    "oldConfigSha256": "A9ADF203351F5242ED4801D346E1290FA71BCA0B7F0D4B77E085F611C82815EF",
+    "newConfigSha256": "5B2186B7C5F2BC300B4C651865CA58A5C87C1703D2F9A9D4BA54AF4A3EC4667D",
+    "changedSettings": {
+      "DatasetStorage.UseManifestJournal": true,
+      "DatasetStorage.ManifestJournalCheckpointBatches": 4096
+    },
+    "oldInfrastructureSha256": "55D2E9D840EF1DE6C7BD06A4B621AB1A098CAAE5FC213D6334072C9027E2EA39",
+    "newInfrastructureSha256": "09246B79510AF771CA09375B77F1287791A656FDF2C91839565B03CC145B2EA0",
+    "nlogUnchanged": true
+  },
+  "gracefulStop": {
+    "StoppedUtc": "2026-12-10T21:39:35.1784102Z",
+    "RecoveryPaused": true,
+    "PreviousPid": 16096,
+    "StopRequestedUtc": "2026-12-10T21:39:34.5430133Z"
+  },
+  "deployment": {
+    "DeployedUtc": "2026-12-10T21:42:41.7578508Z",
+    "ManifestSha256": "27664BA137D9853680489C8FD5C6BE4357A7DFA27FDF9C4D9828D44D65058FBB",
+    "ConfigSha256": "5B2186B7C5F2BC300B4C651865CA58A5C87C1703D2F9A9D4BA54AF4A3EC4667D",
+    "BackupFiles": [
+      {
+        "Name": "trading.db",
+        "Sha256": "45C5BE92D9587DCEE9EE98EED4F69A7922AB3844788983FCBA318156FCF25A1B",
+        "Length": 14167080960
+      },
+      {
+        "Name": "collector.json",
+        "Sha256": "A74D2B6E969767E81FCBFEDD09CDB3F7E061717696DCFF1A3CC83227795F8A2A",
+        "Length": 303
+      }
+    ],
+    "InfrastructureSha256": "09246B79510AF771CA09375B77F1287791A656FDF2C91839565B03CC145B2EA0",
+    "DiskFreeGiB": 16.2,
+    "BackupDirectory": "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\deployment-backups\\20261210-223934"
+  },
+  "integrity": {
+    "completedUtc": "2026-12-10T21:56:42.7927379Z",
+    "scope": "Production CaptureManifestAsync validates journal metadata; bounded parallel SHA-256 verifies every referenced physical file against that pinned generation. No strategy analysis.",
+    "legacyFiles": 240789,
+    "capturedFiles": 240923,
+    "newFiles": 134,
+    "oldEntriesUnchanged": true,
+    "capturedLogicalManifestSha256": "36881D91A1978E2A3E1FDBE0C28F3804FE070600C0921034C0D0BFEF2789C672",
+    "physicalVerification": {
+      "isValid": true,
+      "fileCount": 240923,
+      "rowCount": 20225582,
+      "manifestSha256": "36881D91A1978E2A3E1FDBE0C28F3804FE070600C0921034C0D0BFEF2789C672",
+      "errors": []
+    },
+    "canSendOrders": false
+  },
+  "coverageAfterRestart": {
+    "capturedUtc": "2026-12-10T21:51:37.307113+00:00",
+    "rows": [
+      [
+        "2026-12-10 21:39:31.0130856",
+        "2026-12-10 21:42:59.8344598",
+        "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+        0,
+        "2026-12-10 21:42:59.8404789"
+      ],
+      [
+        "2026-12-10 21:42:59.8344598",
+        "2026-12-10 21:43:05.6602478",
+        "FX cross-feed verification warmup; unverified ticks withheld.",
+        0,
+        "2026-12-10 21:43:05.6609533"
+      ]
+    ]
+  },
+  "countsAfter": {
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "Trades": 0,
+    "NumericalModelRecords": 0,
+    "NumericalModelDecisionRecords": 0
+  },
+  "reservationHashesUnchanged": true,
+  "runtimeObservation": {
+    "observedUtc": "2026-12-10T22:03:07.4420234Z",
+    "processId": 25628,
+    "guards": {
+      "--TradingSettings:Enabled=false": true,
+      "--ForexResearch:AutomaticPaperSignalsEnabled=false": true,
+      "--IbkrSettings:ReadOnlyApi=true": true,
+      "--TradingSettings:OperatingMode=AnalysisOnly": true,
+      "--TradingSettings:LiveTradingExplicitlyEnabled=false": true,
+      "--TradingSettings:ForexPaperExecutionEnabled=false": true
+    },
+    "recoveryDisabled": false,
+    "recoveryStatus": {
+      "CheckedUtc": "2026-12-10T22:02:30.5840593Z",
+      "State": "AwaitingFeed",
+      "CanUsePrices": false,
+      "StartResult": "Collector already running: 25628.",
+      "FeedState": "InvalidReference",
+      "FeedUpdatedUtc": "2026-12-10T22:01:33.4192632Z"
+    },
+    "taskResult": 0,
+    "head": {
+      "format": "market-manifest-journal-v1",
+      "files": "Journal manifest: use a journal-aware reader or export a legacy snapshot.",
+      "state": {
+        "checkpoint": {
+          "path": "_manifest-journal/FDA60D3145B683BE8C4C55EEDC35C8E27936ACA43A48E44F7BFFB68A1BA006F2.json",
+          "sha256": "FDA60D3145B683BE8C4C55EEDC35C8E27936ACA43A48E44F7BFFB68A1BA006F2"
+        },
+        "tail": {
+          "path": "_manifest-journal/FFD940C969533D5BF9CD65B99AF9CD7A84CD9FF418AA686364B41B98EAF9C276.json",
+          "sha256": "FFD940C969533D5BF9CD65B99AF9CD7A84CD9FF418AA686364B41B98EAF9C276"
+        },
+        "depth": 166,
+        "updatedAtUtc": "2026-12-10T22:00:00.1420984Z"
+      },
+      "sha256": "18CC1C7D349373D6B6DE9957D15AF03742B2E807D37299394DF417C72BE57874"
+    }
+  },
+  "measurement": {
+    "version": "n3-journal-measurement-v1",
+    "sourceCommit": "9f10862fceea29bc4c3342aca37721ab2ef42ffa",
+    "processId": 25628,
+    "collectorStartedUtc": "2026-12-10T21:42:57.5733276Z",
+    "integrityCompletedUtc": "2026-12-10T21:56:42.7927379Z",
+    "regularCollectionFromUtc": "2026-12-10T21:59:00+00:00",
+    "reportAsOfFromUtc": "2026-12-10T22:00:00+00:00",
+    "earliest60MinuteWallClockUtc": "2026-12-10T22:59:00+00:00",
+    "minimumActiveTickWindows": 60,
+    "requiredProcessIds": [
+      25628
+    ],
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "requireZeroProcessingFailures": true,
+    "requireZeroStorageFailures": true,
+    "requireZeroQueueDrops": true,
+    "checkpointIntervalBatches": 4096,
+    "forceCheckpoint": false,
+    "automaticCollectorStop": false,
+    "runtimeLogDirectory": "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\logs",
+    "knownSeparatePeriods": [
+      "Controlled stop/restart and warmup captured in coverage evidence.",
+      "Full integrity reads/build diagnostics until integrityCompletedUtc; then at least two minutes cooldown.",
+      "Configured daily FX pause 22:00-22:15 UTC (23:00-23:15 Zagreb).",
+      "Possible user-managed TWS auto logout at 23:45 Zagreb. Do not join different processes or hide reconnects."
+    ],
+    "acceptanceComplete": false,
+    "periodicCheckpointObserved": false,
+    "canSendOrders": false,
+    "n5ReservationHashes": {
+      "n5-reserved-splits-2026-11-23.json": "5A4CEFD00727F102DCF9EC2D8014A2089B714C2CC8FAC5F3DA1B4DCB9D1CCEA9",
+      "n5-reserved-splits-v2-2026-11-25.json": "C9F25272147AA0CCD24D80B3AD484D7D3DEA426AFB6233519149B19C3D738EFB",
+      "n5-reserved-splits-v3-2026-11-30.json": "A2534837EF271DD2E6AEAECB83CEEF5720C130669DE4224D149774E4323D7625",
+      "n5-reserved-splits-v4-2026-12-03.json": "8EE03F742C541836A759A2529E2AF00D4DC0590D27179BE048401CB0CF3D15B5",
+      "n5-reserved-splits-v5-2026-12-07.json": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+      "n5-reserved-splits-v6-2026-12-09.json": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6"
+    }
+  },
+  "baselineReferenceOnly": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-10T21:20:00+00:00",
+    "toUtc": "2026-12-10T21:30:00+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 10,
+    "events": 6076,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 0,
+    "worstWindowPipelineP99UpperMs": 0.14420993610649957,
+    "maxPipelineMs": 0.3281,
+    "worstWindowQueueP99UpperMs": 5.8114,
+    "maxQueueMonotonicMs": 5.8114,
+    "maxQualityReadMs": null,
+    "maxQualitySaveMs": null,
+    "storageWindows": 9,
+    "maxFlushMs": 2080.9935,
+    "maxEnqueueToDurableMs": 7935.3136,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": 2.0079778337496488,
+    "maxWorkingSetBytes": 944463872,
+    "maxSlowDatabaseMilliseconds": 1342.2141,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": false,
+    "minimum60TickWindowsPresent": false,
+    "processIds": [
+      16096
+    ],
+    "remainingChecks": [
+      "Gap/drop/reconnect evidence from collection status and SQLite",
+      "Explain outliers and compare equivalent market/load sessions",
+      "Source timestamp resolution and Windows clock synchronization",
+      "Feature/signal parity and repeat after restart"
+    ]
+  },
+  "startupAndDiagnosticLoadNotAcceptance": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-10T21:42:57+00:00",
+    "toUtc": "2026-12-10T21:59:00+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 15,
+    "events": 8077,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 0,
+    "worstWindowPipelineP99UpperMs": 0.6626407607736665,
+    "maxPipelineMs": 31.7873,
+    "worstWindowQueueP99UpperMs": 47.732,
+    "maxQueueMonotonicMs": 47.732,
+    "maxQualityReadMs": 4.6493,
+    "maxQualitySaveMs": 16.1194,
+    "storageWindows": 15,
+    "maxFlushMs": 1947.2284,
+    "maxEnqueueToDurableMs": 6951.9129,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": 2.484525417245496,
+    "maxWorkingSetBytes": 835784704,
+    "maxSlowDatabaseMilliseconds": 165903.8851,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": true,
+    "minimum60TickWindowsPresent": false,
+    "processIds": [
+      25628
+    ],
+    "remainingChecks": [
+      "Gap/drop/reconnect evidence from collection status and SQLite",
+      "Explain outliers and compare equivalent market/load sessions",
+      "Source timestamp resolution and Windows clock synchronization",
+      "Feature/signal parity and repeat after restart"
+    ]
+  },
+  "initialRegularReport": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-10T22:00:00+00:00",
+    "toUtc": "2026-12-10T22:02:00+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 0,
+    "events": 0,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 0,
+    "worstWindowPipelineP99UpperMs": null,
+    "maxPipelineMs": null,
+    "worstWindowQueueP99UpperMs": null,
+    "maxQueueMonotonicMs": null,
+    "maxQualityReadMs": null,
+    "maxQualitySaveMs": null,
+    "storageWindows": 0,
+    "maxFlushMs": null,
+    "maxEnqueueToDurableMs": null,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": null,
+    "maxWorkingSetBytes": null,
+    "maxSlowDatabaseMilliseconds": null,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": false,
+    "minimum60TickWindowsPresent": false,
+    "processIds": [],
+    "remainingChecks": [
+      "Gap/drop/reconnect evidence from collection status and SQLite",
+      "Explain outliers and compare equivalent market/load sessions",
+      "Source timestamp resolution and Windows clock synchronization",
+      "Feature/signal parity and repeat after restart"
+    ]
+  },
+  "validation": {
+    "newProductionCodeChanges": false,
+    "priorExactBinaryReleaseTestsPassed": 924,
+    "priorStrategyChecksPassed": 264,
+    "priorCi": "https://github.com/dejanakadex/aiTradingBot/actions/runs/48636340737",
+    "deploymentChecks": [
+      "Stage/runtime file hashes",
+      "Closed SQLite backup SHA-256 equality",
+      "Production CaptureManifestAsync journal validation",
+      "All captured physical file SHA-256 hashes, bounded 8-way read-only audit",
+      "Old manifest entries unchanged",
+      "Six execution guards",
+      "N5 reservation hashes",
+      "Existing latency log analyzer",
+      "Scheduled recovery result 0, same collector PID"
+    ]
+  },
+  "limitations": [
+    "N3, N5 and FX-12 remain open. No paper order/fill evidence or profitability claim.",
+    "The startup/diagnostic sample includes heavy full-inventory integrity reads; it is not representative acceptance.",
+    "Initial regular report has zero windows during the configured daily pause; false thresholds result means insufficient observations.",
+    "At 23:03 Zagreb collector is alive, but feed is InvalidReference (-1); invalid quotes are withheld. Recovery after the pause has not yet been observed.",
+    "Baseline and new short diagnostic sample are not a controlled causal comparison or global percentiles.",
+    "Periodic checkpoint at 4096 batches is not yet observed; head depth is 166.",
+    "At least 60 active tick windows, representative daytime repeat, gaps/drops, clock, SQL outliers and feature/signal parity remain to assess.",
+    "Physical hash integrity does not certify historical market-data quality or repair coverage gaps.",
+    "Power-loss durability is not certified. Old binaries/manifests must not overwrite new committed journal data.",
+    "Slow sequential read-only audit was stopped and replaced by bounded parallel hashing; collector was not stopped again.",
+    "Existing collector/NLog continue measurement; no automatic stop and no new scheduled automation."
+  ],
+  "canSendOrders": false,
+  "acceptanceComplete": false
+}

@@ -1,6 +1,6 @@
 # N3 — dijagnostika i pouzdanost prikupljanja
 
-**Aktualno 10.12.2026.: N3 je ponovno otvoren prema novim opažanjima.** Povijesni prihvat 23.11. ostaje dokaz te sesije, ali ne vrijedi za današnji povećani inventar. Nova analiza niže potvrđuje veliki trošak manifesta; produkcijska optimizacija i novi prihvat još nisu provedeni.
+**Aktualno 10.12.2026.: N3 je otvoren.** Povijesni prihvat 23.11. ostaje dokaz te sesije, ali ne vrijedi za današnji povećani inventar. Journal optimizacija kontrolirano je uključena u 22:42 Zagreb; redovni mjerni period počinje u 22:59 nakon odvojene provjere integriteta. Novi reprezentativni prihvat još nije potvrđen.
 
 23.11.2026. **N3 prihvat prikupljanja EUR/USD u AnalysisOnly načinu je završen.** Nova sesija od 69 aktivnih minutnih prozora prolazi zadane pragove, uz hash-provjerene podatke i potvrdu pariteta stare/nove quality putanje. Fizičko SQLite/NVMe čekanje i latencija paper izvršavanja nisu proglašeni riješenima. FX-12 i 25/30/31 ostaju otvoreni; N4 je sljedeći korak, nije započet.
 
@@ -386,3 +386,89 @@ Konačni provjereni scope: **924/924 Release solution testova**, od toga 39 cilj
 Release build ima nula upozorenja/grešaka. Prethodna neuspjela konkurentna proba
 sačuvana je lokalno; konačni izvještaji vežu ispravljeni binarni kod i stvarne
 rezultate. Sam proces testiranja/builda nije mijenjao runtime niti slao naloge.
+
+## Kontrolirano uključivanje — 10.12.2026.
+
+Korisnik je izričito odobrio uključivanje optimizacije i početak N3 mjerenja,
+bez naloga ili promjene N5 rezervacije. Objavljen je provjereni kod `9f10862`,
+Infrastructure SHA-256 `09246B79510AF771CA09375B77F1287791A656FDF2C91839565B03CC145B2EA0`.
+Nije bilo novih promjena produkcijskog koda niti ponovnog treninga.
+
+- Recovery je privremeno pauziran markerom. Stari PID **16096** dobio je Ctrl+C
+  samo u svojoj provjerenoj konzoli u **22:39:34 Zagreb**, uz potvrđen Application
+  stopped. Nije korišteno prisilno gašenje kolektora ni TWS-a.
+- Sačuvani su stara aplikacija/profili, manifest i SHA-256 te zatvorena SQLite baza
+  od **14.167.080.960 bajtova**. Kopija baze hashom je jednaka izvorniku:
+  `45C5BE92D9587DCEE9EE98EED4F69A7922AB3844788983FCBA318156FCF25A1B`.
+  Backup je lokalno u
+  `C:\PrivateGit\aiTradingBot\data\eurusd-collection\deployment-backups\20261210-223934`.
+  Nema runtime podataka ili tajni u Gitu.
+- Nova aplikacija pokrenuta je u **22:42:57**, PID **25628**, istim launcherom i
+  sa svih šest zabrana: read-only API, trading disabled, AnalysisOnly, live disabled,
+  FX paper execution disabled i automatic paper signals disabled. Jedine promjene
+  profila su `DatasetStorage.UseManifestJournal=true` i
+  `ManifestJournalCheckpointBatches=4096`; ostatak JSON postavki semantički je
+  jednak, NLog byte-identičan. Recovery je vraćen; stvarni zakazani pozivi ponovno
+  daju Healthy/rezultat 0 bez duplikata.
+- Početna konverzija završila je u 22:43:07, najsporiji startup flush **1.947,23 ms**.
+  To nije redovna prihvatna minuta niti opažanje periodičnog checkpointa. Head je
+  smanjen na oko **635 bajtova**; privatni cache i puni checkpoint i dalje postoje.
+- Proizvodni `CaptureManifestAsync` provjerio je journal metapodatke i sačuvao
+  jednu generaciju. Svih **240.789 prethodnih unosa** ostalo je identično. Zasebna
+  ograničena paralelna SHA-256 provjera svih **240.923 fizičkih datoteka** te
+  generacije završila je u **22:56:42**, bez grešaka; manifest navodi 20.225.582 retka.
+  Ovo potvrđuje očuvanje/integritet, ne tržišnu kvalitetu svih povijesnih događaja.
+  Ranija spora sekvencijalna read-only proba zaustavljena je; kolektor nije prekidan.
+- Baza čuva nepoznatu tick pokrivenost **22:39:31–22:42:59** i FX reference warmup
+  **22:42:59–22:43:05**. U te dvije faze DroppedEvents=0 nije dokaz da nedostajući
+  tickovi ne postoje. Praznina nije nadomještena minutnim barovima niti izbrisana.
+- Nula naloga, izvršenja, tradeova, numeričkih modela i odluka o modelima potvrđena
+  je prije/poslije. Hashovi **svih šest N5 rezervacija** ostali su jednaki;
+  v6 i dalje rezervira 14.–17.12. Nisu analizirani rezervirani ishodi strategija.
+
+### Pokrenuto mjerenje i kasnija analiza
+
+NLog već kontinuirano snima `collection-timing-v2`. Plan je lokalno spremljen u
+`C:\PrivateGit\aiTradingBot\data\eurusd-collection\n3-journal-measurement-20261210.json`
+i uz [dokaz aktivacije](evidence/n3-journal-deployment-2026-12-10.json).
+Prikupljanje redovnog perioda počinje **22:59 Zagreb / 21:59 UTC**, više od dvije
+minute nakon završetka intenzivne diskovne provjere. Za izvještaje koji su
+vremenski označeni krajem minutnog prozora koristiti **od 22:00 UTC**, kako se ne
+bi uključio prozor koji prelazi početnu granicu. Zadržati startup/provjeru i njihove
+outliere u zasebnom izvještaju; ne sakrivati ih u prihvatu.
+
+Pragovi su nepromijenjeni: pipeline p99/max **50/250 ms**, queue p99/max
+**100/500 ms**, flush max **2.000 ms**, durable max **7.500 ms**; nula processing/
+storage grešaka i queue dropova. Treba najmanje **60 aktivnih tick prozora**, samo
+PID 25628, odvojena evidencija prekida i stvarni periodični checkpoint. Checkpoint
+nije prisilno ubrzan niti je prag prilagođen promatranim rezultatima.
+
+Ovo je večernja tehnička proba. Kalendar ima pauzu **23:00–23:15 Zagreb**, a TWS se
+može odjaviti u **23:45**; korisnik tada mora ponovno dovršiti prijavu. Ne računati
+samo 60 proteklih minuta kao 60 aktivnih minuta. Potrebna je i usporediva dnevna
+sesija; trenutni početak mjerenja ne zatvara N3, N5 ili FX-12. Kolektor se ne gasi
+automatski nakon mjerenja.
+
+Referentnih **22:20–22:30 Zagreb**, prije zahvata, ima 10 tick prozora / 6.076
+događaja, bez processing/storage grešaka. Flush max **2.080,99 ms**, durable max
+**7.935,31 ms** prelaze pragove; to je referentni uzorak, ne kontrolirani dokaz
+uzročnosti. Njegov PID 16096 ne smije se spojiti s novim mjerenjem.
+
+Početni dijagnostički raspon **22:42:57–22:59 Zagreb** ima 15 prozora / **8.077
+događaja**, bez processing/storage grešaka; pipeline max **31,79 ms**, queue max
+**47,73 ms**, flush max **1.947,23 ms**, durable max **6.951,91 ms**. Ovaj raspon
+uključuje startup i intenzivnu provjeru hashova, zato nije redovni prihvat iako
+lokalni pragovi tog kratkog izvještaja prolaze. Izvještaj označen **23:00–23:02**
+nema tick/storage prozora: nedostatan uzorak, ne prolaz. U **23:03** proces 25628
+i recovery zadatak rade (rezultat 0), ali feed je `InvalidReference`: TWS tijekom
+kalendarske pauze vraća L1 cijenu `-1`, koju bot odbija. Oporavak poslije pauze
+još nije opažen. Journal head ima dubinu 166; periodični checkpoint još nije dosegnut.
+
+Za kasniju analizu upotrijebiti postojeći `scripts/analyze-collection-latency.py`,
+oba dnevna loga ako raspon prelazi ponoć, stvarni završetak i novu izlaznu datoteku.
+Provjeriti `processIds`, broj aktivnih prozora i coverage/reconnect/drop zapise.
+SQL repovi, razlika quote/source vremena te ponašanje punog checkpointa i hladnog
+starta ostaju zasebne provjere. Ne pokretati teške backtestove/buildove u odabranom
+redovnom mjernom periodu. Staru aplikaciju/manifest iz backupa ne vraćati preko
+novih journal zapisa; za povratak starom readeru prvo treba očuvati cijelu novu
+committed generaciju u kompatibilnom legacy snapshotu.
