@@ -1,6 +1,6 @@
 # N3 — dijagnostika i pouzdanost prikupljanja
 
-**Aktualno 10.12.2026.: N3 je otvoren.** Povijesni prihvat 23.11. ostaje dokaz te sesije, ali ne vrijedi za današnji povećani inventar. Journal optimizacija kontrolirano je uključena u 22:42 Zagreb; redovni mjerni period počinje u 22:59 nakon odvojene provjere integriteta. Novi reprezentativni prihvat još nije potvrđen.
+**Aktualno 11.12.2026. u 00:25 Zagreb: N3 je otvoren.** Journal optimizacija uključena je 10.12. u 22:42; isti kolektor nakon TWS prekida ponovno ima Healthy feed. Kratki mjerni uzorak daje max flush 101,83 ms i durable 5,13 s, bez processing/storage grešaka. Još nema 60 aktivnih prozora ni periodičnog checkpointa. Povijesni prihvat 23.11. nije prihvat današnjeg povećanog inventara.
 
 23.11.2026. **N3 prihvat prikupljanja EUR/USD u AnalysisOnly načinu je završen.** Nova sesija od 69 aktivnih minutnih prozora prolazi zadane pragove, uz hash-provjerene podatke i potvrdu pariteta stare/nove quality putanje. Fizičko SQLite/NVMe čekanje i latencija paper izvršavanja nisu proglašeni riješenima. FX-12 i 25/30/31 ostaju otvoreni; N4 je sljedeći korak, nije započet.
 
@@ -472,3 +472,58 @@ starta ostaju zasebne provjere. Ne pokretati teške backtestove/buildove u odabr
 redovnom mjernom periodu. Staru aplikaciju/manifest iz backupa ne vraćati preko
 novih journal zapisa; za povratak starom readeru prvo treba očuvati cijelu novu
 committed generaciju u kompatibilnom legacy snapshotu.
+
+## Provjera oporavka i prvog uzorka — 11.12.2026.
+
+Read-only provjera nakon korisnikove potvrde da TWS radi: kolektor je i dalje
+PID **25628**, pokrenut 10.12. u 22:42:57 Zagreb. Nema novog publisha, restarta,
+promjene runtime postavki ili model odobrenja. Svih šest command-line zabrana
+izvršavanja prisutno je; recovery nije pauziran, zadatak daje rezultat 0. U 00:25
+L1 i tick cijene slažu se, `Healthy / CanUsePrices=true`. Baza ima nula naloga,
+izvršenja, tradeova, numeričkih modela i odluka. Svih šest rezervacija ima iste
+hashove; v6 ostaje 14.–17.12. Pravila nisu mijenjana (ranije opažanje vrijedi do
+11.12. u 09:16 Zagreb).
+
+Oporavak nakon dnevne pauze potvrđen je u **23:15:53**, ali slijede dodatni
+heartbeat prekidi 23:16–23:20 i 23:42–23:44. TWS prekid **23:45:01–00:23:05**
+ostao je zabilježen; nakon warmupa feed postaje Healthy u **00:23:12**. Minutni
+backfill ne popravlja tick pokrivenost. Sačuvano je 16 coverage zapisa/faza,
+s DroppedEvents=0: to nije dokaz da nedostajućih tickova nema.
+
+Postojeći `scripts/analyze-collection-latency.py` pročitao je oba dnevna loga,
+raspon krajeva izvještaja **10.12. 22:00 UTC – 23:25 UTC** (23:00–00:25 Zagreb).
+Svi izvještaji pripadaju PID-u 25628:
+
+| Mjera | Opaženo | Postojeći prag |
+| --- | ---: | ---: |
+| Pipeline max / najviši prozorski p99 upper | 1,6551 ms | 250 / 50 ms |
+| Queue max / najviši prozorski p99 upper | 10,7629 ms | 500 / 100 ms |
+| Flush max | 101,8291 ms | 2.000 ms |
+| Enqueue-to-durable max | 5.130,4604 ms | 7.500 ms |
+| Processing / storage greške | 0 / 0 | 0 / 0 |
+
+31 tick izvještaj sadrži 6.090 događaja; storage ima 27 izvještaja. To su brojevi
+po kraju prozora, ne precizan filter vremena pojedinog događaja. Dva tick prozora
+traju **982,80 s** i **2.302,88 s**, jer se izvještavanje nastavlja po povratku
+događaja; prvi preklapa početnu granicu mjerenja. Dodatna dijagnostička provjera
+nalazi **20 prozora bez evidentiranog gap/boundary preklapanja**, a ostalih 11
+ostavlja označenima. Niti jedan originalni outlier/izvještaj nije uklonjen iz
+sirovog rezultata; ta podjela ne mijenja prihvatne kriterije i ne tvrdi da minuta
+s događajima dokazuje neprekidnu likvidnost. `localLatencyThresholdsMet=true`
+ovog uzorka **nije završetak N3**; `minimum60TickWindowsPresent=false`.
+
+Najsporiji flush svakog storage prozora ima medijan **87,33 ms**; to nije medijan
+svih zapisa. Udio manifest faza u tim odabranim opažanjima je 25,09%. Kratki noćni
+uzorak nije kontrolirana usporedba s dnevnim prometom. Nema SQL upozorenja iznad
+250 ms u tom rasponu; time fizička SQLite/NVMe čekanja nisu proglašena riješenima.
+Journal ima dubinu **326** i isti početni checkpoint. Puni checkpoint nakon 4.096
+batchova još nije opažen; ne ubrzavati ga promjenom konfiguracije. Windows Time
+prijavljuje Leap=0/Stratum=5, ali aktualni offset nije zasebno izmjeren.
+
+CI commita `a3f1eb0` je [prošao](https://github.com/dejanakadex/aiTradingBot/actions/runs/48658381405).
+Ovaj nastavak mijenja samo dokumentaciju/dokaz; nema novih produkcijskih promjena.
+Teški lokalni build/testovi nisu ponavljani kako ne bi opteretili aktivno mjerenje.
+[Strukturirani dokaz](evidence/n3-journal-followup-2026-12-11.json) čuva izvještaj,
+vremena prozora, coverage faze, status, sigurnosne zabrane i hashove rezervacija.
+Kolektor nastavlja mjerenje; slijede najmanje 60 aktivnih prozora, stvarni checkpoint
+i reprezentativna dnevna sesija. **N3/N5/FX-12 ostaju otvoreni**, bez paper naloga.

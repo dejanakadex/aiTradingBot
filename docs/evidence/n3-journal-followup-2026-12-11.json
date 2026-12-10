@@ -1,0 +1,741 @@
+{
+  "version": "n3-journal-followup-v1",
+  "recordedUtc": "2026-12-10T23:25:03.990828+00:00",
+  "sourceCommit": "a3f1eb0e2b96e2b890bb7c12b930685a55246a5c",
+  "runtimeSourceCommit": "9f10862fceea29bc4c3342aca37721ab2ef42ffa",
+  "scope": "Read-only operational observation; no runtime, dataset, model, order or N5 reservation changes.",
+  "reportCommand": "python scripts/analyze-collection-latency.py --log <runtime>/logs/trading-2026-12-10.log --log <runtime>/logs/trading-2026-12-11.log --from 2026-12-10T22:00:00Z --to 2026-12-10T23:25:00Z --output <new-output>/latency.json",
+  "latencyRawReportByWindowEnd": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-10T22:00:00+00:00",
+    "toUtc": "2026-12-10T23:25:00+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 31,
+    "events": 6090,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 0,
+    "worstWindowPipelineP99UpperMs": 1.6551,
+    "maxPipelineMs": 1.6551,
+    "worstWindowQueueP99UpperMs": 10.7629,
+    "maxQueueMonotonicMs": 10.7629,
+    "maxQualityReadMs": null,
+    "maxQualitySaveMs": null,
+    "storageWindows": 27,
+    "maxFlushMs": 101.8291,
+    "maxEnqueueToDurableMs": 5130.4604,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": 0.24037730660542825,
+    "maxWorkingSetBytes": 584118272,
+    "storageAttribution": {
+      "scope": "Slowest flush per reporting window only; not all flushes/global percentiles. Phase intervals exclude uninstrumented work.",
+      "sampleCount": 27,
+      "sampledWallSumMs": 2266.3396,
+      "sampledPhaseTotalsMs": {
+        "DatasetWriteGate": 0.0317,
+        "ManifestRead": 7.7158999999999995,
+        "ParquetSerialize": 509.6626,
+        "ManifestWrite": 561.0079
+      },
+      "sampledMedianFlushMs": 87.3277,
+      "sampledManifestSharePercent": 25.094376853318895,
+      "largestFlushes": [
+        {
+          "AtUtc": "2026-12-10T22:42:11.1707034Z",
+          "Milliseconds": 101.8291,
+          "Rows": 5,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0007,
+            "ManifestRead": 0.1889,
+            "ParquetSerialize": 23.791,
+            "ManifestWrite": 23.1881
+          }
+        },
+        {
+          "AtUtc": "2026-12-10T22:27:10.2847455Z",
+          "Milliseconds": 99.0546,
+          "Rows": 111,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0012,
+            "ManifestRead": 0.4902,
+            "ParquetSerialize": 23.896200000000004,
+            "ManifestWrite": 21.6677
+          }
+        },
+        {
+          "AtUtc": "2026-12-10T22:38:10.9158994Z",
+          "Milliseconds": 98.8421,
+          "Rows": 3,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0014,
+            "ManifestRead": 0.3107,
+            "ParquetSerialize": 23.7428,
+            "ManifestWrite": 21.3402
+          }
+        },
+        {
+          "AtUtc": "2026-12-10T22:35:11.1568291Z",
+          "Milliseconds": 97.7367,
+          "Rows": 5,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0009,
+            "ManifestRead": 0.2066,
+            "ParquetSerialize": 21.9775,
+            "ManifestWrite": 20.6378
+          }
+        },
+        {
+          "AtUtc": "2026-12-10T22:30:45.8598529Z",
+          "Milliseconds": 97.5072,
+          "Rows": 196,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0012,
+            "ManifestRead": 0.2143,
+            "ParquetSerialize": 16.5841,
+            "ManifestWrite": 23.6064
+          }
+        }
+      ]
+    },
+    "maxSlowDatabaseMilliseconds": null,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": true,
+    "minimum60TickWindowsPresent": false,
+    "processIds": [
+      25628
+    ],
+    "remainingChecks": [
+      "Gap/drop/reconnect evidence from collection status and SQLite",
+      "Explain outliers and compare equivalent market/load sessions",
+      "Source timestamp resolution and Windows clock synchronization",
+      "Feature/signal parity and repeat after restart"
+    ]
+  },
+  "windowAudit": {
+    "scope": "Additional diagnostic accounting, not changed acceptance criteria. All original windows/outliers retained in raw report. Counts by report end are not event-time filtering.",
+    "windowsWithoutRecordedGapOrBoundaryOverlap": 20,
+    "diagnosticWindows": [
+      {
+        "asOfUtc": "2026-12-10T22:15:38.9802849Z",
+        "elapsedSeconds": 982.8018998,
+        "events": 409,
+        "processId": 25628,
+        "diagnosticReasons": [
+          "Extended diagnostic interval; not an uninterrupted minute",
+          "Window overlaps recorded coverage gap"
+        ]
+      },
+      {
+        "asOfUtc": "2026-12-10T22:16:42.0221841Z",
+        "elapsedSeconds": 63.041008,
+        "events": 6,
+        "processId": 25628,
+        "diagnosticReasons": [
+          "Window overlaps recorded coverage gap"
+        ]
+      },
+      {
+        "asOfUtc": "2026-12-10T22:17:42.1049463Z",
+        "elapsedSeconds": 60.0819147,
+        "events": 0,
+        "processId": 25628,
+        "diagnosticReasons": [
+          "Window overlaps recorded coverage gap",
+          "No events"
+        ]
+      },
+      {
+        "asOfUtc": "2026-12-10T22:18:52.2125779Z",
+        "elapsedSeconds": 70.1066496,
+        "events": 0,
+        "processId": 25628,
+        "diagnosticReasons": [
+          "Window overlaps recorded coverage gap",
+          "No events"
+        ]
+      },
+      {
+        "asOfUtc": "2026-12-10T22:20:07.3336631Z",
+        "elapsedSeconds": 75.1200317,
+        "events": 0,
+        "processId": 25628,
+        "diagnosticReasons": [
+          "Window overlaps recorded coverage gap",
+          "No events"
+        ]
+      },
+      {
+        "asOfUtc": "2026-12-10T22:21:07.4266991Z",
+        "elapsedSeconds": 60.0921958,
+        "events": 207,
+        "processId": 25628,
+        "diagnosticReasons": [
+          "Window overlaps recorded coverage gap"
+        ]
+      },
+      {
+        "asOfUtc": "2026-12-10T22:42:43.8759735Z",
+        "elapsedSeconds": 62.4423566,
+        "events": 36,
+        "processId": 25628,
+        "diagnosticReasons": [
+          "Window overlaps recorded coverage gap"
+        ]
+      },
+      {
+        "asOfUtc": "2026-12-10T22:43:43.9995987Z",
+        "elapsedSeconds": 60.1227587,
+        "events": 0,
+        "processId": 25628,
+        "diagnosticReasons": [
+          "Window overlaps recorded coverage gap",
+          "No events"
+        ]
+      },
+      {
+        "asOfUtc": "2026-12-10T22:44:48.1180357Z",
+        "elapsedSeconds": 64.1175357,
+        "events": 10,
+        "processId": 25628,
+        "diagnosticReasons": [
+          "Window overlaps recorded coverage gap"
+        ]
+      },
+      {
+        "asOfUtc": "2026-12-10T23:23:11.0310262Z",
+        "elapsedSeconds": 2302.8809672,
+        "events": 38,
+        "processId": 25628,
+        "diagnosticReasons": [
+          "Extended diagnostic interval; not an uninterrupted minute",
+          "Window overlaps recorded coverage gap"
+        ]
+      },
+      {
+        "asOfUtc": "2026-12-10T23:24:11.5776283Z",
+        "elapsedSeconds": 60.5457442,
+        "events": 187,
+        "processId": 25628,
+        "diagnosticReasons": [
+          "Window overlaps recorded coverage gap"
+        ]
+      }
+    ],
+    "allWindows": [
+      {
+        "asOfUtc": "2026-12-10T22:15:38.9802849Z",
+        "elapsedSeconds": 982.8018998,
+        "events": 409,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:16:42.0221841Z",
+        "elapsedSeconds": 63.041008,
+        "events": 6,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:17:42.1049463Z",
+        "elapsedSeconds": 60.0819147,
+        "events": 0,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:18:52.2125779Z",
+        "elapsedSeconds": 70.1066496,
+        "events": 0,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:20:07.3336631Z",
+        "elapsedSeconds": 75.1200317,
+        "events": 0,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:21:07.4266991Z",
+        "elapsedSeconds": 60.0921958,
+        "events": 207,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:22:08.4791649Z",
+        "elapsedSeconds": 61.0516088,
+        "events": 62,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:23:09.3114151Z",
+        "elapsedSeconds": 60.8313391,
+        "events": 119,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:24:13.7275348Z",
+        "elapsedSeconds": 64.415211,
+        "events": 34,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:25:17.0170924Z",
+        "elapsedSeconds": 63.28867,
+        "events": 63,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:26:19.3896054Z",
+        "elapsedSeconds": 62.371627,
+        "events": 57,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:27:19.8036839Z",
+        "elapsedSeconds": 60.413226,
+        "events": 885,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:28:20.5865011Z",
+        "elapsedSeconds": 60.7819597,
+        "events": 63,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:29:22.7407906Z",
+        "elapsedSeconds": 62.1534206,
+        "events": 57,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:30:22.7760149Z",
+        "elapsedSeconds": 60.0341435,
+        "events": 284,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:31:23.9871229Z",
+        "elapsedSeconds": 61.2102335,
+        "events": 2800,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:32:24.3309474Z",
+        "elapsedSeconds": 60.3429747,
+        "events": 472,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:33:25.9902060Z",
+        "elapsedSeconds": 61.6583924,
+        "events": 32,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:34:29.2242003Z",
+        "elapsedSeconds": 63.2331052,
+        "events": 30,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:35:31.8854817Z",
+        "elapsedSeconds": 62.6603973,
+        "events": 27,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:36:33.1837879Z",
+        "elapsedSeconds": 61.2974481,
+        "events": 63,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:37:36.1513560Z",
+        "elapsedSeconds": 62.9666774,
+        "events": 25,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:38:36.8674585Z",
+        "elapsedSeconds": 60.7152401,
+        "events": 24,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:39:37.2162170Z",
+        "elapsedSeconds": 60.3479126,
+        "events": 50,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:40:38.2138754Z",
+        "elapsedSeconds": 60.9968034,
+        "events": 8,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:41:41.4327388Z",
+        "elapsedSeconds": 63.2179771,
+        "events": 42,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:42:43.8759735Z",
+        "elapsedSeconds": 62.4423566,
+        "events": 36,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:43:43.9995987Z",
+        "elapsedSeconds": 60.1227587,
+        "events": 0,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T22:44:48.1180357Z",
+        "elapsedSeconds": 64.1175357,
+        "events": 10,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T23:23:11.0310262Z",
+        "elapsedSeconds": 2302.8809672,
+        "events": 38,
+        "processId": 25628
+      },
+      {
+        "asOfUtc": "2026-12-10T23:24:11.5776283Z",
+        "elapsedSeconds": 60.5457442,
+        "events": 187,
+        "processId": 25628
+      }
+    ],
+    "minimum60ActiveWindowsMet": false
+  },
+  "coverageGaps": [
+    {
+      "Id": 5832,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 21:59:59.3039904",
+      "EndUtc": "2026-12-10 22:00:00",
+      "Reason": "FX L1 field 1 invalid price -1.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:00:00.1702429"
+    },
+    {
+      "Id": 5833,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:15:00",
+      "EndUtc": "2026-12-10 22:15:33.9659703",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:15:33.9665899"
+    },
+    {
+      "Id": 5834,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:15:33.9659703",
+      "EndUtc": "2026-12-10 22:15:53.4649643",
+      "Reason": "FX cross-feed verification warmup; unverified ticks withheld.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:15:53.4651698"
+    },
+    {
+      "Id": 5835,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:16:16.9979696",
+      "EndUtc": "2026-12-10 22:17:17.0574626",
+      "Reason": "Tick heartbeat timeout.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:17:17.0575367"
+    },
+    {
+      "Id": 5836,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:17:17.0574626",
+      "EndUtc": "2026-12-10 22:17:32.0765434",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:17:32.0771125"
+    },
+    {
+      "Id": 5837,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:17:32.0765434",
+      "EndUtc": "2026-12-10 22:18:32.1765801",
+      "Reason": "Tick heartbeat timeout.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:18:32.1766383"
+    },
+    {
+      "Id": 5838,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:18:32.1765801",
+      "EndUtc": "2026-12-10 22:18:47.1988567",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:18:47.1992982"
+    },
+    {
+      "Id": 5839,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:18:47.1988567",
+      "EndUtc": "2026-12-10 22:19:47.2917466",
+      "Reason": "Tick heartbeat timeout.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:19:47.2918003"
+    },
+    {
+      "Id": 5840,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:19:47.2917466",
+      "EndUtc": "2026-12-10 22:20:02.3158713",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:20:02.3164222"
+    },
+    {
+      "Id": 5841,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:20:02.3158713",
+      "EndUtc": "2026-12-10 22:20:12.034063",
+      "Reason": "FX cross-feed verification warmup; unverified ticks withheld.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:20:12.0341584"
+    },
+    {
+      "Id": 5842,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:42:18.8449452",
+      "EndUtc": "2026-12-10 22:43:18.9392643",
+      "Reason": "Tick heartbeat timeout.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:43:18.9393313"
+    },
+    {
+      "Id": 5843,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:43:18.9392643",
+      "EndUtc": "2026-12-10 22:43:33.9652681",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:43:33.9656824"
+    },
+    {
+      "Id": 5844,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:43:33.9652681",
+      "EndUtc": "2026-12-10 22:44:13.3360063",
+      "Reason": "FX cross-feed verification warmup; unverified ticks withheld.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:44:13.3360959"
+    },
+    {
+      "Id": 5845,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:45:00.9563752",
+      "EndUtc": "2026-12-10 22:45:01.180814",
+      "Reason": "IBKR exception callback.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:45:01.1808799"
+    },
+    {
+      "Id": 5846,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:45:01.180814",
+      "EndUtc": "2026-12-10 23:23:05.8623422",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 23:23:05.8630976"
+    },
+    {
+      "Id": 5847,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 23:23:05.8623422",
+      "EndUtc": "2026-12-10 23:23:12.5460077",
+      "Reason": "FX cross-feed verification warmup; unverified ticks withheld.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 23:23:12.5461031"
+    }
+  ],
+  "currentRuntime": {
+    "observedUtc": "2026-12-10T23:25:40.5532880Z",
+    "processId": 25628,
+    "guards": {
+      "--ForexResearch:AutomaticPaperSignalsEnabled=false": true,
+      "--IbkrSettings:ReadOnlyApi=true": true,
+      "--TradingSettings:ForexPaperExecutionEnabled=false": true,
+      "--TradingSettings:Enabled=false": true,
+      "--TradingSettings:OperatingMode=AnalysisOnly": true,
+      "--TradingSettings:LiveTradingExplicitlyEnabled=false": true
+    },
+    "taskResult": 0,
+    "recoveryDisabled": false,
+    "feed": [
+      {
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "state": "Healthy",
+        "canUsePrices": true,
+        "reason": "Real-time L1 and tick bid/ask agree within the configured tolerance.",
+        "updatedUtc": "2026-12-10T23:25:40.5525583Z",
+        "tickBid": "1.07646",
+        "tickAsk": "1.07648",
+        "referenceBid": "1.07646",
+        "referenceAsk": "1.07648",
+        "marketDataType": 1,
+        "consecutiveMatches": 5,
+        "acceptedPairs": 401,
+        "withheldPairs": 4,
+        "lastIncidentUtc": "2026-12-10T22:45:01.1746162Z",
+        "lastIncidentReason": "IBKR exception callback.",
+        "maximumDeviationBps": 5,
+        "referenceBidAgeSeconds": 0.4104247,
+        "referenceAskAgeSeconds": 0.4894754,
+        "referenceRefreshes": 32
+      }
+    ],
+    "collection": [
+      {
+        "streamKey": "FX-CASH-EUR-USD-IDEALPRO|BAR|1M",
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "symbol": "EURUSD",
+        "timeframe": "1m",
+        "status": 3,
+        "statusReason": "Market-data heartbeat received.",
+        "brokerConnected": true,
+        "subscribed": true,
+        "lastHeartbeatUtc": "2026-12-10T23:25:05.9210757Z",
+        "lastEventTimeUtc": "2026-12-10T23:24:00Z",
+        "receiveLagMilliseconds": 65921,
+        "heartbeatTimeoutSeconds": 150,
+        "consecutiveFailures": 0,
+        "reconnectCount": 1,
+        "gapFillCount": 2,
+        "lastGapFillStartUtc": "2026-12-10T22:44:00Z",
+        "lastGapFillEndUtc": "2026-12-10T23:23:00Z",
+        "lastGapFillBars": 39,
+        "lastError": "",
+        "updatedAtUtc": "2026-12-10T23:25:05.9210757Z"
+      },
+      {
+        "streamKey": "FX-CASH-EUR-USD-IDEALPRO|TICK|ALL",
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "symbol": "EURUSD",
+        "timeframe": "TICK",
+        "status": 3,
+        "statusReason": "Market-data heartbeat received.",
+        "brokerConnected": true,
+        "subscribed": true,
+        "lastHeartbeatUtc": "2026-12-10T23:25:40.5525942Z",
+        "lastEventTimeUtc": "2026-12-10T23:25:40Z",
+        "receiveLagMilliseconds": 552,
+        "heartbeatTimeoutSeconds": 60,
+        "consecutiveFailures": 0,
+        "reconnectCount": 24,
+        "gapFillCount": 0,
+        "lastGapFillStartUtc": null,
+        "lastGapFillEndUtc": null,
+        "lastGapFillBars": 0,
+        "lastError": "",
+        "updatedAtUtc": "2026-12-10T23:25:40.5525942Z"
+      }
+    ]
+  },
+  "journalHead": {
+    "format": "market-manifest-journal-v1",
+    "files": "Journal manifest: use a journal-aware reader or export a legacy snapshot.",
+    "state": {
+      "checkpoint": {
+        "path": "_manifest-journal/FDA60D3145B683BE8C4C55EEDC35C8E27936ACA43A48E44F7BFFB68A1BA006F2.json",
+        "sha256": "FDA60D3145B683BE8C4C55EEDC35C8E27936ACA43A48E44F7BFFB68A1BA006F2"
+      },
+      "tail": {
+        "path": "_manifest-journal/8DCBC9DD5259B875D3F1745F64C14005E5BB5B2A9CE9A93D3B139C7CD192CCF4.json",
+        "sha256": "8DCBC9DD5259B875D3F1745F64C14005E5BB5B2A9CE9A93D3B139C7CD192CCF4"
+      },
+      "depth": 326,
+      "updatedAtUtc": "2026-12-10T23:25:02.2470565Z"
+    },
+    "sha256": "686DB4E4CBDDB8C1D78405F7FCAC7630BB1B33B6D2F4C50E3186BF2E6AF38F55"
+  },
+  "checkpointUnchangedSinceDeployment": true,
+  "counts": {
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "Trades": 0,
+    "NumericalModelRecords": 0,
+    "NumericalModelDecisionRecords": 0
+  },
+  "n5Hashes": {
+    "n5-reserved-splits-2026-11-23.json": "5A4CEFD00727F102DCF9EC2D8014A2089B714C2CC8FAC5F3DA1B4DCB9D1CCEA9",
+    "n5-reserved-splits-v2-2026-11-25.json": "C9F25272147AA0CCD24D80B3AD484D7D3DEA426AFB6233519149B19C3D738EFB",
+    "n5-reserved-splits-v3-2026-11-30.json": "A2534837EF271DD2E6AEAECB83CEEF5720C130669DE4224D149774E4323D7625",
+    "n5-reserved-splits-v4-2026-12-03.json": "8EE03F742C541836A759A2529E2AF00D4DC0590D27179BE048401CB0CF3D15B5",
+    "n5-reserved-splits-v5-2026-12-07.json": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+    "n5-reserved-splits-v6-2026-12-09.json": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6"
+  },
+  "n5Unchanged": true,
+  "observedRecovery": {
+    "afterDailyPauseHealthyUtc": "2026-12-10T22:15:53.4649643Z",
+    "additionalHeartbeatGapsPreserved": true,
+    "twsDisconnectUtc": "2026-12-10T22:45:01.180814Z",
+    "resubscribedUtc": "2026-12-10T23:23:05.8623422Z",
+    "healthyAfterWarmupUtc": "2026-12-10T23:23:12.5460077Z"
+  },
+  "clockStatus": {
+    "leapIndicator": 0,
+    "stratum": 5,
+    "source": "time.windows.com,0x8",
+    "lastSuccessfulSyncZagreb": "2026-12-10T20:04:33+01:00",
+    "rootDispersionSeconds": 0.2181808,
+    "pollSeconds": 32768,
+    "currentOffsetMeasured": false,
+    "settingsChanged": false
+  },
+  "validation": {
+    "priorCommitCi": "https://github.com/dejanakadex/aiTradingBot/actions/runs/48658381405",
+    "priorCommitCiConclusion": "success",
+    "newProductionCodeChanges": false,
+    "localFullSuiteRerun": false,
+    "reason": "Read-only operational observation; do not contaminate the active N3 sample with heavy local builds/tests."
+  },
+  "limitations": [
+    "Only 31 tick reporting windows, including 2 extended intervals; insufficient for 60-active-minute acceptance.",
+    "Warmup/heartbeat/broker gaps remain explicit. DroppedEvents=0 does not establish no missing market ticks.",
+    "Largest flush 101.8291 ms applies to this short low-load sample, not the startup conversion, full checkpoint or representative daytime tail.",
+    "No slow SQL warnings in this interval is not proof that physical SQLite/NVMe stalls are resolved.",
+    "Full periodic journal checkpoint has not occurred; same initial checkpoint, depth 326 at observation.",
+    "No replay/training, reserved holdout outcomes, model approval or execution validation was performed.",
+    "N3, N5 and FX-12 remain open. Collector continues unchanged."
+  ],
+  "canSendOrders": false,
+  "acceptanceComplete": false
+}
