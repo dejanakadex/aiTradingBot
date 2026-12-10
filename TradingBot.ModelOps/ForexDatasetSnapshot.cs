@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using TradingBot.Application.DTOs;
+using TradingBot.Infrastructure.Services;
 
 internal static class ForexDatasetSnapshot
 {
@@ -15,10 +16,8 @@ internal static class ForexDatasetSnapshot
             throw new ArgumentException("Snapshot needs an existing absolute source, a new absolute directory and a positive UTC range.");
         source = Path.GetFullPath(source); output = Path.GetFullPath(output);
         if (IsInside(source, output) || IsInside(output, source)) throw new ArgumentException("Snapshot and source directories must be separate.");
-        var raw = await File.ReadAllBytesAsync(Path.Combine(source, "_manifest.json"));
+        var raw = await ParquetMarketDatasetStore.CaptureManifestAsync(source);
         var sourceHash = Hash(raw);
-        if (!sourceHash.Equals((await File.ReadAllTextAsync(Path.Combine(source, "_manifest.sha256"))).Trim(), StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("Source manifest changed during capture or is corrupt. Retry with a new destination.");
         var manifest = JsonSerializer.Deserialize<DatasetManifest>(raw, Json) ?? throw new InvalidDataException("Missing manifest.");
         if (manifest.ForexDerivationVersion != null || manifest.RequiredForexCoverageSha256 != null || manifest.ForexDerivationProofSha256 != null)
             throw new InvalidDataException("Snapshot the raw source; derived FX datasets must retain their bound coverage and derivation evidence.");

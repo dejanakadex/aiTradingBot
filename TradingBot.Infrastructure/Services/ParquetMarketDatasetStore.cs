@@ -53,9 +53,11 @@ namespace TradingBot.Infrastructure.Services
             try
             {
                 Directory.CreateDirectory(_rootPath);
-                DatasetManifest manifest;
+                await using var writerLease = await AcquireWriterLeaseAsync(cancellationToken).ConfigureAwait(false);
+                (DatasetManifest Manifest, Dictionary<string, DatasetFileManifestEntry> Index, bool Journal) loaded;
                 using (CollectionTiming.Measure(CollectionPhase.ManifestRead))
-                    manifest = await LoadManifestCoreAsync(cancellationToken).ConfigureAwait(false);
+                    loaded = await LoadForWriteAsync(cancellationToken).ConfigureAwait(false);
+                var manifest = loaded.Manifest;
                 if (manifest.ForexDerivationVersion != null || manifest.RequiredForexCoverageSha256 != null || manifest.ForexDerivationProofSha256 != null)
                     throw new InvalidOperationException("A derived FX dataset is immutable; create a new derivation instead of appending.");
                 if (manifest.Files.Count > 0
@@ -67,7 +69,7 @@ namespace TradingBot.Infrastructure.Services
                 var filesCreated = 0;
                 var rowsWritten = 0;
                 var filesSkipped = 0;
-                var manifestChanged = false;
+                var entries = new List<DatasetFileManifestEntry>();
 
                 foreach (var group in normalized.GroupBy(item => new
                          {
@@ -92,50 +94,67 @@ namespace TradingBot.Infrastructure.Services
                     var relativePath = Path.Combine(partition, fileName).Replace(Path.DirectorySeparatorChar, '/');
                     var finalPath = Path.Combine(_rootPath, relativePath.Replace('/', Path.DirectorySeparatorChar));
 
-                    if (File.Exists(finalPath))
+                    if (loaded.Index.TryGetValue(relativePath, out var committed))
                     {
+                        if (!File.Exists(finalPath) || !(await ComputeFileHashAsync(finalPath, cancellationToken))
+                                .Equals(committed.ContentSha256, StringComparison.OrdinalIgnoreCase))
+                            throw new InvalidDataException($"Committed dataset file is missing or corrupt: {relativePath}");
                         filesSkipped++;
                         continue;
                     }
 
-                    var directory = Path.GetDirectoryName(finalPath)!;
-                    Directory.CreateDirectory(directory);
-                    var temporaryPath = Path.Combine(directory, $".{fileName}.{Guid.NewGuid():N}.tmp");
-                    try
+                    // A retry after a crash may find Parquet published before the manifest commit.
+                    // Adopt only the exact canonical batch; never silently skip an unindexed file.
+                    if (File.Exists(finalPath))
                     {
-                        await using (var stream = new FileStream(
-                            temporaryPath,
-                            FileMode.CreateNew,
-                            FileAccess.Write,
-                            FileShare.None,
-                            131072,
-                            FileOptions.Asynchronous | FileOptions.WriteThrough))
+                        await using var orphan = File.OpenRead(finalPath);
+                        var restored = await ParquetSerializer.DeserializeAsync<MarketDatasetRecord>(orphan).ConfigureAwait(false);
+                        if (ComputeCanonicalHash(restored.Data.Select(NormalizeReadRecord)) != canonicalHash)
+                            throw new InvalidDataException($"Uncommitted dataset file differs from retry: {relativePath}");
+                    }
+                    else
+                    {
+                        var directory = Path.GetDirectoryName(finalPath)!;
+                        Directory.CreateDirectory(directory);
+                        var temporaryPath = Path.Combine(directory, $".{fileName}.{Guid.NewGuid():N}.tmp");
+                        try
                         {
-                            using var measurement = CollectionTiming.Measure(CollectionPhase.ParquetSerialize);
-                            await ParquetSerializer.SerializeAsync(
-                                ordered,
-                                stream,
-                                options: new Parquet.ParquetOptions { RowGroupSize = 32768 },
-                                customMetadata: new Dictionary<string, string>(StringComparer.Ordinal)
-                                {
-                                    ["schemaVersion"] = _settings.SchemaVersion,
-                                    ["instrumentId"] = group.Key.InstrumentId,
-                                    ["dateUtc"] = group.Key.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-                                    ["dataType"] = group.Key.DataType,
-                                    ["canonicalSha256"] = canonicalHash
-                                }).ConfigureAwait(false);
-                            await stream.FlushAsync(cancellationToken).ConfigureAwait(false);
-                        }
+                            await using (var stream = new FileStream(
+                                temporaryPath,
+                                FileMode.CreateNew,
+                                FileAccess.Write,
+                                FileShare.None,
+                                131072,
+                                FileOptions.Asynchronous | FileOptions.WriteThrough))
+                            {
+                                using var measurement = CollectionTiming.Measure(CollectionPhase.ParquetSerialize);
+                                await ParquetSerializer.SerializeAsync(
+                                    ordered,
+                                    stream,
+                                    options: new Parquet.ParquetOptions { RowGroupSize = 32768 },
+                                    customMetadata: new Dictionary<string, string>(StringComparer.Ordinal)
+                                    {
+                                        ["schemaVersion"] = _settings.SchemaVersion,
+                                        ["instrumentId"] = group.Key.InstrumentId,
+                                        ["dateUtc"] = group.Key.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                                        ["dataType"] = group.Key.DataType,
+                                        ["canonicalSha256"] = canonicalHash
+                                    }).ConfigureAwait(false);
+                                await stream.FlushAsync(cancellationToken).ConfigureAwait(false);
+                                stream.Flush(flushToDisk: true);
+                            }
 
-                        File.Move(temporaryPath, finalPath, false);
+                            File.Move(temporaryPath, finalPath, false);
+                        }
+                        finally
+                        {
+                            if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
+                        }
                     }
-                    finally
-                    {
-                        if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
-                    }
+                    PublicationHook?.Invoke("ParquetPublished");
 
                     var fileHash = await ComputeFileHashAsync(finalPath, cancellationToken).ConfigureAwait(false);
-                    manifest.Files.Add(new DatasetFileManifestEntry
+                    entries.Add(new DatasetFileManifestEntry
                     {
                         RelativePath = relativePath,
                         InstrumentId = group.Key.InstrumentId,
@@ -150,21 +169,31 @@ namespace TradingBot.Infrastructure.Services
                     });
                     filesCreated++;
                     rowsWritten += ordered.Length;
-                    manifestChanged = true;
                 }
 
-                if (manifestChanged)
+                if (entries.Count > 0)
                 {
-                    manifest.SchemaVersion = _settings.SchemaVersion;
-                    manifest.UpdatedAtUtc = ToUtc(_clock.UtcNow);
-                    manifest.Files = manifest.Files
-                        .OrderBy(item => item.RelativePath, StringComparer.Ordinal)
-                        .ToList();
-                    using (CollectionTiming.Measure(CollectionPhase.ManifestWrite))
+                    using var measurement = CollectionTiming.Measure(CollectionPhase.ManifestWrite);
+                    if (loaded.Journal)
+                        await CommitJournalAsync(manifest, entries, cancellationToken).ConfigureAwait(false);
+                    else
+                    {
+                        manifest.Files.AddRange(entries);
+                        manifest.SchemaVersion = _settings.SchemaVersion;
+                        manifest.UpdatedAtUtc = ToUtc(_clock.UtcNow);
+                        manifest.Files = manifest.Files
+                            .OrderBy(item => item.RelativePath, StringComparer.Ordinal)
+                            .ToList();
                         await WriteManifestCoreAsync(manifest, cancellationToken).ConfigureAwait(false);
+                    }
                 }
 
                 return new DatasetWriteResult(filesCreated, rowsWritten, filesSkipped);
+            }
+            catch
+            {
+                _journalCache = null;
+                throw;
             }
             finally
             {
@@ -255,28 +284,21 @@ namespace TradingBot.Infrastructure.Services
             try
             {
                 var errors = new List<string>();
-                var manifestPath = Path.Combine(_rootPath, ManifestFileName);
-                var hashPath = Path.Combine(_rootPath, ManifestHashFileName);
-                if (!File.Exists(manifestPath))
+                DatasetManifest manifest;
+                string manifestHash;
+                try
                 {
-                    return new DatasetVerificationResult(true, 0, 0, string.Empty, Array.Empty<string>());
+                    var head = await ReadRootAsync(cancellationToken).ConfigureAwait(false);
+                    if (head == null) return new DatasetVerificationResult(true, 0, 0, string.Empty, Array.Empty<string>());
+                    var raw = await CaptureManifestBytesAsync(head, cancellationToken).ConfigureAwait(false);
+                    manifestHash = HashBytes(raw);
+                    manifest = JsonSerializer.Deserialize<DatasetManifest>(raw, ManifestJsonOptions)
+                        ?? throw new InvalidDataException("Invalid manifest.");
                 }
-
-                var manifestHash = await ComputeFileHashAsync(manifestPath, cancellationToken).ConfigureAwait(false);
-                if (!File.Exists(hashPath))
+                catch (Exception ex) when (ex is IOException or InvalidDataException or JsonException or UnauthorizedAccessException)
                 {
-                    errors.Add("Manifest hash file is missing.");
+                    return new DatasetVerificationResult(false, 0, 0, "", new[] { ex.Message });
                 }
-                else
-                {
-                    var expectedManifestHash = (await File.ReadAllTextAsync(hashPath, cancellationToken).ConfigureAwait(false)).Trim();
-                    if (!manifestHash.Equals(expectedManifestHash, StringComparison.OrdinalIgnoreCase))
-                    {
-                        errors.Add("Manifest SHA-256 mismatch.");
-                    }
-                }
-
-                var manifest = await LoadManifestCoreAsync(cancellationToken).ConfigureAwait(false);
                 foreach (var entry in manifest.Files)
                 {
                     try
@@ -348,13 +370,24 @@ namespace TradingBot.Infrastructure.Services
         private async Task<DatasetManifest> LoadManifestCoreAsync(CancellationToken cancellationToken)
         {
             var path = Path.Combine(_rootPath, ManifestFileName);
-            if (!File.Exists(path))
+            if (File.Exists(path) && new FileInfo(path).Length > MaximumJournalRootBytes)
+            {
+                await using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete,
+                    65536, FileOptions.Asynchronous);
+                // A concurrent journal conversion can replace a legacy root between stat and open.
+                if (stream.Length > MaximumJournalRootBytes)
+                    return await JsonSerializer.DeserializeAsync<DatasetManifest>(stream, ManifestJsonOptions, cancellationToken).ConfigureAwait(false)
+                        ?? throw new InvalidDataException("Invalid legacy manifest.");
+            }
+            var raw = await ReadRootAsync(cancellationToken).ConfigureAwait(false);
+            if (raw == null)
             {
                 return new DatasetManifest { SchemaVersion = _settings.SchemaVersion };
             }
 
-            await using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 65536, FileOptions.Asynchronous);
-            return await JsonSerializer.DeserializeAsync<DatasetManifest>(stream, ManifestJsonOptions, cancellationToken).ConfigureAwait(false)
+            if (IsJournalRoot(raw))
+                return (await LoadJournalAsync(ParseRoot(raw), cancellationToken).ConfigureAwait(false)).Manifest;
+            return JsonSerializer.Deserialize<DatasetManifest>(raw, ManifestJsonOptions)
                 ?? throw new InvalidDataException("Dataset manifest is empty or invalid.");
         }
 

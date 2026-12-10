@@ -1,0 +1,802 @@
+{
+  "version": "n3-manifest-journal-v1",
+  "createdUtc": "2026-12-10T20:07:10.144521+00:00",
+  "baseCommit": "aa87225ef2d7e3f1fdef61511ffc5d9adc8324b3",
+  "branch": "trading-bot-v2",
+  "evidenceLevel": "Implemented and offline simulated; not deployed to active collector",
+  "sourceSha256NormalizedUtf8Lf": {
+    "TradingBot.Application/Configuration/DatasetStorageSettings.cs": "E8D884E5B57D19A7DD1DC0AEC957C0CFA65A2E1EB446D552387E5B63699190E7",
+    "TradingBot.Infrastructure/Services/ParquetMarketDatasetStore.cs": "1C68FB297C7E3091D5005D333DA1FDF6E3BD83F9CA82F50DC55595FD13D34A68",
+    "TradingBot.Infrastructure/Services/ParquetMarketDatasetStore.Journal.cs": "EF13856D4A8E8BB43A1071E1193B00F34FEC696B2F960A02B6BEED215EA392A3",
+    "TradingBot.Infrastructure/Services/ForexDatasetDerivation.cs": "C71DFC05EC49EE5B517E888A21FBEDBA2D15A9AB575415C57E69B169BD500E73",
+    "TradingBot.ModelOps/ForexDatasetSnapshot.cs": "15EF1DE62630D396537B1BB26845ED3C2D93CB31A87ACA04DE46FE4912954B8C",
+    "TradingBot.Tests/ParquetMarketDatasetStoreTests.cs": "1603B860CAA31FDE311640466C3B0F5B5B2551C7A4AED3738C94B313489DD8F5",
+    "TradingBot.Tests/ParquetManifestJournalTests.cs": "71980C388F457E72766BBB2E45D974CC617603BDC208D89D429AC7A4383AB910",
+    "scripts/ManifestWriteBenchmark/Program.cs": "2E78FBF888438338F0E11553FFE8AE4564B77C6D9F574E6E48A902840A1CE1C0",
+    "scripts/verify-review-checks.ps1": "10135114396EC972945862C8A95D9BB6AD5B777BB35F3E8EBE8943AA3BF51057",
+    ".github/workflows/ci.yml": "8D75DE6F20B06B1F6B1EA3BA74E060685A1A1FA494EB72A4225AE806FB65144E"
+  },
+  "checks": {
+    "fullSolution": {
+      "command": "dotnet test TradingBot.sln -c Release --no-build --no-restore",
+      "trx": "TestResults/manifest-journal-atomic-full/full.trx",
+      "sha256": "D45C14F977AC578DDE245032A89752A99C924ECA6FFEAC4C49350A1C3DFE4599",
+      "counts": {
+        "total": 924,
+        "executed": 924,
+        "passed": 924,
+        "failed": 0,
+        "notExecuted": 0
+      }
+    },
+    "targeted": {
+      "classes": [
+        "ParquetManifestJournalTests",
+        "ParquetMarketDatasetStoreTests",
+        "ForexDatasetSnapshotTests"
+      ],
+      "trx": "TestResults/manifest-journal-atomic/journal.trx",
+      "sha256": "5EF7797CA6DC85341180A7A0E93EDB2A407C86DDB5E2B6F98632E686C30EA154",
+      "counts": {
+        "total": 39,
+        "executed": 39,
+        "passed": 39,
+        "failed": 0,
+        "notExecuted": 0
+      }
+    },
+    "strategyReview": {
+      "command": "./scripts/verify-review-checks.ps1 -Scope Strategy -SkipBuild",
+      "summaryPath": "TestResults/review-checks/735d2ea2280a4eb9a906b5c03b033bb8/summary.json",
+      "sha256": "70900E58D5EEC87767D3529369D5C283387D401BA7C04572CA20924EA2CD22C2",
+      "summary": {
+        "scope": "Strategy",
+        "startedUtc": "2026-12-10T20:05:18.0116510Z",
+        "completedUtc": "2026-12-10T20:06:23.4835854Z",
+        "commit": "aa87225ef2d7e3f1fdef61511ffc5d9adc8324b3",
+        "workingTreeDirty": true,
+        "sdk": "10.0.405",
+        "skippedBuild": true,
+        "testClasses": [
+          "TradingBot.Tests.CandidateLabelCalculatorTests",
+          "TradingBot.Tests.CanonicalMarketDataTests",
+          "TradingBot.Tests.DeterministicReplayServiceTests",
+          "TradingBot.Tests.FeatureEngineTests",
+          "TradingBot.Tests.ForexClockSkewTests",
+          "TradingBot.Tests.ForexCollectionStreamAuditTests",
+          "TradingBot.Tests.ForexDatasetDerivationTests",
+          "TradingBot.Tests.ForexDatasetReviewTests",
+          "TradingBot.Tests.ForexDatasetSnapshotTests",
+          "TradingBot.Tests.ForexFeatureTests",
+          "TradingBot.Tests.ForexReplayCoverageTests",
+          "TradingBot.Tests.ForexResearchPreparationTests",
+          "TradingBot.Tests.ForexResearchTests",
+          "TradingBot.Tests.ForexStreamingReplayTests",
+          "TradingBot.Tests.MarketSnapshotServiceTests",
+          "TradingBot.Tests.NumericalModelServiceTests",
+          "TradingBot.Tests.ParquetManifestJournalTests",
+          "TradingBot.Tests.ParquetMarketDatasetStoreTests",
+          "TradingBot.Tests.ReplayTradeSimulatorTests",
+          "TradingBot.Tests.ResearchEvaluationCalculatorTests",
+          "TradingBot.Tests.ResearchEvaluationServiceTests",
+          "TradingBot.Tests.StockCompatibilityBaselineTests"
+        ],
+        "filter": "FullyQualifiedName~TradingBot.Tests.CandidateLabelCalculatorTests.|FullyQualifiedName~TradingBot.Tests.CanonicalMarketDataTests.|FullyQualifiedName~TradingBot.Tests.DeterministicReplayServiceTests.|FullyQualifiedName~TradingBot.Tests.FeatureEngineTests.|FullyQualifiedName~TradingBot.Tests.ForexClockSkewTests.|FullyQualifiedName~TradingBot.Tests.ForexCollectionStreamAuditTests.|FullyQualifiedName~TradingBot.Tests.ForexDatasetDerivationTests.|FullyQualifiedName~TradingBot.Tests.ForexDatasetReviewTests.|FullyQualifiedName~TradingBot.Tests.ForexDatasetSnapshotTests.|FullyQualifiedName~TradingBot.Tests.ForexFeatureTests.|FullyQualifiedName~TradingBot.Tests.ForexReplayCoverageTests.|FullyQualifiedName~TradingBot.Tests.ForexResearchPreparationTests.|FullyQualifiedName~TradingBot.Tests.ForexResearchTests.|FullyQualifiedName~TradingBot.Tests.ForexStreamingReplayTests.|FullyQualifiedName~TradingBot.Tests.MarketSnapshotServiceTests.|FullyQualifiedName~TradingBot.Tests.NumericalModelServiceTests.|FullyQualifiedName~TradingBot.Tests.ParquetManifestJournalTests.|FullyQualifiedName~TradingBot.Tests.ParquetMarketDatasetStoreTests.|FullyQualifiedName~TradingBot.Tests.ReplayTradeSimulatorTests.|FullyQualifiedName~TradingBot.Tests.ResearchEvaluationCalculatorTests.|FullyQualifiedName~TradingBot.Tests.ResearchEvaluationServiceTests.|FullyQualifiedName~TradingBot.Tests.StockCompatibilityBaselineTests.",
+        "passed": true,
+        "counts": {
+          "total": 264,
+          "executed": 264,
+          "passed": 264,
+          "failed": 0
+        },
+        "testAssemblySha256": "D0F61915E5B1491CB946FCB8A398C1EADF6EB102280CD76873CD878C27ED8CDF",
+        "ibkrAssemblySha256": "6CAA826F09F5C9860E1729FDAC95E7EAB4E58C9CE1F60DCDE09F4069C9BB8D3D",
+        "trxSha256": "48F9196D740647901525B42C9B80FA2548313D6BC787CE2C7C27071ACBAC485D",
+        "error": null,
+        "canSendOrders": false,
+        "evidenceLevel": "Offline tests with simulated brokers"
+      }
+    },
+    "build": {
+      "configuration": "Release",
+      "warnings": 0,
+      "errors": 0,
+      "sdk": "10.0.405"
+    },
+    "ibkrPublishAndDependencyGuards": "Passed; isolated TestResults/ibkr-publish, no broker connection",
+    "reviewRunnerPythonTests": {
+      "passed": 5,
+      "total": 5
+    },
+    "invalidBenchmarkMode": "Rejected before output creation"
+  },
+  "benchmark": {
+    "legacy": {
+      "localReport": "TestResults/manifest-write-benchmark/40ddf2f98a5b489da9d109e77e0de8f0/report.json",
+      "sha256": "EE028F7D6A7DFCD8A983C17E5B1576BED43CCCAA10EC9128D0F2185E769AD714",
+      "summary": [
+        {
+          "initialInventory": 1000,
+          "steadyAppendMedianMs": 63.1769,
+          "steadyAppendRangeMs": [
+            48.6865,
+            80.2333
+          ],
+          "steadyAppendMedianAllocatedBytes": 2392272
+        },
+        {
+          "initialInventory": 25000,
+          "steadyAppendMedianMs": 267.5347,
+          "steadyAppendRangeMs": [
+            252.6582,
+            402.7666
+          ],
+          "steadyAppendMedianAllocatedBytes": 21765560
+        },
+        {
+          "initialInventory": 250000,
+          "steadyAppendMedianMs": 1303.883,
+          "steadyAppendRangeMs": [
+            1260.7248,
+            2111.0467
+          ],
+          "steadyAppendMedianAllocatedBytes": 203023528
+        }
+      ],
+      "report": {
+        "version": "manifest-write-benchmark-v2",
+        "createdUtc": "2026-12-10T20:02:48.6308851Z",
+        "counts": [
+          1000,
+          25000,
+          250000
+        ],
+        "samples": 3,
+        "mode": "legacy",
+        "infrastructureSha256": "09246B79510AF771CA09375B77F1287791A656FDF2C91839565B03CC145B2EA0",
+        "scope": "Synthetic metadata inventory; production WriteBatchAsync, no SQLite/broker/live data. Not a valid replay dataset.",
+        "limitations": [
+          "Sequential warm-cache experiment, not an isolated disk or cold-cache benchmark.",
+          "Active collector/other processes may share CPU and disk; timestamps identify interference.",
+          "Append timings do not include producer queue/flush interval; no profitability or N3 acceptance claim."
+        ],
+        "results": [
+          {
+            "inventoryEntriesBefore": 1000,
+            "sample": 1,
+            "startedUtc": "2026-12-10T20:02:40.2721043Z",
+            "kind": "legacy-append",
+            "manifestBytesBefore": 520114,
+            "writeMilliseconds": 80.2333,
+            "allocatedBytes": 2394904,
+            "gcCollections": [
+              0,
+              0,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0015,
+              "ManifestRead": 19.7764,
+              "ParquetSerialize": 18.2149,
+              "ManifestWrite": 30.9674
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 1002,
+            "sample": 2,
+            "startedUtc": "2026-12-10T20:02:40.3694064Z",
+            "kind": "legacy-append",
+            "manifestBytesBefore": 521164,
+            "writeMilliseconds": 63.1769,
+            "allocatedBytes": 2392272,
+            "gcCollections": [
+              0,
+              0,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0012,
+              "ManifestRead": 7.1558,
+              "ParquetSerialize": 15.1714,
+              "ManifestWrite": 34.4308
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 1004,
+            "sample": 3,
+            "startedUtc": "2026-12-10T20:02:40.441455Z",
+            "kind": "legacy-append",
+            "manifestBytesBefore": 522214,
+            "writeMilliseconds": 48.6865,
+            "allocatedBytes": 2387608,
+            "gcCollections": [
+              0,
+              0,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0009,
+              "ManifestRead": 7.5187,
+              "ParquetSerialize": 17.8396,
+              "ManifestWrite": 17.6091
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 25000,
+            "sample": 1,
+            "startedUtc": "2026-12-10T20:02:40.6235381Z",
+            "kind": "legacy-append",
+            "manifestBytesBefore": 13000114,
+            "writeMilliseconds": 402.7666,
+            "allocatedBytes": 21771448,
+            "gcCollections": [
+              4,
+              3,
+              1
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0018,
+              "ManifestRead": 204.8783,
+              "ParquetSerialize": 16.1148,
+              "ManifestWrite": 172.1168
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 25002,
+            "sample": 2,
+            "startedUtc": "2026-12-10T20:02:41.1148044Z",
+            "kind": "legacy-append",
+            "manifestBytesBefore": 13001164,
+            "writeMilliseconds": 252.6582,
+            "allocatedBytes": 21763648,
+            "gcCollections": [
+              3,
+              1,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0012,
+              "ManifestRead": 89.1236,
+              "ParquetSerialize": 15.8686,
+              "ManifestWrite": 136.9524
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 25004,
+            "sample": 3,
+            "startedUtc": "2026-12-10T20:02:41.4562539Z",
+            "kind": "legacy-append",
+            "manifestBytesBefore": 13002214,
+            "writeMilliseconds": 267.5347,
+            "allocatedBytes": 21765560,
+            "gcCollections": [
+              3,
+              1,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0016,
+              "ManifestRead": 85.6995,
+              "ParquetSerialize": 16.5974,
+              "ManifestWrite": 156.6059
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 250000,
+            "sample": 1,
+            "startedUtc": "2026-12-10T20:02:42.5554964Z",
+            "kind": "legacy-append",
+            "manifestBytesBefore": 130000114,
+            "writeMilliseconds": 2111.0467,
+            "allocatedBytes": 203051880,
+            "gcCollections": [
+              33,
+              19,
+              4
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0011,
+              "ManifestRead": 531.4193,
+              "ParquetSerialize": 17.654600000000002,
+              "ManifestWrite": 1545.9679
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 250002,
+            "sample": 2,
+            "startedUtc": "2026-12-10T20:02:45.1201864Z",
+            "kind": "legacy-append",
+            "manifestBytesBefore": 130001164,
+            "writeMilliseconds": 1260.7248,
+            "allocatedBytes": 203023528,
+            "gcCollections": [
+              32,
+              17,
+              3
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0009,
+              "ManifestRead": 480.9248,
+              "ParquetSerialize": 14.6094,
+              "ManifestWrite": 749.2536
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 250004,
+            "sample": 3,
+            "startedUtc": "2026-12-10T20:02:46.8488484Z",
+            "kind": "legacy-append",
+            "manifestBytesBefore": 130002214,
+            "writeMilliseconds": 1303.883,
+            "allocatedBytes": 203023192,
+            "gcCollections": [
+              33,
+              18,
+              3
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0011,
+              "ManifestRead": 465.189,
+              "ParquetSerialize": 20.8273,
+              "ManifestWrite": 803.1747
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          }
+        ],
+        "canSendOrders": false
+      }
+    },
+    "journal": {
+      "localReport": "TestResults/manifest-write-benchmark/6eb6cea816f54b72a8be064dfe271e3d/report.json",
+      "sha256": "AB2354A28A41FD98DF6B35A250BF58B6D8E447558DD7CC638D7BDE7BA73638A4",
+      "summary": [
+        {
+          "initialInventory": 1000,
+          "steadyAppendMedianMs": 31.6267,
+          "steadyAppendRangeMs": [
+            30.9838,
+            40.3491
+          ],
+          "steadyAppendMedianAllocatedBytes": 1502952
+        },
+        {
+          "initialInventory": 25000,
+          "steadyAppendMedianMs": 52.6771,
+          "steadyAppendRangeMs": [
+            32.702,
+            64.284
+          ],
+          "steadyAppendMedianAllocatedBytes": 1506848
+        },
+        {
+          "initialInventory": 250000,
+          "steadyAppendMedianMs": 39.4948,
+          "steadyAppendRangeMs": [
+            33.6013,
+            40.0256
+          ],
+          "steadyAppendMedianAllocatedBytes": 1505672
+        }
+      ],
+      "report": {
+        "version": "manifest-write-benchmark-v2",
+        "createdUtc": "2026-12-10T20:02:19.5894104Z",
+        "counts": [
+          1000,
+          25000,
+          250000
+        ],
+        "samples": 3,
+        "mode": "journal",
+        "infrastructureSha256": "09246B79510AF771CA09375B77F1287791A656FDF2C91839565B03CC145B2EA0",
+        "scope": "Synthetic metadata inventory; production WriteBatchAsync, no SQLite/broker/live data. Not a valid replay dataset.",
+        "limitations": [
+          "Sequential warm-cache experiment, not an isolated disk or cold-cache benchmark.",
+          "Active collector/other processes may share CPU and disk; timestamps identify interference.",
+          "Append timings do not include producer queue/flush interval; no profitability or N3 acceptance claim."
+        ],
+        "results": [
+          {
+            "inventoryEntriesBefore": 1000,
+            "sample": 1,
+            "startedUtc": "2026-12-10T20:02:04.0263445Z",
+            "kind": "conversion",
+            "manifestBytesBefore": 520114,
+            "writeMilliseconds": 55.2441,
+            "allocatedBytes": 4292256,
+            "gcCollections": [
+              1,
+              1,
+              1
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.001,
+              "ManifestRead": 9.2518,
+              "ParquetSerialize": 16.2569,
+              "ManifestWrite": 20.1156
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 1002,
+            "sample": 2,
+            "startedUtc": "2026-12-10T20:02:04.1077614Z",
+            "kind": "journal-append",
+            "manifestBytesBefore": 457,
+            "writeMilliseconds": 31.6267,
+            "allocatedBytes": 1518008,
+            "gcCollections": [
+              0,
+              0,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0013,
+              "ManifestRead": 0.3906,
+              "ParquetSerialize": 15.892499999999998,
+              "ManifestWrite": 7.7967
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 1004,
+            "sample": 3,
+            "startedUtc": "2026-12-10T20:02:04.1626006Z",
+            "kind": "journal-append",
+            "manifestBytesBefore": 627,
+            "writeMilliseconds": 30.9838,
+            "allocatedBytes": 1502952,
+            "gcCollections": [
+              0,
+              0,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0016,
+              "ManifestRead": 0.4378,
+              "ParquetSerialize": 16.0191,
+              "ManifestWrite": 7.486
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 1006,
+            "sample": 4,
+            "startedUtc": "2026-12-10T20:02:04.2150525Z",
+            "kind": "journal-append",
+            "manifestBytesBefore": 627,
+            "writeMilliseconds": 40.3491,
+            "allocatedBytes": 1502504,
+            "gcCollections": [
+              0,
+              0,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0013,
+              "ManifestRead": 0.7348,
+              "ParquetSerialize": 20.401699999999998,
+              "ManifestWrite": 10.7694
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 1008,
+            "sample": 5,
+            "startedUtc": "2026-12-10T20:02:04.2809477Z",
+            "kind": "checkpoint",
+            "manifestBytesBefore": 627,
+            "writeMilliseconds": 81.5747,
+            "allocatedBytes": 6787808,
+            "gcCollections": [
+              0,
+              0,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0016,
+              "ManifestRead": 0.3806,
+              "ParquetSerialize": 18.4041,
+              "ManifestWrite": 43.6816
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 25000,
+            "sample": 1,
+            "startedUtc": "2026-12-10T20:02:04.5220428Z",
+            "kind": "conversion",
+            "manifestBytesBefore": 13000114,
+            "writeMilliseconds": 452.8687,
+            "allocatedBytes": 81774752,
+            "gcCollections": [
+              5,
+              3,
+              2
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0027,
+              "ManifestRead": 225.3416,
+              "ParquetSerialize": 19.4857,
+              "ManifestWrite": 173.1073
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 25002,
+            "sample": 2,
+            "startedUtc": "2026-12-10T20:02:05.4784802Z",
+            "kind": "journal-append",
+            "manifestBytesBefore": 457,
+            "writeMilliseconds": 32.702,
+            "allocatedBytes": 1904528,
+            "gcCollections": [
+              0,
+              0,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0018,
+              "ManifestRead": 0.4667,
+              "ParquetSerialize": 19.1201,
+              "ManifestWrite": 7.3308
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 25004,
+            "sample": 3,
+            "startedUtc": "2026-12-10T20:02:05.9495441Z",
+            "kind": "journal-append",
+            "manifestBytesBefore": 627,
+            "writeMilliseconds": 64.284,
+            "allocatedBytes": 1506848,
+            "gcCollections": [
+              0,
+              0,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0015,
+              "ManifestRead": 0.4101,
+              "ParquetSerialize": 20.9981,
+              "ManifestWrite": 24.8396
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 25006,
+            "sample": 4,
+            "startedUtc": "2026-12-10T20:02:06.4968775Z",
+            "kind": "journal-append",
+            "manifestBytesBefore": 627,
+            "writeMilliseconds": 52.6771,
+            "allocatedBytes": 1505504,
+            "gcCollections": [
+              0,
+              0,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0021,
+              "ManifestRead": 0.8902,
+              "ParquetSerialize": 28.4495,
+              "ManifestWrite": 14.9328
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 25008,
+            "sample": 5,
+            "startedUtc": "2026-12-10T20:02:06.9123354Z",
+            "kind": "checkpoint",
+            "manifestBytesBefore": 627,
+            "writeMilliseconds": 385.0615,
+            "allocatedBytes": 79846880,
+            "gcCollections": [
+              9,
+              4,
+              1
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0011,
+              "ManifestRead": 0.9152,
+              "ParquetSerialize": 26.6163,
+              "ManifestWrite": 347.0099
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 250000,
+            "sample": 1,
+            "startedUtc": "2026-12-10T20:02:08.3317351Z",
+            "kind": "conversion",
+            "manifestBytesBefore": 130000114,
+            "writeMilliseconds": 1450.3077,
+            "allocatedBytes": 704624512,
+            "gcCollections": [
+              32,
+              17,
+              2
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0015,
+              "ManifestRead": 520.5987,
+              "ParquetSerialize": 19.299599999999998,
+              "ManifestWrite": 893.0663
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 250002,
+            "sample": 2,
+            "startedUtc": "2026-12-10T20:02:11.1458306Z",
+            "kind": "journal-append",
+            "manifestBytesBefore": 457,
+            "writeMilliseconds": 40.0256,
+            "allocatedBytes": 5504544,
+            "gcCollections": [
+              0,
+              0,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0014,
+              "ManifestRead": 0.6442,
+              "ParquetSerialize": 15.2701,
+              "ManifestWrite": 8.3372
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 250004,
+            "sample": 3,
+            "startedUtc": "2026-12-10T20:02:12.9309579Z",
+            "kind": "journal-append",
+            "manifestBytesBefore": 627,
+            "writeMilliseconds": 39.4948,
+            "allocatedBytes": 1505672,
+            "gcCollections": [
+              0,
+              0,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0019,
+              "ManifestRead": 0.4708,
+              "ParquetSerialize": 20.353900000000003,
+              "ManifestWrite": 9.9414
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 250006,
+            "sample": 4,
+            "startedUtc": "2026-12-10T20:02:14.6613586Z",
+            "kind": "journal-append",
+            "manifestBytesBefore": 627,
+            "writeMilliseconds": 33.6013,
+            "allocatedBytes": 1505488,
+            "gcCollections": [
+              0,
+              0,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0015,
+              "ManifestRead": 0.8874,
+              "ParquetSerialize": 16.2768,
+              "ManifestWrite": 9.9712
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          },
+          {
+            "inventoryEntriesBefore": 250008,
+            "sample": 5,
+            "startedUtc": "2026-12-10T20:02:16.3723242Z",
+            "kind": "checkpoint",
+            "manifestBytesBefore": 627,
+            "writeMilliseconds": 1675.2366,
+            "allocatedBytes": 781820992,
+            "gcCollections": [
+              77,
+              16,
+              0
+            ],
+            "phases": {
+              "DatasetWriteGate": 0.0016,
+              "ManifestRead": 0.6295,
+              "ParquetSerialize": 40.8645,
+              "ManifestWrite": 1624.1045
+            },
+            "filesCreated": 2,
+            "rowsWritten": 100,
+            "manifestHashVerified": true
+          }
+        ],
+        "canSendOrders": false
+      }
+    }
+  },
+  "collectorObservation": {
+    "pid": 16096,
+    "startedLocal": "2026-12-09T17:25:10+01:00",
+    "checkedUtc": "2026-12-10T20:04:30.7728887Z",
+    "state": "Healthy",
+    "canUsePrices": true,
+    "restartPerformed": false,
+    "runtimePublishPerformed": false,
+    "runtimeConfigurationChanged": false
+  },
+  "reservedDataChanged": false,
+  "modelApprovalsChanged": false,
+  "canSendOrders": false,
+  "n3Complete": false,
+  "n5Complete": false,
+  "fx12Complete": false,
+  "limitations": [
+    "Synthetic metadata benchmark seed entries have no physical files and must never be replay/training input.",
+    "Warm sequential shared-machine measurements, three ordinary appends and one conversion/checkpoint per inventory; not production latency percentiles.",
+    "Full checkpoint and cold load remain O(inventory); warm cache retains inventory; metadata retention/pruning deferred.",
+    "Missing journal head fails closed, including interrupted first initialization after metadata publication; legacy conversion retains its previous head.",
+    "Publication fault injection is not power-loss/filesystem-corruption certification.",
+    "Writer cache trusts published immutable metadata until reload/checkpoint; public capture/read/verify rehash independently.",
+    "Exact-batch retry can adopt matching orphan Parquet; no persistent input queue or invented tick recovery.",
+    "Independent SQLite outliers and representative live-feed N3 acceptance remain unresolved.",
+    "No reserved real-data replay, model training/approval or broker order test performed."
+  ]
+}

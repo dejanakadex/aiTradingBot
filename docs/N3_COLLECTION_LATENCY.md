@@ -311,3 +311,78 @@ Proširen je postojeći `analyze-collection-latency.py` sa `storageAttribution` 
 Nakon toga slijedi odvojeni deploy i nova reprezentativna ≥60-minutna prihvatna sesija prema istim pragovima. **N3 nije završen**, a fizički SQLite zastoji ostaju zaseban predmet provjere.
 
 Kolektor PID 16096, trading način, automatski oporavak, brokerska pravila i N5 v6 nisu mijenjani. Feed je nakon dijagnostike Healthy; nema naloga/modela. Rezervirani validacijski/holdout ishodi nisu čitani. [Strukturirani dokaz](evidence/n3-manifest-growth-2026-12-10.json) veže logove, uzorkovanje, benchmark i ograničenja; lokalni artefakti su u `TestResults/n3-manifest-20261210` i navedenom benchmark outputu.
+
+## Opt-in journal optimizacija — 10.12.2026. navečer
+
+Implementiran je mali atomski manifest head s nepromjenjivim delta zapisima i
+periodičnim punim checkpointom. Zadano je isključen; **aktivni kolektor nije
+restartan, objavljen niti migriran**. Detalji formata, oporavka, kompatibilnosti i
+granica trajnosti nalaze se u [protokolu](MANIFEST_JOURNAL.md).
+
+Writer više ne mora pri svakom journal append-u čitati, sortirati i prepisivati
+cijeli inventar. Ponavljanje nakon prekida između objave Parqueta i manifesta
+sada uspoređuje kanonski sadržaj i dodaje nedostajući unos; prije je postojeća
+neindeksirana datoteka mogla biti trajno preskočena. Hashovi, izvorna vremena i
+pravila kvalitete ostaju sačuvani. Stari dataset format radi i dalje; postojeći
+ModelOps snapshot izvozi legacy format iz oba izvora, a derived FX skupovi ostaju
+nepromjenjivi. Nema novog replay simulatora niti promjene istraživačkih kriterija.
+
+### Završna usporedba istog produkcijskog binarnog koda
+
+Svaka brojka za običan zapis je medijan tri sintetička batcha od 100 događaja.
+Pretvorba i checkpoint mjereni su zasebno, jednom po veličini. Nema SQLitea,
+brokerske veze ili stvarnih/rezerviranih cijena; provjere cijele generacije i hashova
+izvan su mjerenog zapisa. Lokalni Windows/.NET 10.0.405, topao cache; kolektor i
+drugi procesi dijele resurse. Nema istodobnog testnog treninga za ove završne probe.
+
+| Inventar | Legacy zapis | Journal append | Početna pretvorba | Puni checkpoint |
+| ---: | ---: | ---: | ---: | ---: |
+| 1.000 | 63,18 ms | 31,63 ms | 55,24 ms | 81,57 ms |
+| 25.000 | 267,53 ms | 52,68 ms | 452,87 ms | 385,06 ms |
+| 250.000 | **1.303,88 ms** | **39,49 ms** | **1.450,31 ms** | **1.675,24 ms** |
+
+Na 250.000 unosa medijan običnog zapisa je oko **33 puta manji**; raspon journal
+append-a 33,60–40,03 ms, legacy 1.260,72–2.111,05 ms. Medijan alokacija po append-u
+pada s **203,02 MB na 1,51 MB**. Međutim, pretvorba alocira **704,62 MB**, a checkpoint
+**781,82 MB** (ukupne alokacije, ne vršna rezidentna memorija). Checkpoint i hladni
+start ostaju O(inventar), cache zadržava inventar, a stari metadata checkpointi se
+namjerno ne brišu. To su stvarna memorijska/diskovna i povremena latencijska
+ograničenja, ne dokaz potpunog uklanjanja N3 zastoja.
+
+Oba završna benchmark izvještaja koriste Infrastructure SHA-256
+`09246B79510AF771CA09375B77F1287791A656FDF2C91839565B03CC145B2EA0`:
+`TestResults/manifest-write-benchmark/40ddf2f98a5b489da9d109e77e0de8f0/report.json`
+(legacy) i `6eb6cea816f54b72a8be064dfe271e3d/report.json` (journal).
+Svi **24 mjerena zapisa** daju očekivane brojeve novih datoteka/redaka i provjerene
+generacije manifesta. Seed reference nemaju fizičke stare datoteke: izlazi su
+isključivo benchmark, nikada replay/trening skupovi.
+
+### Provjere i preostali prihvat
+
+Nove provjere obuhvaćaju prekid i ponovno pokretanje writera prije/poslije objave,
+otkazivanje, istodobne writere/capture, korumpirane/nedostajuće metapodatke i
+Parquet, stare pinned generacije, prijelaz legacy → journal i legacy snapshot.
+Windows test je otkrio prolaznu zabranu zamjene head-a pri konkurentnom čitanju;
+zamjena sada koristi File.Replace i ograničeni retry. Čitanje izravno otvara head
+umjesto File.Exists (koji može vratiti false zbog sharing greške); nedostajući
+journal head uz postojeće metapodatke jest greška integriteta, nikada valjan
+prazan skup. Trajna greška objave ostavlja stari head.
+
+Stock feature vrijednosti identične su prije/poslije Parquet round-tripa u oba
+formata. Sintetički FX replay ima identične signale, fillove, izlaze i troškove.
+Kod jednakih particija identični su i input/output hashovi; različite particije
+opravdano mijenjaju hash provenijencije, ali ne rezultate trgovanja. Sve koristi
+postojeći engine i privremene baze. [Strukturirani dokaz](evidence/n3-manifest-journal-2026-12-10.json)
+sadrži konačne testne rezultate, hashove i ograničenja.
+
+**N3 ostaje otvoren.** Slijede zasebna kontrolirana aktivacija i najmanje 60 minuta
+reprezentativnog prihvata s istim pragovima, uz mjerenje checkpointa/hladnog starta
+i neovisnih SQLite outliera. N5 v6, stare rezervacije, pravila, odobrenja modela i
+trading način nisu mijenjani; stvarni broker order/fill ciklus nije testiran.
+
+Konačni provjereni scope: **924/924 Release solution testova**, od toga 39 ciljanih
+(30 journal, pet stock/store i četiri snapshot); održavani Strategy postupak
+**264/264**, Python runner **5/5**, IBKR publish i negative DLL guardovi prolaze.
+Release build ima nula upozorenja/grešaka. Prethodna neuspjela konkurentna proba
+sačuvana je lokalno; konačni izvještaji vežu ispravljeni binarni kod i stvarne
+rezultate. Sam proces testiranja/builda nije mijenjao runtime niti slao naloge.

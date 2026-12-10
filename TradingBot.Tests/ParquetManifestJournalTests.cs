@@ -1,0 +1,321 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
+using TradingBot.Application.Configuration;
+using TradingBot.Application.DTOs;
+using TradingBot.Application.Interfaces;
+using TradingBot.Infrastructure.Services;
+
+namespace TradingBot.Tests;
+
+public sealed class ParquetManifestJournalTests : IDisposable, IClock
+{
+    private readonly string root = Path.Combine(Path.GetTempPath(), "manifest-journal-" + Guid.NewGuid().ToString("N"));
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+    public DateTime UtcNow => new(2026, 1, 5, 12, 0, 0, DateTimeKind.Utc);
+    private string Head => Path.Combine(root, "_manifest.json");
+    private ParquetMarketDatasetStore Store(bool journal = true, int interval = 3, string? path = null) => new(
+        Options.Create(new DatasetStorageSettings { RootPath = path ?? root, UseManifestJournal = journal,
+            ManifestJournalCheckpointBatches = interval }), this, NullLogger<ParquetMarketDatasetStore>.Instance);
+    private MarketDatasetRecord[] Records(int n) => [new() { EventId = $"fx-{n}", InstrumentId = "EURUSD", Symbol = "EURUSD",
+        DataType = "bid", EventTimeUtc = UtcNow.AddSeconds(n), ReceivedTimeUtc = UtcNow.AddSeconds(n).AddMilliseconds(25),
+        Source = "Synthetic", Price = 1.1m, Size = 0, CanPersist = true, IsFinal = true, QualityStatus = "Healthy" },
+        new() { EventId = $"stock-{n}", InstrumentId = "SPY", Symbol = "SPY", DataType = "trade",
+            EventTimeUtc = UtcNow.AddSeconds(n), ReceivedTimeUtc = UtcNow.AddSeconds(n).AddMilliseconds(30),
+            Source = "Synthetic", Price = 600m, Size = 10, CanPersist = true, IsFinal = true, QualityStatus = "Healthy" }];
+
+    [Fact]
+    public async Task LegacyConversionCheckpointsAndDefaultReadersPreserveStockFxRecordsAndHashes()
+    {
+        var legacy = Store(false);
+        await legacy.WriteBatchAsync(Records(0));
+        var original = (await legacy.GetManifestAsync()).Files;
+        var originalBytes = original.ToDictionary(x => x.RelativePath, x => File.ReadAllBytes(Path.Combine(root, x.RelativePath)));
+        Assert.False(ParquetMarketDatasetStore.IsJournalRoot(await File.ReadAllBytesAsync(Head)));
+        var writer = Store();
+        for (var n = 1; n <= 8; n++) await writer.WriteBatchAsync(Records(n));
+        Assert.True(ParquetMarketDatasetStore.IsJournalRoot(await File.ReadAllBytesAsync(Head)));
+        Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<DatasetManifest>(File.ReadAllBytes(Head), Json));
+        Assert.True(new FileInfo(Head).Length < 1500);
+        var read = Store(false); // Existing journal always auto-detected, even if opt-in was removed.
+        Assert.Equal(18, (await read.GetManifestAsync()).Files.Count);
+        Assert.True((await read.VerifyAsync()).IsValid);
+        Assert.Null(await read.GetBoundForexCoverageAsync());
+        var records = await read.ReadAsync(new());
+        var stream = new List<MarketDatasetRecord>();
+        await foreach (var batch in read.ReadBatchesAsync(new(), 3)) stream.AddRange(batch);
+        Assert.Equal(JsonSerializer.Serialize(records.OrderBy(x => x.EventId)), JsonSerializer.Serialize(stream.OrderBy(x => x.EventId)));
+        Assert.All(original, entry => Assert.Equal(originalBytes[entry.RelativePath], File.ReadAllBytes(Path.Combine(root, entry.RelativePath))));
+        var before = File.ReadAllBytes(Head);
+        Assert.Equal(2, (await read.WriteBatchAsync(Records(0))).FilesSkipped);
+        Assert.Equal(before, File.ReadAllBytes(Head));
+        // Public objects cannot mutate the writer's private index/cache.
+        (await writer.GetManifestAsync()).Files.Clear();
+        await writer.WriteBatchAsync(Records(9));
+        Assert.Equal(20, (await writer.VerifyAsync()).RowCount);
+    }
+
+    [Theory]
+    [InlineData("ParquetPublished", false)]
+    [InlineData("ParquetPublished", true)]
+    [InlineData("JournalDeltaPublished", false)]
+    [InlineData("JournalDeltaPublished", true)]
+    [InlineData("JournalCheckpointPublished", false)]
+    [InlineData("JournalCheckpointPublished", true)]
+    [InlineData("ManifestPublished", false)]
+    [InlineData("ManifestPublished", true)]
+    public async Task PublicationFailureRetryExposesWholeBatchExactlyOnce(string boundary, bool restart)
+    {
+        var writer = Store(interval: boundary == "JournalCheckpointPublished" ? 1 : 3);
+        await writer.WriteBatchAsync(Records(0));
+        var before = await File.ReadAllBytesAsync(Head);
+        writer.PublicationHook = phase => { if (phase == boundary) throw new IOException("Injected interruption"); };
+        await Assert.ThrowsAsync<IOException>(() => writer.WriteBatchAsync(Records(1)));
+        var expectedCount = boundary == "ManifestPublished" ? 4 : 2;
+        Assert.Equal(expectedCount, (await Store(false).VerifyAsync()).RowCount);
+        if (boundary != "ManifestPublished") Assert.Equal(before, File.ReadAllBytes(Head));
+        writer.PublicationHook = null;
+        if (restart) writer = Store(false);
+        await writer.WriteBatchAsync(Records(1));
+        await writer.WriteBatchAsync(Records(1));
+        Assert.Equal(4, (await writer.VerifyAsync()).RowCount);
+        Assert.Equal(4, (await writer.ReadAsync(new())).Count);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task FirstBatchOrphanRecoversWithoutOriginalWriter(bool journal)
+    {
+        var writer = Store(journal);
+        writer.PublicationHook = phase => { if (phase == "ParquetPublished") throw new IOException("Interrupted"); };
+        await Assert.ThrowsAsync<IOException>(() => writer.WriteBatchAsync(Records(0)));
+        Assert.False(File.Exists(Head));
+        writer = Store(journal);
+        await writer.WriteBatchAsync(Records(0));
+        Assert.Equal(2, (await writer.VerifyAsync()).RowCount);
+    }
+
+    [Fact]
+    public async Task CancellationBeforeHeadLeavesPreviousGenerationAndRetryRecovers()
+    {
+        var writer = Store(); await writer.WriteBatchAsync(Records(0));
+        var before = File.ReadAllBytes(Head);
+        using var cts = new CancellationTokenSource();
+        writer.PublicationHook = phase => { if (phase == "JournalDeltaPublished") cts.Cancel(); };
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => writer.WriteBatchAsync(Records(1), cts.Token));
+        Assert.Equal(before, File.ReadAllBytes(Head));
+        writer.PublicationHook = null;
+        await writer.WriteBatchAsync(Records(1));
+        Assert.Equal(4, (await writer.VerifyAsync()).RowCount);
+    }
+
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(7)]
+    public async Task IndependentWritersDoNotLoseUpdatesAndCapturePinsOneWholeGeneration(int checkpointInterval)
+    {
+        await Store().WriteBatchAsync(Records(0));
+        var appends = Enumerable.Range(1, 12).Select(n => Store(interval: checkpointInterval).WriteBatchAsync(Records(n))).ToArray();
+        var captures = new List<byte[]>();
+        while (appends.Any(x => !x.IsCompleted))
+        {
+            captures.Add(await ParquetMarketDatasetStore.CaptureManifestAsync(root));
+            await Task.Delay(1);
+        }
+        await Task.WhenAll(appends);
+        foreach (var capture in captures)
+        {
+            var manifest = JsonSerializer.Deserialize<DatasetManifest>(capture, Json)!;
+            Assert.Equal(0, manifest.Files.Count % 2);
+            Assert.Equal(manifest.Files.Count, manifest.Files.Select(x => x.RelativePath).Distinct().Count());
+            Assert.All(manifest.Files, x => Assert.Equal(x.ContentSha256, Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(root, x.RelativePath))))));
+        }
+        Assert.Equal(26, (await Store().VerifyAsync()).RowCount);
+    }
+
+    [Theory]
+    [InlineData("head")]
+    [InlineData("checkpoint")]
+    [InlineData("delta")]
+    [InlineData("missing")]
+    [InlineData("escape")]
+    [InlineData("depth")]
+    public async Task InvalidMetadataFailsVerificationAndCapture(string fault)
+    {
+        var writer = Store(interval: 20);
+        await writer.WriteBatchAsync(Records(0)); await writer.WriteBatchAsync(Records(1));
+        var node = JsonNode.Parse(File.ReadAllText(Head))!;
+        var state = node["state"]!;
+        if (fault == "head") node["sha256"] = new string('0', 64);
+        if (fault is "checkpoint" or "delta" or "missing")
+        {
+            var path = Path.Combine(root, state[fault == "checkpoint" ? "checkpoint" : "tail"]!["path"]!.GetValue<string>());
+            if (fault == "missing") File.Delete(path); else File.AppendAllText(path, " ");
+        }
+        if (fault is "escape" or "depth")
+        {
+            if (fault == "escape") state["tail"]!["path"] = "../outside.json";
+            else state["depth"] = 2;
+            node["sha256"] = Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(state, Json)));
+        }
+        File.WriteAllText(Head, node.ToJsonString(Json));
+        Assert.False((await writer.VerifyAsync()).IsValid); // Warm writer must not hide corrupt public reads.
+        await Assert.ThrowsAnyAsync<Exception>(() => ParquetMarketDatasetStore.CaptureManifestAsync(root));
+        await Assert.ThrowsAnyAsync<Exception>(() => Store().WriteBatchAsync(Records(2)));
+    }
+
+    [Fact]
+    public async Task MissingJournalHeadCannotBeReportedAsValidEmptyDataset()
+    {
+        await Store().WriteBatchAsync(Records(0));
+        File.Delete(Head);
+        Assert.False((await Store().VerifyAsync()).IsValid);
+        await Assert.ThrowsAsync<InvalidDataException>(() => Store().GetManifestAsync());
+        await Assert.ThrowsAsync<InvalidDataException>(() => Store().WriteBatchAsync(Records(1)));
+        Assert.False(File.Exists(Head));
+    }
+
+    [Fact]
+    public async Task CheckpointRevalidatesCachedMetadataAndRetryChecksCommittedParquet()
+    {
+        var writer = Store(interval: 1); await writer.WriteBatchAsync(Records(0));
+        var node = JsonNode.Parse(File.ReadAllText(Head))!;
+        var checkpointPath = Path.Combine(root, node["state"]!["checkpoint"]!["path"]!.GetValue<string>());
+        var original = File.ReadAllBytes(checkpointPath);
+        File.AppendAllText(checkpointPath, " ");
+        await Assert.ThrowsAsync<InvalidDataException>(() => writer.WriteBatchAsync(Records(1)));
+        File.WriteAllBytes(checkpointPath, original);
+        var entry = (await writer.GetManifestAsync()).Files[0];
+        File.AppendAllText(Path.Combine(root, entry.RelativePath), "corrupt");
+        await Assert.ThrowsAsync<InvalidDataException>(() => writer.WriteBatchAsync(Records(0)));
+    }
+
+    [Fact]
+    public async Task ConversionRejectsCorruptLegacyHashAndDerivedDataset()
+    {
+        await Store(false).WriteBatchAsync(Records(0));
+        File.AppendAllText(Head, " ");
+        await Assert.ThrowsAsync<InvalidDataException>(() => Store().WriteBatchAsync(Records(1)));
+        var manifest = JsonSerializer.Deserialize<DatasetManifest>(File.ReadAllBytes(Head), Json)!;
+        manifest.ForexDerivationVersion = "synthetic-bound-derivation";
+        var raw = JsonSerializer.SerializeToUtf8Bytes(manifest, Json);
+        File.WriteAllBytes(Head, raw);
+        File.WriteAllText(Path.Combine(root, "_manifest.sha256"), Convert.ToHexString(SHA256.HashData(raw)));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => Store().WriteBatchAsync(Records(1)));
+        Assert.Equal(raw, File.ReadAllBytes(Head));
+    }
+
+    [Fact]
+    public async Task EmptyLegacyManifestUsesConfiguredSchemaOnFirstJournalAppend()
+    {
+        Directory.CreateDirectory(root);
+        var empty = JsonSerializer.SerializeToUtf8Bytes(new DatasetManifest { SchemaVersion = "old-empty-schema" }, Json);
+        File.WriteAllBytes(Head, empty);
+        File.WriteAllText(Path.Combine(root, "_manifest.sha256"), Convert.ToHexString(SHA256.HashData(empty)));
+        await Store().WriteBatchAsync(Records(0));
+        Assert.True((await Store().VerifyAsync()).IsValid);
+    }
+
+    [Fact]
+    public async Task JournalSnapshotExportsLegacyFormatAndStaysStableAfterCheckpoints()
+    {
+        var writer = Store(); await writer.WriteBatchAsync(Records(0)); await writer.WriteBatchAsync(Records(1));
+        var output = root + "-snapshot";
+        try
+        {
+            await ForexDatasetSnapshot.ExportAsync(root, output, "EURUSD", UtcNow, UtcNow.AddMinutes(1));
+            var snapshot = Store(false, path: output);
+            var before = await snapshot.VerifyAsync();
+            Assert.True(before.IsValid); Assert.Equal(2, before.RowCount);
+            Assert.False(ParquetMarketDatasetStore.IsJournalRoot(File.ReadAllBytes(Path.Combine(output, "_manifest.json"))));
+            for (var n = 2; n < 8; n++) await writer.WriteBatchAsync(Records(n));
+            Assert.Equal(before.ManifestSha256, (await snapshot.VerifyAsync()).ManifestSha256);
+            Assert.Equal(2, (await snapshot.ReadAsync(new())).Count);
+        }
+        finally { if (Directory.Exists(output)) Directory.Delete(output, true); }
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task JournalAndLegacyHaveIdenticalForexReplaySignalsFillsAndExits(bool samePartitions)
+    {
+        using var legacy = new ForexResearchFixture();
+        using var journal = new ForexResearchFixture();
+        journal.Dataset = new(Options.Create(new DatasetStorageSettings { RootPath = journal.DatasetPath,
+            UseManifestJournal = true, ManifestJournalCheckpointBatches = 3 }), journal,
+            NullLogger<ParquetMarketDatasetStore>.Instance);
+        if (samePartitions)
+            foreach (var group in ForexResearchFixture.Records().Chunk(32)) await legacy.Dataset.WriteBatchAsync(group);
+        else await legacy.Dataset.WriteBatchAsync(ForexResearchFixture.Records());
+        // Different partitioning, delta chains and checkpoints must not change replay decisions.
+        foreach (var group in ForexResearchFixture.Records().Chunk(32)) await journal.Dataset.WriteBatchAsync(group);
+        var request = new ReplayStartRequest("EURUSD", ForexResearchFixture.Start, ForexResearchFixture.Start.AddSeconds(192))
+            { StrategyId = "patterns" };
+        var first = await legacy.Replay().RunForexResearchAsync(request);
+        var second = await journal.Replay().RunForexResearchAsync(request);
+        Assert.True(first.ClosedTradeCount > 0);
+        if (samePartitions)
+        {
+            Assert.Equal(first.InputSha256, second.InputSha256);
+            Assert.Equal(first.OutputSha256, second.OutputSha256);
+        }
+        else
+        {
+            // Provenance binds the manifest/file partitioning as well as canonical events.
+            Assert.NotEqual(first.InputSha256, second.InputSha256);
+            Assert.Equal(first.RequestSha256, second.RequestSha256);
+        }
+        Assert.Equal(JsonSerializer.Serialize(first.Trades), JsonSerializer.Serialize(second.Trades));
+    }
+
+    [Fact]
+    public async Task FailedConversionPreservesLegacyAndOldGenerationsSurviveCheckpoint()
+    {
+        await Store(false).WriteBatchAsync(Records(0));
+        var old = File.ReadAllBytes(Head);
+        var writer = Store(interval: 1);
+        writer.PublicationHook = phase => { if (phase == "JournalCheckpointPublished") throw new IOException("Interrupted conversion"); };
+        await Assert.ThrowsAsync<IOException>(() => writer.WriteBatchAsync(Records(1)));
+        Assert.Equal(old, File.ReadAllBytes(Head));
+        Assert.True((await Store(false).VerifyAsync()).IsValid);
+        writer.PublicationHook = null;
+        await writer.WriteBatchAsync(Records(1));
+        var pinned = File.ReadAllBytes(Head);
+        await writer.WriteBatchAsync(Records(2));
+        var current = File.ReadAllBytes(Head);
+        // Emulates a reader that pinned an old head before the new checkpoint was published.
+        File.WriteAllBytes(Head, pinned);
+        Assert.Equal(4, (await Store(false).VerifyAsync()).RowCount);
+        File.WriteAllBytes(Head, current);
+        Assert.Equal(6, (await Store(false).VerifyAsync()).RowCount);
+    }
+
+    [Fact]
+    public async Task OrphanWithDifferentCanonicalContentCannotBeAdopted()
+    {
+        var writer = Store();
+        writer.PublicationHook = phase => { if (phase == "ParquetPublished") throw new IOException("Interrupted"); };
+        await Assert.ThrowsAsync<IOException>(() => writer.WriteBatchAsync(Records(0)));
+        var orphan = Directory.GetFiles(root, "*.parquet", SearchOption.AllDirectories).Single();
+        var other = Path.Combine(root, "other");
+        var otherWriter = Store(path: other);
+        await otherWriter.WriteBatchAsync(Records(5));
+        var file = (await otherWriter.GetManifestAsync()).Files.Single(x => x.InstrumentId == "EURUSD");
+        File.Copy(Path.Combine(other, file.RelativePath), orphan, true);
+        writer.PublicationHook = null;
+        await Assert.ThrowsAsync<InvalidDataException>(() => writer.WriteBatchAsync(Records(0)));
+        Assert.False(File.Exists(Head));
+    }
+
+    public void Dispose()
+    {
+        if (!Path.GetFullPath(root).StartsWith(Path.GetFullPath(Path.GetTempPath()), StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Test root escaped temporary directory.");
+        if (Directory.Exists(root)) Directory.Delete(root, true);
+    }
+}

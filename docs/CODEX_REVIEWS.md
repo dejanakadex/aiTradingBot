@@ -32,6 +32,10 @@ services with temporary SQLite/Parquet fixtures, fake brokers and synthetic adap
 callbacks. CI continues to run the full suite; the wrapper's failure handling has
 separate tests: `python -m unittest discover -s scripts/tests -p test_review_checks.py`.
 
+The Strategy selection includes `ParquetManifestJournalTests`: interrupted batch
+publication/retry, concurrent capture, metadata integrity and stock/FX replay
+compatibility. See [manifest format and deployment limits](MANIFEST_JOURNAL.md).
+
 ## Existing real-data workflow (separate from the runner)
 
 Read `docs/N5_DATASET_READINESS.md` and the current reserved split JSON before

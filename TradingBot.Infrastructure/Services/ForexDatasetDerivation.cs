@@ -144,6 +144,8 @@ public static class ForexDatasetDerivation
         var manifestPath = Path.Combine(root, "_manifest.json");
         if (!File.Exists(manifestPath)) return null;
         var raw = await File.ReadAllBytesAsync(manifestPath, token);
+        if (ParquetMarketDatasetStore.IsJournalRoot(raw))
+            raw = await ParquetMarketDatasetStore.CaptureManifestAsync(root, token);
         var manifest = JsonSerializer.Deserialize<DatasetManifest>(raw, Json) ?? throw new InvalidDataException("Manifest is null.");
         var proofPath = Path.Combine(root, "derivation.json");
         if (manifest.ForexDerivationVersion == null && manifest.RequiredForexCoverageSha256 == null && manifest.ForexDerivationProofSha256 == null && !File.Exists(proofPath)) return null;

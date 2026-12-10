@@ -139,13 +139,18 @@ namespace TradingBot.Tests
             }
         }
 
-        [Fact]
-        public async Task CanonicalFeaturesAreIdenticalBeforeAndAfterBackfillParquetRoundTrip()
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task CanonicalFeaturesAreIdenticalBeforeAndAfterBackfillParquetRoundTrip(bool journal)
         {
             var root = CreateTemporaryRoot();
             try
             {
                 var store = CreateStore(root);
+                if (journal) store = new ParquetMarketDatasetStore(
+                    Options.Create(new DatasetStorageSettings { RootPath = root, UseManifestJournal = true }),
+                    new FixedClock(NowUtc), NullLogger<ParquetMarketDatasetStore>.Instance);
                 var records = Enumerable.Range(0, 8)
                     .Select(index => BarRecord(index))
                     .Reverse()

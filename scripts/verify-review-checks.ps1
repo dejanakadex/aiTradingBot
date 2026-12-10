@@ -12,7 +12,7 @@ New-Item -ItemType Directory -Path $runRoot -Force | Out-Null
 
 # Existing tests only. No Web host, broker, operational DB or dataset input.
 $strategy = @(
-    'ParquetMarketDatasetStoreTests', 'CanonicalMarketDataTests', 'MarketSnapshotServiceTests',
+    'ParquetMarketDatasetStoreTests', 'ParquetManifestJournalTests', 'CanonicalMarketDataTests', 'MarketSnapshotServiceTests',
     'FeatureEngineTests', 'ForexFeatureTests', 'ForexClockSkewTests', 'ForexDatasetSnapshotTests',
     'ForexDatasetReviewTests', 'ForexDatasetDerivationTests', 'ForexCollectionStreamAuditTests',
     'ForexReplayCoverageTests', 'ForexStreamingReplayTests', 'ForexResearchTests',
