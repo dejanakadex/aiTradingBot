@@ -1,6 +1,6 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
-**Aktualno 9.12. navečer:** kolektor ponovno radi od 17:25, a Windows recovery zadatak je instaliran i periodične provjere prolaze. Novi v6 rezerviran je unaprijed za trening 14./15.12., validaciju 16.12. i holdout 17.12. V5 ostaje neuspjeli plan zbog izostanka drugog dana; raniji prihvat 8.12. je sačuvan. N3/N5/FX-12 ostaju otvoreni.
+**Aktualno 10.12. ujutro:** kolektor PID 16096 ostao je aktivan cijelu noć; 650 recovery provjera bez duplikata ili restarta procesa. Feed Healthy, noćni audit 89,66% zdravih 5s barova uz sačuvane TWS prekide. Pravila obnovljena do 11.12. u 09:16; noćna praznina nakon starog isteka nije popravljena retroaktivno. V6 ostaje 14.–17.12., N3/N5/FX-12 otvoreni.
 
 2.12.2026. **N5 je u tijeku.** Najnoviji nastavak i otvoreni problemi opisani su na kraju dokumenta. Implementirana je dodatna offline provjera i priprema istraživačkog skupa. Buduće reprezentativne sesije i završni uzorak još ne postoje; prolaz tehničkih testova nije završetak N5. Kolektor ostaje AnalysisOnly/read-only, bez naloga i model approvala. SPY i postojeći FX put ostaju sačuvani.
 
@@ -647,3 +647,27 @@ Strojne particije su **trening 14.12. 09:00 → 16.12. 09:00**, **validacija 16.
 **Prije 14.12. u 09:00 treba novo stvarno opažanje brokerskih pravila**, a zatim obnova prije svakog 24-satnog isteka, tako da pokrije sve dane. Današnje staro pravilo vrijedi samo do 9.12. u 22:12 i ne pokriva v6. Recovery zadatak ne obnavlja pravila. Svakog dana provjeriti TWS prijavu i prikupljanje; po završetku 17:00 prihvatiti cijeli fiksni prozor, bez naknadnog izbora povoljnih sati. Ako neki dan zakaže, čuva se neuspjeh umjesto tihe izmjene rezervacije.
 
 **5/5 novih skriptnih testova, 414/414 postojećih offline strategy/order testova**, build bez upozorenja i kratki stvarni audit prolaze. Stvarni Windows task radi, ali puna reboot/absent-process provjera još nije opažena. Nema naloga/modela, promjene odobrenja ili popravka starih podataka. [Dokaz](evidence/n5-recovery-2026-12-09.json). **N3, N5, FX-12 i stvarno paper izvršavanje ostaju otvoreni.**
+
+## Noćna provjera oporavka i pravila — 10.12.2026.
+
+**Kolektor PID 16096 nije prestao raditi.** Windows zadatak u rasponu 9.12. 22:10 → 10.12. 09:00 Zagreb zapisao je **650 provjera**, od toga 570 Healthy i 80 AwaitingFeed. Svaka je pronašla isti postojeći proces; nema novih startova ili duplikata. Zadnji rezultat zadatka je 0, a aktualni feed u 09:16 Healthy. Windows nije ponovno pokretan (zadnji boot 9.12. 01:23), pa **puni reboot/novi S4U proces još nije potvrđen**.
+
+Noćni TWS logout u **23:45** završava potvrđenim feedom u **00:23:20**. Kraći prekid zbog neispravne L1 reference u 06:06 oporavlja se u 06:06:54, a brokerski prekid 06:27 u 06:29:35. Ostale faze oko 22:31, 23:15 i 23:28 ostaju u **22 izvornika coverage faza**. Broj faza nije broj neovisnih incidenata. Zadatak nije ubijao proces dok je čekao TWS/reference.
+
+Postojeći audit cijelog raspona **22:10–09:00** daje **305.510 potpunih parova, 594 uporabljive quote minute, 6.831/7.619 zdravih finalnih 5s barova (89,66%) i 4.983 zagrijana framea**. Za 15s ima 2.333/2.539 finalnih barova i 2.028 zagrijanih frameova. Šest parova potisnuto je coverage pravilima; agregator odbija **64 stale quote događaja (32 para)**. Nema nepotpunih/duplih ili future događaja. Sirovi podaci ostaju sačuvani. Ovo je operativni noćni audit, ne prihvat dnevnog treninga.
+
+Snapshot ima **10.588 datoteka / 611.528 manifest redaka**, uz 611.020 događaja nakon filtriranja granica; svi odabrani hashovi odgovaraju izvorniku. Pregled završava u 09:00, na granici početka stare v5 validacije. Nisu korišteni validacijski/holdout ishodi, nema treninga ili promjene rezervacija.
+
+### Kašnjenja
+
+Logovi imaju 586 tick prozora i 561 storage prozor, bez processing/storage failures. Lokalni pipeline max je **63,36 ms**, monotoni red **1,27 s**, flush **5,26 s**, enqueue-to-durable **11,44 s**: **N3 i dalje ne prolazi**.
+
+Ukupno 64 događaja imaju prijavljenu dob pri primitku iznad dvije sekunde. U prozoru prijavljenom u 06:04 nalazi se 54 takva događaja; najstariji quote, s brokerskim vremenom 06:03:21, primljen je s dobi **4,9438 s**, uz **0,9765 ms lokalnog čekanja i 0,0163 ms pipelinea**. Kašnjenje te kotacije prethodi lokalnom redu; točan uzrok kod izvora/prijenosa nije dokazan. Ostali najstariji primjeri dosežu 2,00–2,43 s, uz manje od 0,2 ms lokalnog čekanja. Pragovi kvalitete nisu mijenjani.
+
+### Obnovljena pravila i nastavak
+
+Ponovno je pregledana [službena IBKR EUR tablica veličina](https://gdcdyn.interactivebrokers.com/en/trading/forexOrderSize.php), a read-only TWS contract/market-rule probe prošao je. [Novo opažanje](evidence/n5-rules-2026-12-10.json) dostupno je od **10.12. 09:16:43 Zagreb**, s valjanošću do **11.12. 09:16:42**. Zasebna konfiguracija `TestResults/n5-morning-20261210/research-v6-100.json` dodaje 15. opažanje; prethodnih 14 i svi drugi parametri ostaju nepromijenjeni.
+
+Stara pravila istekla su **9.12. 22:12:56**, pa pregled nalazi **303.331 noćni par bez tada valjanih pravila**. Današnje opažanje to ne popravlja retroaktivno. Prikupljanje radi neovisno o dopuštenju trgovanja, ali taj noćni skup nije time odobren za izvršni replay. Današnja pravila također ne pokrivaju budući v6: prije **14.12. 09:00** treba novo stvarno opažanje, zatim obnova prije isteka kroz rezervirane dane.
+
+Kolektor, trading način, approvali i rezervacije nisu mijenjani; sva četiri operativna brojila ostaju nula. Snapshot/audit/dataset review, hash provjera, task/guard provjera i read-only rules probe prolaze. Produkcijski kod nije mijenjan pa nije ponavljana regresija; [CI implementacije a39c2a0](https://github.com/dejanakadex/aiTradingBot/actions/runs/48351274128) uspješan je. [Strukturirani dokaz](evidence/n5-morning-2026-12-10.json) čuva rezultate i ograničenja. **N3, N5 i FX-12 ostaju otvoreni.**

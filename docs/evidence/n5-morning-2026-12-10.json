@@ -1,0 +1,467 @@
+{
+  "dateLocal": "2026-12-10",
+  "scope": "Overnight collector/recovery check and current rule renewal; no strategy outcome review",
+  "baseCommit": "a39c2a04f621db3c070370064196c8433049237b",
+  "planPath": "docs/evidence/n5-reserved-splits-v6-2026-12-09.json",
+  "reservationsUnchanged": true,
+  "auditEndsBeforeOldV5Validation": true,
+  "n5Complete": false,
+  "nightHealthy5sPercent": 89.657435358971,
+  "audit": {
+    "configSha256": "AE06FD8EB477039CAB74C951C38F1897000BE930DA6F7EA07D014AC98F0A244F",
+    "planSha256": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6",
+    "review": {
+      "version": "fx-collection-stream-audit-v1",
+      "canSendOrders": false,
+      "n5Complete": false,
+      "canUseAsExecutionDataset": false,
+      "fromUtc": "2026-12-09T21:10:00Z",
+      "toUtc": "2026-12-10T08:00:00Z",
+      "manifestSha256": "0AE5089631062BD31A4398D300D407E185C17A6420FFE83BA171699BB45FC47E",
+      "canonicalSha256": "13a3952e26a9745b3e3d0d2e9d068ed57757dad76cdd569013b84b3a7f325e4c",
+      "eventCount": 611020,
+      "duplicateEvents": 0,
+      "processedEvents": 611020,
+      "completeHealthyPairs": 305510,
+      "rejectedDiagnosticPairs": 0,
+      "rejectedDiagnosticEvents": 0,
+      "diagnosticExamples": [],
+      "diagnosticExamplesTruncated": false,
+      "coverageSuppressedPairs": 6,
+      "coverage": {
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "fromUtc": "2026-12-09T21:10:00Z",
+        "toUtc": "2026-12-10T08:00:00Z",
+        "source": "Read-only overnight operational check; ends at old v5 validation start, no strategy outcomes",
+        "interruptions": [
+          {
+            "startUtc": "2026-12-09T21:30:58.7527668Z",
+            "endUtc": "2026-12-09T21:31:02.022216Z",
+            "reason": "FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld. Bid age=6.938s, ask age=3.964s, type=1."
+          },
+          {
+            "startUtc": "2026-12-09T21:31:02.022216Z",
+            "endUtc": "2026-12-09T21:31:17.0466438Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-09T21:31:17.0466438Z",
+            "endUtc": "2026-12-09T21:31:17.7575618Z",
+            "reason": "FX consistency requires new reference data after disconnect."
+          },
+          {
+            "startUtc": "2026-12-09T21:31:17.7575618Z",
+            "endUtc": "2026-12-09T21:31:33.7807439Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-09T21:31:33.7807439Z",
+            "endUtc": "2026-12-09T21:31:40.5692716Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-09T21:59:59.7217838Z",
+            "endUtc": "2026-12-09T22:00:00Z",
+            "reason": "FX L1 field 1 invalid price -1."
+          },
+          {
+            "startUtc": "2026-12-09T22:15:00Z",
+            "endUtc": "2026-12-09T22:15:34.2096913Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-09T22:15:34.2096913Z",
+            "endUtc": "2026-12-09T22:16:25.4409187Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-09T22:27:02.7108662Z",
+            "endUtc": "2026-12-09T22:28:02.7896766Z",
+            "reason": "Tick heartbeat timeout."
+          },
+          {
+            "startUtc": "2026-12-09T22:28:02.7896766Z",
+            "endUtc": "2026-12-09T22:28:17.8121454Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-09T22:28:17.8121454Z",
+            "endUtc": "2026-12-09T22:29:17.9318422Z",
+            "reason": "Tick heartbeat timeout."
+          },
+          {
+            "startUtc": "2026-12-09T22:29:17.9318422Z",
+            "endUtc": "2026-12-09T22:29:32.9513114Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-09T22:29:32.9513114Z",
+            "endUtc": "2026-12-09T22:29:48.004962Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-09T22:45:00.6478781Z",
+            "endUtc": "2026-12-09T22:45:01.1463653Z",
+            "reason": "IBKR exception callback."
+          },
+          {
+            "startUtc": "2026-12-09T22:45:01.1463653Z",
+            "endUtc": "2026-12-09T23:23:14.0252289Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-09T23:23:14.0252289Z",
+            "endUtc": "2026-12-09T23:23:20.242638Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-10T05:06:34.4127235Z",
+            "endUtc": "2026-12-10T05:06:36.0336464Z",
+            "reason": "FX L1 field 1 invalid price -1."
+          },
+          {
+            "startUtc": "2026-12-10T05:06:36.0336464Z",
+            "endUtc": "2026-12-10T05:06:51.060362Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-10T05:06:51.060362Z",
+            "endUtc": "2026-12-10T05:06:54.1010635Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          },
+          {
+            "startUtc": "2026-12-10T05:27:42.0275113Z",
+            "endUtc": "2026-12-10T05:27:44.0779833Z",
+            "reason": "FX consistency requires new reference data after disconnect."
+          },
+          {
+            "startUtc": "2026-12-10T05:27:44.0779833Z",
+            "endUtc": "2026-12-10T05:29:32.0271143Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-10T05:29:32.0271143Z",
+            "endUtc": "2026-12-10T05:29:35.1764575Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          }
+        ]
+      },
+      "callbackSessions": 7,
+      "callbackSessionResets": 6,
+      "usableQuoteMinutes": 594,
+      "firstUsableReceivedUtc": "2026-12-09T21:10:00.53297Z",
+      "lastUsableReceivedUtc": "2026-12-10T07:59:59.8730121Z",
+      "excludedContentSha256": "DDF58AA87BDE00C81D29AA2CAF9527B3BD89D1E7EEA4EA008DB79A211D067A74",
+      "featureSha256": "9E35F0AA5BA2C6D4E475492490DE6E40C681B9868CB0D7CC8A25081EEC371FB1",
+      "intervals": [
+        {
+          "intervalSeconds": 5,
+          "expectedFinalWindows": 7619,
+          "windowsWithoutQuotes": 775,
+          "observedWindowsWithoutFinalBar": 13,
+          "missingBarsWithFutureQuotes": 0,
+          "missingBarsWithStaleQuotes": 6,
+          "finalBars": 6831,
+          "maximumConsecutiveFeatureBars": 512,
+          "framesWithAtLeast26Bars": 4983,
+          "priceFeatureReadyFrames": 4983,
+          "longestEmptyRun": 458
+        },
+        {
+          "intervalSeconds": 15,
+          "expectedFinalWindows": 2539,
+          "windowsWithoutQuotes": 194,
+          "observedWindowsWithoutFinalBar": 12,
+          "missingBarsWithFutureQuotes": 0,
+          "missingBarsWithStaleQuotes": 5,
+          "finalBars": 2333,
+          "maximumConsecutiveFeatureBars": 512,
+          "framesWithAtLeast26Bars": 2028,
+          "priceFeatureReadyFrames": 2028,
+          "longestEmptyRun": 152
+        }
+      ],
+      "diagnostics": {
+        "rejectedQuoteEvents": 64,
+        "lateQuotes": 0,
+        "incompleteQuotes": 0,
+        "futureQuoteEvents": 0,
+        "toleratedFutureQuoteEvents": 0,
+        "maximumFutureLeadMilliseconds": 0,
+        "staleQuoteEvents": 64,
+        "resetCount": 34,
+        "windows": {
+          "5": {
+            "completed": 6831,
+            "suppressed": 6
+          },
+          "15": {
+            "completed": 2333,
+            "suppressed": 5
+          }
+        }
+      },
+      "limitations": [
+        "Quality reconstruction only: no cleaned dataset, execution labels, strategy outcomes or approvals.",
+        "Known rejected diagnostic pairs are retained in source, counted, hashed and reset aggregate state. Healthy orphan/conflicting/malformed pairs still fail.",
+        "Coverage suppresses pairs through the inclusive interruption end; supplied intervals reset warmup, including trailing gaps.",
+        "No input page resets; memory bounded by input batch and at most seven days of bar/window summaries, not constant total memory.",
+        "Only session-open full windows available by cutoff are counted; no fabricated empty bars. Missing quotes do not prove broker loss.",
+        "Source may contain diagnostic rows and is not thereby approved for strict trade replay. The final holdout remains separate."
+      ]
+    }
+  },
+  "datasetReview": {
+    "configSha256": "AE06FD8EB477039CAB74C951C38F1897000BE930DA6F7EA07D014AC98F0A244F",
+    "planSha256": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6",
+    "review": {
+      "version": "fx-dataset-review-v1",
+      "canSendOrders": false,
+      "n5Complete": false,
+      "fromUtc": "2026-12-09T21:10:00Z",
+      "toUtc": "2026-12-10T08:00:00Z",
+      "manifestSha256": "0AE5089631062BD31A4398D300D407E185C17A6420FFE83BA171699BB45FC47E",
+      "canonicalSha256": "13a3952e26a9745b3e3d0d2e9d068ed57757dad76cdd569013b84b3a7f325e4c",
+      "eventCount": 611020,
+      "duplicateEvents": 0,
+      "days": [
+        {
+          "dayUtc": "2026-12-09T00:00:00Z",
+          "pairs": 48711,
+          "stalePairs": 4,
+          "rulesUnavailablePairs": 46532,
+          "gapsOverMaximum": 406,
+          "maximumGapSeconds": 2299.59476,
+          "spreadSumPips": 13625.1,
+          "maximumSpreadPips": 5.1,
+          "meanSpreadPips": 0.2797130011701669,
+          "spreadBuckets": [
+            46924,
+            945,
+            338,
+            502,
+            2
+          ],
+          "firstQuoteUtc": "2026-12-09T21:10:00.53297Z",
+          "lastQuoteUtc": "2026-12-09T23:59:59.8502518Z",
+          "observedMinutes": 116,
+          "meanObservedMinuteRangePips": 1.4125
+        },
+        {
+          "dayUtc": "2026-12-10T00:00:00Z",
+          "pairs": 256799,
+          "stalePairs": 28,
+          "rulesUnavailablePairs": 256799,
+          "gapsOverMaximum": 988,
+          "maximumGapSeconds": 113.1489463,
+          "spreadSumPips": 44590.6,
+          "maximumSpreadPips": 0.5,
+          "meanSpreadPips": 0.17364008426824093,
+          "spreadBuckets": [
+            256799,
+            0,
+            0,
+            0,
+            0
+          ],
+          "firstQuoteUtc": "2026-12-10T00:00:00.5279918Z",
+          "lastQuoteUtc": "2026-12-10T07:59:59.8730121Z",
+          "observedMinutes": 479,
+          "meanObservedMinuteRangePips": 1.2752609603340292
+        }
+      ],
+      "plan": {
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "strategyId": "eurusd-patterns",
+        "reservedUtc": "2026-12-09T16:28:54.620072Z",
+        "trainingFromUtc": "2026-12-14T08:00:00Z",
+        "validationFromUtc": "2026-12-16T08:00:00Z",
+        "holdoutFromUtc": "2026-12-17T08:00:00Z",
+        "holdoutToUtc": "2026-12-18T08:00:00Z",
+        "boundaryBufferSeconds": 120
+      },
+      "spreadBucketUpperBoundsPips": [
+        0.5,
+        1,
+        2,
+        5,
+        null
+      ],
+      "limitations": [
+        "Integrity and quote quality only; no labels, strategy returns, training or holdout prices read.",
+        "Observed minutes and quote-weighted spread are not continuous session coverage or feature-ready bars.",
+        "Minute high-low is an observed range proxy, not an unbiased volatility estimate.",
+        "Gaps include closed sessions and planned interruptions; they are not automatically broker data loss.",
+        "Rules availability counts check observation/expiry only, not all execution risk or account conditions.",
+        "Review does not certify N5: multiple representative sessions, rules, exclusions and untouched final data still require acceptance.",
+        "Plan label membership must be applied to actual completed labels in subsequent research; other CLI commands do not enforce this reservation."
+      ]
+    }
+  },
+  "latency": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-09T21:10:00+00:00",
+    "toUtc": "2026-12-10T08:00:00+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 586,
+    "events": 609570,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 64,
+    "worstWindowPipelineP99UpperMs": 0.28102436848064327,
+    "maxPipelineMs": 63.3603,
+    "worstWindowQueueP99UpperMs": 1265.4641,
+    "maxQueueMonotonicMs": 1265.4641,
+    "maxQualityReadMs": null,
+    "maxQualitySaveMs": null,
+    "storageWindows": 561,
+    "maxFlushMs": 5261.7123,
+    "maxEnqueueToDurableMs": 11435.8185,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": 2.8232477734328865,
+    "maxWorkingSetBytes": 1025175552,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": false,
+    "minimum60TickWindowsPresent": true,
+    "processIds": [
+      16096
+    ],
+    "remainingChecks": [
+      "Gap/drop/reconnect evidence from collection status and SQLite",
+      "Explain outliers and compare equivalent market/load sessions",
+      "Source timestamp resolution and Windows clock synchronization",
+      "Feature/signal parity and repeat after restart"
+    ]
+  },
+  "sourceAgeOutliers": [
+    {
+      "asOfUtc": "2026-12-09T21:58:13.5773675Z",
+      "overTwoSeconds": 2,
+      "maxReceiveMinusEventMs": 2145.5242,
+      "oldestQuoteEventUtc": "2026-12-09T21:57:30Z",
+      "oldestQuoteQueueMs": 0.0181,
+      "oldestQuotePipelineMs": 0.0622
+    },
+    {
+      "asOfUtc": "2026-12-09T23:33:37.1373859Z",
+      "overTwoSeconds": 2,
+      "maxReceiveMinusEventMs": 2430.8105,
+      "oldestQuoteEventUtc": "2026-12-09T23:33:29Z",
+      "oldestQuoteQueueMs": 0.0195,
+      "oldestQuotePipelineMs": 0.052
+    },
+    {
+      "asOfUtc": "2026-12-10T00:00:05.9438570Z",
+      "overTwoSeconds": 4,
+      "maxReceiveMinusEventMs": 2004.3799,
+      "oldestQuoteEventUtc": "2026-12-09T23:59:11Z",
+      "oldestQuoteQueueMs": 0.1932,
+      "oldestQuotePipelineMs": 0.0038
+    },
+    {
+      "asOfUtc": "2026-12-10T00:08:13.1175306Z",
+      "overTwoSeconds": 2,
+      "maxReceiveMinusEventMs": 2116.7199,
+      "oldestQuoteEventUtc": "2026-12-10T00:07:19Z",
+      "oldestQuoteQueueMs": 0.0194,
+      "oldestQuotePipelineMs": 0.0528
+    },
+    {
+      "asOfUtc": "2026-12-10T05:04:13.5352881Z",
+      "overTwoSeconds": 54,
+      "maxReceiveMinusEventMs": 4943.8102,
+      "oldestQuoteEventUtc": "2026-12-10T05:03:21Z",
+      "oldestQuoteQueueMs": 0.9765,
+      "oldestQuotePipelineMs": 0.0163
+    }
+  ],
+  "task": {
+    "State": "Ready",
+    "LastTaskResult": 0,
+    "LastRun": "2026-12-10T09:15:30.0000000+01:00",
+    "NextRun": "2026-12-10T09:16:29.0000000+01:00",
+    "LastBoot": "2026-12-09T01:23:18.5000000+01:00"
+  },
+  "recoveryObservations": {
+    "observations": 650,
+    "states": {
+      "Healthy": 570,
+      "AwaitingFeed": 80
+    },
+    "processResults": {
+      "Collector already running: 16096.": 650
+    }
+  },
+  "guards": {
+    "CapturedUtc": "2026-12-10T08:18:55.7776165Z",
+    "ProcessId": 16096,
+    "ReadOnly": true,
+    "Disabled": true,
+    "AnalysisOnly": true,
+    "LiveDisabled": true,
+    "FxPaperDisabled": true,
+    "AutomaticSignalsDisabled": true
+  },
+  "feedAtCheck": {
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "state": "Healthy",
+    "canUsePrices": true,
+    "reason": "Real-time L1 and tick bid/ask agree within the configured tolerance.",
+    "updatedUtc": "2026-12-10T08:16:06.333587Z",
+    "tickBid": "1.08497",
+    "tickAsk": "1.08498",
+    "referenceBid": "1.08498",
+    "referenceAsk": "1.08499",
+    "marketDataType": 1,
+    "consecutiveMatches": 5,
+    "acceptedPairs": 118653,
+    "withheldPairs": 5,
+    "lastIncidentUtc": "2026-12-10T05:27:44.076558Z",
+    "lastIncidentReason": "FX consistency requires new reference data after disconnect.",
+    "maximumDeviationBps": 5,
+    "referenceBidAgeSeconds": 0.0489627,
+    "referenceAskAgeSeconds": 0.4338445,
+    "referenceRefreshes": 785
+  },
+  "operationalCounts": {
+    "Trades": 0,
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "NumericalModelRecords": 0
+  },
+  "sourceCheck": {
+    "filesChecked": 10588,
+    "sourceHashParity": true,
+    "mismatches": 0
+  },
+  "rulesEvidence": "docs/evidence/n5-rules-2026-12-10.json",
+  "rulesValidUntilUtc": "2026-12-11T08:16:42.916366+00:00",
+  "priorRulesExpiredUtc": "2026-12-09T21:12:56.232777Z",
+  "rulesUnavailablePairsInNight": 303331,
+  "historicalRulesCount": 15,
+  "previousRulesAndOtherSettingsUnchanged": true,
+  "localArtifacts": "TestResults/n5-morning-20261210",
+  "checks": [
+    "Existing snapshot, stream audit and dataset review completed",
+    "Pinned-source manifest hashes match for 10588 files",
+    "Read-only TWS rules probe Passed; official EUR size table checked",
+    "650 scheduled observations preserved the same collector PID; last task result 0",
+    "No source code changes; regression not rerun. Implementation CI a39c2a0 passed: https://github.com/dejanakadex/aiTradingBot/actions/runs/48351274128"
+  ],
+  "limitations": [
+    "No reboot occurred; actual S4U absent-process start after Windows boot still unobserved",
+    "TWS login remains manual; outage 23:45 to 00:23:20 preserved",
+    "Rule renewal is not retroactive and does not cover v6 dates",
+    "Stored quotes do not establish executable liquidity or model approval",
+    "N3 timing thresholds still fail; no strategy labels, training, approvals or orders",
+    "Reserved validation/holdout outcomes not inspected or reused"
+  ]
+}
