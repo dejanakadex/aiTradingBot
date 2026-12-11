@@ -809,3 +809,28 @@ objašnjenje incidenata i hladni restart. Nova ispravka ostaje offline dok se
 postojeće mjerenje ne pregleda i ne napravi zasebna kontrolirana objava.
 [Strukturirani dokaz](evidence/n3-empty-label-queue-2026-12-11.json) veže query
 planove, VM limit, kod/binarne hashove, testove i nepromijenjen runtime.
+
+## Odobreno čišćenje diska — 11.12.2026.
+
+Na izričito korisnikovo odobrenje uklonjen je prethodno popisan paket: sedam starih
+operativnih DB kopija i 42 mape sintetičkih benchmark podataka, ukupno **21,524 GiB**.
+Nakon čišćenja slobodno je **30,77 GiB**. Starije kopije `20261210-223934/trading.db`,
+`pause-20261125/trading-backup.db`, `n4-20261123/pre-migration.db` i četiri `before-*.db`
+više nisu dostupne za povratak na ta točna povijesna stanja; prethodni dokazi o
+njihovu nastanku ostaju povijesni zapisi. Stare aplikacije/manifeste iz tih mapa
+nismo brisali. Sintetički podaci mogu se ponovno generirati postojećim benchmark
+alatom; izvještaji i oznake da nisu replay dataset sačuvani su.
+
+Zadržana je najnovija kompletna kopija
+`C:\PrivateGit\aiTradingBot\data\eurusd-collection\deployment-backups\20261211-105833`,
+s bazom od 14.418.550.784 bajta. Baza se otvara read-only; veličina i vrijeme izmjene
+ostaju isti. Nije ponovljen puni integrity/hash scan velike baze. Svih **39
+zaštićenih hashova** ostaje jednako, uključujući šest N5 rezervacija, 12 benchmark
+izvještaja i njihove oznake te runtime konfiguraciju, biblioteke i recovery skripte.
+Aktivna baza, stvarni Parquet podaci, N5 snapshoti, logovi, izvorni kod i Git ostaju
+sačuvani. PID **8360** i feed **Healthy** potvrđeni su bez restarta ili naloga.
+
+Pregled metapodataka i čišćenje oko **12:39–12:50 Zagreb** bilježiti kao operativnu
+aktivnost na istom disku pri tumačenju N3 mjerenja; ne izostavljati njegove outliere.
+[Dokaz čišćenja](evidence/disk-cleanup-2026-12-11.json) sadrži točan popis uklonjenih
+putanja, očuvane hashove i završnu provjeru. N3/N5/FX-12 ovime nisu zatvoreni.

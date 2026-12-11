@@ -1,0 +1,326 @@
+{
+  "Version": "approved-cleanup-v1",
+  "VerifiedUtc": "2026-12-11T11:49:46.7656915Z",
+  "Success": true,
+  "DeletedTargetCount": 49,
+  "DeletedBytes": 23111149159,
+  "FreeBytesAfter": 33040302080,
+  "ProtectedHashesVerified": 39,
+  "LatestBackup": "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\deployment-backups\\20261211-105833\\trading.db",
+  "LatestBackupBytes": 14418550784,
+  "LatestBackupLastWriteUtc": "2026-12-11T09:57:31.7366361Z",
+  "CollectorPid": 8360,
+  "FeedState": "Healthy",
+  "CanUsePrices": true,
+  "FeedUpdatedUtc": "2026-12-11T11:49:46.4343606Z",
+  "Recovery": {
+    "CheckedUtc": "2026-12-11T11:49:30.7314146Z",
+    "State": "Healthy",
+    "CanUsePrices": true,
+    "StartResult": "Collector already running: 8360.",
+    "FeedState": "Healthy",
+    "FeedUpdatedUtc": "2026-12-11T11:49:30.472369Z"
+  },
+  "DeletedTargets": [
+    {
+      "Path": "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\deployment-backups\\20261210-223934\\trading.db",
+      "Bytes": 14167080960,
+      "Directory": false
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\pause-20261125\\trading-backup.db",
+      "Bytes": 4045361152,
+      "Directory": false
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\n4-20261123\\pre-migration.db",
+      "Bytes": 1485586432,
+      "Directory": false
+    },
+    {
+      "Path": "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\before-clock-policy-20261119.db",
+      "Bytes": 547639296,
+      "Directory": false
+    },
+    {
+      "Path": "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\before-latency-index-20261119.db",
+      "Bytes": 561393664,
+      "Directory": false
+    },
+    {
+      "Path": "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\before-logging-20261026.db",
+      "Bytes": 500301824,
+      "Directory": false
+    },
+    {
+      "Path": "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\before-evidence-schema-repair.db",
+      "Bytes": 1216512,
+      "Directory": false
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\0436c0599b9644b88a2998043f6e4a72\\entries-1000",
+      "Bytes": 559935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\0436c0599b9644b88a2998043f6e4a72\\entries-25000",
+      "Bytes": 13039935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\0436c0599b9644b88a2998043f6e4a72\\entries-250000",
+      "Bytes": 130039935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\0436c0599b9644b88a2998043f6e4a72\\warmup",
+      "Bytes": 18631,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\40ddf2f98a5b489da9d109e77e0de8f0\\entries-1000",
+      "Bytes": 559935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\40ddf2f98a5b489da9d109e77e0de8f0\\entries-25000",
+      "Bytes": 13039935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\40ddf2f98a5b489da9d109e77e0de8f0\\entries-250000",
+      "Bytes": 130039935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\40ddf2f98a5b489da9d109e77e0de8f0\\warmup",
+      "Bytes": 18631,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\4c6022a71c3143699494546fa4dbfa69\\entries-1000",
+      "Bytes": 559935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\4c6022a71c3143699494546fa4dbfa69\\entries-25000",
+      "Bytes": 13039935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\4c6022a71c3143699494546fa4dbfa69\\entries-250000",
+      "Bytes": 130039935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\4c6022a71c3143699494546fa4dbfa69\\warmup",
+      "Bytes": 18631,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\6eb6cea816f54b72a8be064dfe271e3d\\entries-1000",
+      "Bytes": 1111634,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\6eb6cea816f54b72a8be064dfe271e3d\\entries-25000",
+      "Bytes": 26071634,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\6eb6cea816f54b72a8be064dfe271e3d\\entries-250000",
+      "Bytes": 260071634,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\6eb6cea816f54b72a8be064dfe271e3d\\warmup",
+      "Bytes": 53033,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\94109e8c409142d786ab56066d27d325\\entries-10",
+      "Bytes": 53033,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\94109e8c409142d786ab56066d27d325\\entries-20",
+      "Bytes": 63433,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\94109e8c409142d786ab56066d27d325\\warmup",
+      "Bytes": 53033,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\9b8696692e3e468e9e69332b852fe8e6\\entries-1000",
+      "Bytes": 559935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\9b8696692e3e468e9e69332b852fe8e6\\entries-25000",
+      "Bytes": 13039935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\9b8696692e3e468e9e69332b852fe8e6\\entries-250000",
+      "Bytes": 130039935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\9b8696692e3e468e9e69332b852fe8e6\\warmup",
+      "Bytes": 18631,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\a27c7e8284a2458ba99378e21683d897\\entries-1000",
+      "Bytes": 559935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\a27c7e8284a2458ba99378e21683d897\\entries-25000",
+      "Bytes": 13039935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\a27c7e8284a2458ba99378e21683d897\\entries-250000",
+      "Bytes": 130039935,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\a27c7e8284a2458ba99378e21683d897\\warmup",
+      "Bytes": 18631,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\c5b9f230b783453797556bfee566f517\\entries-1000",
+      "Bytes": 1111634,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\c5b9f230b783453797556bfee566f517\\entries-25000",
+      "Bytes": 26071634,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\c5b9f230b783453797556bfee566f517\\entries-250000",
+      "Bytes": 260071634,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\c5b9f230b783453797556bfee566f517\\warmup",
+      "Bytes": 53033,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\cafb2fd2d4ff4918ac974ee65c251e92\\entries-1000",
+      "Bytes": 1111634,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\cafb2fd2d4ff4918ac974ee65c251e92\\entries-25000",
+      "Bytes": 26071634,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\cafb2fd2d4ff4918ac974ee65c251e92\\entries-250000",
+      "Bytes": 260071634,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\cafb2fd2d4ff4918ac974ee65c251e92\\warmup",
+      "Bytes": 53033,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\cede0b16354d438caab65a4975c82523\\entries-250000",
+      "Bytes": 111054924,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\cede0b16354d438caab65a4975c82523\\warmup",
+      "Bytes": 6249,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\fcb55d17064e4dd6b0410af80d01cdd0\\entries-250000",
+      "Bytes": 111054924,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\fcb55d17064e4dd6b0410af80d01cdd0\\warmup",
+      "Bytes": 6249,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\fe3f499be4c64224afceac56b33fa248\\entries-10",
+      "Bytes": 25420,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\fe3f499be4c64224afceac56b33fa248\\entries-20",
+      "Bytes": 29820,
+      "Directory": true
+    },
+    {
+      "Path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\fe3f499be4c64224afceac56b33fa248\\warmup",
+      "Bytes": 6249,
+      "Directory": true
+    }
+  ],
+  "ProtectedFileHashes": {
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\0436c0599b9644b88a2998043f6e4a72\\NOT-A-REPLAY-DATASET.txt": "93DE63D3806CC1688B50E7426D3FFC40D23FF3386C1CF2B9D447269F7A35AA66",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\0436c0599b9644b88a2998043f6e4a72\\report.json": "85E0DA7607D8151C65B3D177918E07F6E22A74B2E5F3F53672E2ED05642B6E9B",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\40ddf2f98a5b489da9d109e77e0de8f0\\NOT-A-REPLAY-DATASET.txt": "93DE63D3806CC1688B50E7426D3FFC40D23FF3386C1CF2B9D447269F7A35AA66",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\40ddf2f98a5b489da9d109e77e0de8f0\\report.json": "EE028F7D6A7DFCD8A983C17E5B1576BED43CCCAA10EC9128D0F2185E769AD714",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\4c6022a71c3143699494546fa4dbfa69\\NOT-A-REPLAY-DATASET.txt": "93DE63D3806CC1688B50E7426D3FFC40D23FF3386C1CF2B9D447269F7A35AA66",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\4c6022a71c3143699494546fa4dbfa69\\report.json": "07E69A95EA82EBFD1E46CF8CE634996DDF087545BBCC3488572F2F980143F184",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\6eb6cea816f54b72a8be064dfe271e3d\\NOT-A-REPLAY-DATASET.txt": "93DE63D3806CC1688B50E7426D3FFC40D23FF3386C1CF2B9D447269F7A35AA66",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\6eb6cea816f54b72a8be064dfe271e3d\\report.json": "AB2354A28A41FD98DF6B35A250BF58B6D8E447558DD7CC638D7BDE7BA73638A4",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\94109e8c409142d786ab56066d27d325\\NOT-A-REPLAY-DATASET.txt": "93DE63D3806CC1688B50E7426D3FFC40D23FF3386C1CF2B9D447269F7A35AA66",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\94109e8c409142d786ab56066d27d325\\report.json": "8B22446955A6857E0FC4B074FD367A949D053F70CDC410ABBD5E1B5FDEAEDC9C",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\9b8696692e3e468e9e69332b852fe8e6\\NOT-A-REPLAY-DATASET.txt": "93DE63D3806CC1688B50E7426D3FFC40D23FF3386C1CF2B9D447269F7A35AA66",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\9b8696692e3e468e9e69332b852fe8e6\\report.json": "F22F0ADF1B55B521E2813B4A1112559CE03F3FEE821D3089B591481286C16C8E",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\a27c7e8284a2458ba99378e21683d897\\NOT-A-REPLAY-DATASET.txt": "93DE63D3806CC1688B50E7426D3FFC40D23FF3386C1CF2B9D447269F7A35AA66",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\a27c7e8284a2458ba99378e21683d897\\report.json": "6A47387CCA8F29E1BBC94305FF8CBFB5BD375BEF147287790F77EE67D292AB26",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\c5b9f230b783453797556bfee566f517\\NOT-A-REPLAY-DATASET.txt": "93DE63D3806CC1688B50E7426D3FFC40D23FF3386C1CF2B9D447269F7A35AA66",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\c5b9f230b783453797556bfee566f517\\report.json": "B894CD332CA687F1E5AD34D919132C209B688F1F3469254FDD721BDDE7B3CC35",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\cafb2fd2d4ff4918ac974ee65c251e92\\NOT-A-REPLAY-DATASET.txt": "93DE63D3806CC1688B50E7426D3FFC40D23FF3386C1CF2B9D447269F7A35AA66",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\cafb2fd2d4ff4918ac974ee65c251e92\\report.json": "B771F70E306FA088BC0C4790001465B35AECC9CA1AB4C0DF05CCA758B4F91D58",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\cede0b16354d438caab65a4975c82523\\NOT-A-REPLAY-DATASET.txt": "93DE63D3806CC1688B50E7426D3FFC40D23FF3386C1CF2B9D447269F7A35AA66",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\cede0b16354d438caab65a4975c82523\\report.json": "4856744E2F3065DAAB26A2B8A858300AC775CA7A6427EB62E09A6F01F4D9970E",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\fcb55d17064e4dd6b0410af80d01cdd0\\NOT-A-REPLAY-DATASET.txt": "93DE63D3806CC1688B50E7426D3FFC40D23FF3386C1CF2B9D447269F7A35AA66",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\fcb55d17064e4dd6b0410af80d01cdd0\\report.json": "7CD86620E5EF5EA90BA0D8402DA78D179B6DC22B521B3ACAB0B356B6C6665101",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\fe3f499be4c64224afceac56b33fa248\\NOT-A-REPLAY-DATASET.txt": "93DE63D3806CC1688B50E7426D3FFC40D23FF3386C1CF2B9D447269F7A35AA66",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\fe3f499be4c64224afceac56b33fa248\\report.json": "64909A8C5F22D40554B68F39E773BD0E8495EE48AB5C8CDBEA57C76AEABC155A",
+    "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\app\\TradingBot.Infrastructure.dll": "5AF6EE8ADD0EEBFD716A4EE0FC03004889F9B709C69F58CA9870EDFD3BE5F34D",
+    "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\app\\CSharpAPI.dll": "6CAA826F09F5C9860E1729FDAC95E7EAB4E58C9CE1F60DCDE09F4069C9BB8D3D",
+    "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\recovery\\watch-forex-collection.ps1": "7352EA4856040488513CA9C91BFBEBAE78F62E61D8C298C0331B738555E1E4F3",
+    "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\recovery\\start-forex-collection.ps1": "B38032BB47141ED29347C7D4EF8F137B7480FACA4BED9923E7993BEC84937E6A",
+    "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\app\\nlog.config": "CF348B48777C824317EE05820C32898EE2560D4F2D4A2C252EF4C6DECB76F4E0",
+    "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\collector.json": "FDBD53AF99BA27A34E31BF774077F958F86B2DD9BEA0786B9045571C0B454DDC",
+    "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\app\\appsettings.Development.json": "2F962AFB0C211AD8148ABE63029BB390C3E637C40D265B57C9E29E66FDA90651",
+    "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\app\\appsettings.ForexCollection.json": "5B2186B7C5F2BC300B4C651865CA58A5C87C1703D2F9A9D4BA54AF4A3EC4667D",
+    "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\app\\appsettings.json": "5383A4F11A16027E44D193B534F9237A181B7016455D4F77B385DE9BEFE963B2",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\docs\\evidence\\n5-reserved-splits-2026-11-23.json": "5A4CEFD00727F102DCF9EC2D8014A2089B714C2CC8FAC5F3DA1B4DCB9D1CCEA9",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\docs\\evidence\\n5-reserved-splits-v2-2026-11-25.json": "C9F25272147AA0CCD24D80B3AD484D7D3DEA426AFB6233519149B19C3D738EFB",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\docs\\evidence\\n5-reserved-splits-v3-2026-11-30.json": "A2534837EF271DD2E6AEAECB83CEEF5720C130669DE4224D149774E4323D7625",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\docs\\evidence\\n5-reserved-splits-v4-2026-12-03.json": "8EE03F742C541836A759A2529E2AF00D4DC0590D27179BE048401CB0CF3D15B5",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\docs\\evidence\\n5-reserved-splits-v5-2026-12-07.json": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+    "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\docs\\evidence\\n5-reserved-splits-v6-2026-12-09.json": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6"
+  },
+  "Notes": [
+    "Deleted only explicitly approved seven old DB copies and 42 synthetic benchmark directories.",
+    "All 39 protected hashes unchanged, including six N5 reservations, 12 benchmark reports and their markers, runtime DLL/config/launcher/watchdog.",
+    "Native Windows enumeration includes 260+ character synthetic file paths omitted from the original Python size estimate; same approved directories, no expanded scope.",
+    "Initial final-report summation failed after all deletions; this independent verification reconstructed the completed result.",
+    "Active DB/data, latest backup, N5 datasets, source/Git, logs and benchmark reports retained. No collector restart or N5/trading-mode change."
+  ],
+  "latestBackupReadOnlyOpen": {
+    "success": true,
+    "tableCount": 44,
+    "fullIntegrityCheckRun": false,
+    "restored": false
+  },
+  "fullIntegrityCheckLimitation": "Header/schema open and unchanged file metadata verified; no repeated 14.4 GB integrity/hash scan on active collector machine. Original backup SHA verified at creation."
+}
