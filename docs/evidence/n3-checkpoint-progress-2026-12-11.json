@@ -1,0 +1,244 @@
+{
+  "fromUtc": "2026-12-11T19:04:34.444948+00:00",
+  "toUtcExclusive": "2026-12-11T20:19:00+00:00",
+  "report": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-11T19:04:34.444948+00:00",
+    "toUtc": "2026-12-11T20:19:00+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 74,
+    "events": 82915,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 0,
+    "worstWindowPipelineP99UpperMs": 0.3091268053287076,
+    "maxPipelineMs": 11.1701,
+    "worstWindowQueueP99UpperMs": 30.1522,
+    "maxQueueMonotonicMs": 30.1522,
+    "maxQualityReadMs": null,
+    "maxQualitySaveMs": 10.8058,
+    "storageWindows": 71,
+    "maxFlushMs": 1822.6919,
+    "maxEnqueueToDurableMs": 6826.5913,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": 3.034625320170036,
+    "maxWorkingSetBytes": 616394752,
+    "maxSlowDatabaseMilliseconds": 207992.157,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": true,
+    "minimum60TickWindowsPresent": true,
+    "processIds": [
+      23000
+    ]
+  },
+  "active50to70SecondWindows": 73,
+  "outside50to70Seconds": [
+    72.8814307
+  ],
+  "storageViolations": [],
+  "coverage": [
+    [
+      "2026-12-11 19:04:31.7188947",
+      "2026-12-11 19:04:46.7383036",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      0
+    ],
+    [
+      "2026-12-11 19:04:46.7383036",
+      "2026-12-11 19:04:50.0346325",
+      "FX cross-feed verification warmup; unverified ticks withheld.",
+      0
+    ],
+    [
+      "2026-12-11 19:05:32.7251878",
+      "2026-12-11 19:05:32.7335602",
+      "Tick quality rejected: Future Event time is later than receive time tolerance.",
+      0
+    ],
+    [
+      "2026-12-11 19:05:32.7335602",
+      "2026-12-11 19:05:47.7487657",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      0
+    ],
+    [
+      "2026-12-11 19:05:47.7487657",
+      "2026-12-11 19:05:51.7827178",
+      "FX cross-feed verification warmup; unverified ticks withheld.",
+      0
+    ],
+    [
+      "2026-12-11 19:06:00.7354715",
+      "2026-12-11 19:06:00.7428214",
+      "Tick quality rejected: Future Event time is later than receive time tolerance.",
+      0
+    ],
+    [
+      "2026-12-11 19:06:00.7428214",
+      "2026-12-11 19:06:15.7484923",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      0
+    ],
+    [
+      "2026-12-11 19:06:15.7484923",
+      "2026-12-11 19:06:18.9493359",
+      "FX cross-feed verification warmup; unverified ticks withheld.",
+      0
+    ],
+    [
+      "2026-12-11 19:13:13.7171674",
+      "2026-12-11 19:13:13.7291342",
+      "Tick quality rejected: Future Event time is later than receive time tolerance.",
+      0
+    ],
+    [
+      "2026-12-11 19:13:13.7291342",
+      "2026-12-11 19:13:28.7443596",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      0
+    ],
+    [
+      "2026-12-11 19:13:28.7443596",
+      "2026-12-11 19:13:31.8296194",
+      "FX cross-feed verification warmup; unverified ticks withheld.",
+      0
+    ],
+    [
+      "2026-12-11 19:14:02.7483765",
+      "2026-12-11 19:14:02.7524443",
+      "Tick quality rejected: Future Event time is later than receive time tolerance.",
+      0
+    ],
+    [
+      "2026-12-11 19:14:02.7524443",
+      "2026-12-11 19:14:17.7606437",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      0
+    ],
+    [
+      "2026-12-11 19:14:17.7606437",
+      "2026-12-11 19:14:21.2111153",
+      "FX cross-feed verification warmup; unverified ticks withheld.",
+      0
+    ],
+    [
+      "2026-12-11 19:18:00.7426787",
+      "2026-12-11 19:18:00.7535802",
+      "Tick quality rejected: Future Event time is later than receive time tolerance.",
+      0
+    ],
+    [
+      "2026-12-11 19:18:00.7535802",
+      "2026-12-11 19:18:15.7604926",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      0
+    ],
+    [
+      "2026-12-11 19:18:15.7604926",
+      "2026-12-11 19:18:19.3126505",
+      "FX cross-feed verification warmup; unverified ticks withheld.",
+      0
+    ]
+  ],
+  "dropCount": 0,
+  "coverageReasons": {
+    "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.": 6,
+    "FX cross-feed verification warmup; unverified ticks withheld.": 6,
+    "Tick quality rejected: Future Event time is later than receive time tolerance.": 5
+  },
+  "lastTransitionZagreb": [
+    [
+      "2026-12-11 20:18:19.312",
+      "Healthy"
+    ]
+  ],
+  "startup": {
+    "tickWindows": 1,
+    "events": 717,
+    "maxPipelineMs": 87.8947,
+    "maxQueueMonotonicMs": 94.9242,
+    "maxFlushMs": 3686.3534,
+    "maxEnqueueToDurableMs": 8693.2358,
+    "failedProcessing": 0,
+    "storageFailures": 0,
+    "sourceAgeOverTwoSeconds": 0,
+    "processIds": [
+      23000
+    ],
+    "storageWindows": 1
+  },
+  "naturalCheckpointsObserved": 0,
+  "sameCheckpointAsDeployment": true,
+  "lastCommitAtCutoff": [
+    "2026-12-11 21:18:55.910",
+    1644
+  ],
+  "headObservedAfterCutoff": {
+    "checkpoint": {
+      "path": "_manifest-journal/0911EB8DB3C7B2CF1700359ACA4E75620FE437BFB1545488A1D2B813184CA37E.json",
+      "sha256": "0911EB8DB3C7B2CF1700359ACA4E75620FE437BFB1545488A1D2B813184CA37E"
+    },
+    "tail": {
+      "path": "_manifest-journal/9A62824D3077121BCFE267290EDDE036B71748ECCF3AA203E91050668C289F09.json",
+      "sha256": "9A62824D3077121BCFE267290EDDE036B71748ECCF3AA203E91050668C289F09"
+    },
+    "depth": 1657,
+    "updatedAtUtc": "2026-12-11T20:20:09.0287751Z"
+  },
+  "feed": {
+    "state": "Healthy",
+    "updatedUtc": "2026-12-11T20:20:09.0539842Z",
+    "canUsePrices": true
+  },
+  "tick": {
+    "lastHeartbeatUtc": "2026-12-11T20:20:09.0540754Z",
+    "lastEventTimeUtc": "2026-12-11T20:20:08Z",
+    "subscribed": true,
+    "brokerConnected": true
+  },
+  "dbCounts": {
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "Trades": 0,
+    "NumericalModelRecords": 0,
+    "NumericalModelDecisionRecords": 0
+  },
+  "sqlMaxMsByPhase": {
+    "Execute": 207992.157,
+    "Commit": 1955.4818,
+    "ReaderLifetime": 1732.2945,
+    "Begin": 1253.6715
+  },
+  "recovery": {
+    "CheckedUtc": "2026-12-11T20:19:30.2850688Z",
+    "State": "Healthy",
+    "CanUsePrices": true,
+    "StartResult": "Collector already running: 23000.",
+    "FeedState": "Healthy",
+    "FeedUpdatedUtc": "2026-12-11T20:19:30.3657992Z"
+  },
+  "n5Hashes": {
+    "n5-reserved-splits-2026-11-23.json": "5A4CEFD00727F102DCF9EC2D8014A2089B714C2CC8FAC5F3DA1B4DCB9D1CCEA9",
+    "n5-reserved-splits-v2-2026-11-25.json": "C9F25272147AA0CCD24D80B3AD484D7D3DEA426AFB6233519149B19C3D738EFB",
+    "n5-reserved-splits-v3-2026-11-30.json": "A2534837EF271DD2E6AEAECB83CEEF5720C130669DE4224D149774E4323D7625",
+    "n5-reserved-splits-v4-2026-12-03.json": "8EE03F742C541836A759A2529E2AF00D4DC0590D27179BE048401CB0CF3D15B5",
+    "n5-reserved-splits-v5-2026-12-07.json": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+    "n5-reserved-splits-v6-2026-12-09.json": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6"
+  },
+  "ntpSampleOffsetsMs": [
+    112.6673,
+    111.2488,
+    113.4472
+  ],
+  "notes": [
+    "All reports from predeclared boundary, including the backup removal at 20:14 local. Minute report boundaries can straddle the start. Six execution guards checked. No restart, forced checkpoint or cold startup during measurement."
+  ]
+}

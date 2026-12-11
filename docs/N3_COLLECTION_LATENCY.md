@@ -971,3 +971,13 @@ SQLite bilježi prekid od 20:00:12 do 20:02:36 i provjeru L1/tick suglasnosti do
 Redovno mjerenje počinje u **20:04:34 Zagreb** prema pravilu zabilježenom prije zaustavljanja. Svi izvještaji od tog trenutka ostaju u uzorku, uključujući prekide i rubne minute. Mjeri se najmanje 60 aktivnih minutnih prozora na istom PID-u i prvi prirodni checkpoint na 4.096 batcheva. Usporediti event 7302, ukupni flush i čekanje do zapisa s izvornim pragovima te pregledati greške, dropove, coverage i SQLite outliere. Početne brojke i hashovi nalaze se u [dokazu objave](evidence/n3-checkpoint-rollout-2026-12-11.json).
 
 U 20:14 Zagreb, tijekom N3 mjerenja, obrisana je starija kopija baze iz direktorija 20261211-105833 (13,43 GiB). Slobodni prostor nakon brisanja iznosio je 22,14 GiB. Najnovija kopija 20261211-200013 prošla je provjeru veličine i otvaranje sheme u read-only načinu. Kolektor je nastavio rad na PID-u 23000. Aktivnost čišćenja uključiti pri tumačenju tog mjernog prozora.
+
+### Kontrola u 21:19 Zagreb
+
+Cijeli redovni raspon od 20:04:34 do 21:19 uključuje čišćenje diska i svih 74 tick izvještaja s 82.915 događaja. Od njih su 73 aktivna prozora trajala 50–70 s, a jedan 72,88 s. Svih 71 storage izvještaja prolazi zadane pragove. Najviši minutni pipeline p99 iznosi 0,31 ms, maksimum 11,17 ms. Za monotoni red oba su pokazatelja 30,15 ms. Najdulji flush je 1,823 s, čekanje do zapisa 6,827 s. Zabilježeno je nula processing/storage grešaka i prijavljenih dropova.
+
+Uzorak uključuje prekid koji prelazi početnu granicu i pet novih odbijanja budućeg vremena kotacije. Zadnji oporavak je u 20:18:19. Do 21:19 SQLite i prijelazi stanja ne bilježe nove prekide. U naknadnoj provjeri u 21:20:09 tick pretplata i feed su aktivni i Healthy. Tri NTP uzorka prema time.windows.com daju +111 do +113 ms, u odnosu na ranijih približno +386 ms. Mjerenje prema jednom NTP izvoru ne utvrđuje uzrok svakog odbijanja.
+
+Posljednji zapis do granice izvještaja ima dubinu 1.644. Sljedeća provjera heada nalazi dubinu 1.657 i identičnu referencu checkpointa kao u kopiji prije restarta. Od pokretanja novog procesa nema zapisa o punom checkpointu ni o novoj fazi revalidacije. Prvi flush nakon restarta trajao je 3,686 s uz čekanje do zapisa 8,693 s. Taj zagrijani restart i raniji hladni zastoj ostaju u evidenciji.
+
+Zasebni spor SQL SELECT nad ResearchCandidateRecords, faza Execute, završio je u 20:06:12 i trajao 207,99 s, s početkom u startupu. Commit je dosegnuo 1,96 s. Podrijetlo SELECT-a treba dodatno identificirati jer log navodi tablicu i fazu, ali ne i pozivnu metodu. U ovoj kontroli svi hashovi N5 rezervacija odgovaraju prethodnoj objavi. [Izvještaj](evidence/n3-checkpoint-progress-2026-12-11.json).
