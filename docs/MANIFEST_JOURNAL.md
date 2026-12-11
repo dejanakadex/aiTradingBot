@@ -43,6 +43,28 @@ rehash it. This is corruption detection, not a signature against a hostile write
 Each commit logs file count, chain depth, checkpoint creation and the head hash;
 existing collection phase timings remain available for latency attribution.
 
+### Cold-load diagnostics (11 December, not deployed)
+
+Development adds `DatasetJournalLoad` (event 7301), emitted after a successful
+full load: inventory/depth/metadata byte counts and elapsed checkpoint read,
+delta reads, SHA-256, checkpoint JSON, delta JSON and path/index validation.
+It emits no prices, account data or credentials and does not add a per-delta log.
+The total includes small unclassified work; phase sums are not a global percentile.
+Failures still propagate rather than being logged as successful loads.
+
+An experimental bounded synchronous delta reader was not retained: the synthetic
+case looked faster but alternating old/new reads of pinned real metadata did not
+confirm the benefit. The final implementation keeps asynchronous file reads and
+the existing SHA-256/structural/path checks. No format, checkpoint interval,
+publication boundary, source timestamp or acceptance threshold changes.
+
+Synthetic long-chain measurements use the existing diagnostic's new
+`--mode journal-load --depth 1650` mode. Fresh store instances do not imply a cold
+OS/disk cache, and a faster warm-file experiment does not establish that the real
+25.29 s first flush after reboot is resolved. The collector retains its deployed
+binary until a separate controlled rollout; N3 remains open, including a real
+4096-batch checkpoint and representative restart/daytime observations.
+
 Old checkpoints/deltas and crash leftovers are **not automatically deleted**:
 readers may have pinned an older head. Disk usage therefore grows. Safe retention
 and explicit offline pruning are deferred. Do not manually delete journal files

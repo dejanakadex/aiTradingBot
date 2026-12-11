@@ -1,0 +1,794 @@
+{
+  "version": "n3-coldload-diagnostics-v1",
+  "recordedUtc": "2026-12-11T09:46:18.879555+00:00",
+  "parentCommit": "b7f314b27ef972fca0d73d8c41c87a073bae78ce",
+  "implemented": "Structured journal-load phase diagnostics; extended existing synthetic benchmark for deep chains; metadata-size integrity regressions. Original asynchronous read algorithm retained.",
+  "runtimeDeployed": false,
+  "runtimeEvidence": {
+    "observedUtc": "2026-12-11T09:45:29.0676374Z",
+    "recovery": {
+      "CheckedUtc": "2026-12-11T09:44:30.7235408Z",
+      "State": "Healthy",
+      "CanUsePrices": true,
+      "StartResult": "Collector already running: 10372.",
+      "FeedState": "Healthy",
+      "FeedUpdatedUtc": "2026-12-11T09:44:30.5920897Z"
+    },
+    "runtimeInfrastructureSha256": "09246B79510AF771CA09375B77F1287791A656FDF2C91839565B03CC145B2EA0",
+    "runtimeProfileSha256": "5B2186B7C5F2BC300B4C651865CA58A5C87C1703D2F9A9D4BA54AF4A3EC4667D",
+    "head": {
+      "format": "market-manifest-journal-v1",
+      "files": "Journal manifest: use a journal-aware reader or export a legacy snapshot.",
+      "state": {
+        "checkpoint": {
+          "path": "_manifest-journal/FDA60D3145B683BE8C4C55EEDC35C8E27936ACA43A48E44F7BFFB68A1BA006F2.json",
+          "sha256": "FDA60D3145B683BE8C4C55EEDC35C8E27936ACA43A48E44F7BFFB68A1BA006F2"
+        },
+        "tail": {
+          "path": "_manifest-journal/2FDBC7B6F613136542C5B5D06D11669C1F561FAD6B70F4B2D09BB974C9B5D35D.json",
+          "sha256": "2FDBC7B6F613136542C5B5D06D11669C1F561FAD6B70F4B2D09BB974C9B5D35D"
+        },
+        "depth": 2137,
+        "updatedAtUtc": "2026-12-11T09:45:28.2841853Z"
+      },
+      "sha256": "13C28978422CE09070A4B2D032B018BBCEB3AC0E77A9A0A28F7FB5561F02B4BD"
+    }
+  },
+  "sourceSha256": {
+    "TradingBot.Infrastructure/Services/ParquetMarketDatasetStore.Journal.cs": "FB8C20C841EEC19E6E2AE0D126054FF94E5D53EDD95F27B3C42C17CF35AF8BF9",
+    "TradingBot.Tests/ParquetManifestJournalTests.cs": "5DE34F064B4503165967C7B6CA40186117962D1AC38B56140602B511F6EB3C08",
+    "scripts/ManifestWriteBenchmark/Program.cs": "A7981347986BA7B31F2686D57854EE00F3035E669540354ADA210FDB6201FCEC",
+    "scripts/ManifestWriteBenchmark/JournalLoadBenchmark.cs": "5D7DCC58B6D40010CCB82809AE3186A7EB617978A168A4E0AC0697200D59C2F0",
+    ".github/workflows/ci.yml": "0D72AE5AC2C115821294F79D56334E09C6B87AE1CF755600B6762E83C8468561"
+  },
+  "diagnosticWorkload": {
+    "startedUtc": "2026-12-11T09:26:44.2165235Z",
+    "completedUtc": "2026-12-11T09:45:29.0676374Z",
+    "scope": "Build/tests/metadata copies/benchmarks share the collector machine. Keep this interval and its outliers separate from representative collector acceptance, retaining original data."
+  },
+  "metadataCopy": {
+    "startedUtc": "2026-12-11T09:35:13.153036+00:00",
+    "completedUtc": "2026-12-11T09:35:15.036436+00:00",
+    "headSha256": "BF359EE5153EC8D211AC883F296EE675DDEF26156B71DAB4C11F2B53AA916E06",
+    "depth": 2025,
+    "checkpoint": {
+      "path": "_manifest-journal/FDA60D3145B683BE8C4C55EEDC35C8E27936ACA43A48E44F7BFFB68A1BA006F2.json",
+      "sha256": "FDA60D3145B683BE8C4C55EEDC35C8E27936ACA43A48E44F7BFFB68A1BA006F2"
+    },
+    "metadataFiles": 2026,
+    "metadataBytes": 129538293,
+    "sourceModified": false,
+    "parquetCopied": false
+  },
+  "comparison": {
+    "metadata-baseline": {
+      "startedOrCompletedUtc": "2026-12-11T09:39:51.0295665Z",
+      "infrastructureSha256": "09246B79510AF771CA09375B77F1287791A656FDF2C91839565B03CC145B2EA0",
+      "headSha256": "BF359EE5153EC8D211AC883F296EE675DDEF26156B71DAB4C11F2B53AA916E06",
+      "records": [
+        {
+          "sample": 1,
+          "startedUtc": "2026-12-11T09:39:46.4434649Z",
+          "milliseconds": 1634.2952,
+          "files": 245027,
+          "inventoryHash": "44ACA86B4C28A269493BBEC1B5E862EA2C073E95FED57C5379055B89475A32D2",
+          "phases": null
+        },
+        {
+          "sample": 2,
+          "startedUtc": "2026-12-11T09:39:48.6279356Z",
+          "milliseconds": 983.324,
+          "files": 245027,
+          "inventoryHash": "44ACA86B4C28A269493BBEC1B5E862EA2C073E95FED57C5379055B89475A32D2",
+          "phases": null
+        },
+        {
+          "sample": 3,
+          "startedUtc": "2026-12-11T09:39:49.8984352Z",
+          "milliseconds": 937.3567,
+          "files": 245027,
+          "inventoryHash": "44ACA86B4C28A269493BBEC1B5E862EA2C073E95FED57C5379055B89475A32D2",
+          "phases": null
+        }
+      ],
+      "scope": "Read-only pinned journal metadata, fresh store cache; OS cache not purged. No Parquet, research outcomes, DB or broker.",
+      "canSendOrders": false,
+      "medianMilliseconds": 983.324
+    },
+    "metadata-candidate-a": {
+      "startedOrCompletedUtc": "2026-12-11T09:39:46.3152979Z",
+      "infrastructureSha256": "9838BEA0D571036E1E357396CD0B5D0BBB0D0267861DB6926AB33AF6662B65FC",
+      "headSha256": "BF359EE5153EC8D211AC883F296EE675DDEF26156B71DAB4C11F2B53AA916E06",
+      "records": [
+        {
+          "sample": 1,
+          "startedUtc": "2026-12-11T09:39:41.8688141Z",
+          "milliseconds": 1522.3809,
+          "files": 245027,
+          "inventoryHash": "44ACA86B4C28A269493BBEC1B5E862EA2C073E95FED57C5379055B89475A32D2",
+          "phases": {
+            "FileCount": 245027,
+            "JournalDepth": 2025,
+            "MetadataFiles": 2026,
+            "MetadataBytes": 129538293,
+            "TotalMs": 1473.1074,
+            "CheckpointReadMs": 40.024,
+            "DeltaReadMs": 337.85059999999925,
+            "HashMs": 69.88459999999995,
+            "CheckpointJsonMs": 700.3719,
+            "DeltaJsonMs": 20.72509999999994,
+            "IndexMs": 293.5506
+          }
+        },
+        {
+          "sample": 2,
+          "startedUtc": "2026-12-11T09:39:43.9380389Z",
+          "milliseconds": 1040.5337,
+          "files": 245027,
+          "inventoryHash": "44ACA86B4C28A269493BBEC1B5E862EA2C073E95FED57C5379055B89475A32D2",
+          "phases": {
+            "FileCount": 245027,
+            "JournalDepth": 2025,
+            "MetadataFiles": 2026,
+            "MetadataBytes": 129538293,
+            "TotalMs": 1039.4592,
+            "CheckpointReadMs": 45.6693,
+            "DeltaReadMs": 299.4153999999999,
+            "HashMs": 64.32190000000055,
+            "CheckpointJsonMs": 371.7711,
+            "DeltaJsonMs": 13.300799999999963,
+            "IndexMs": 239.717
+          }
+        },
+        {
+          "sample": 3,
+          "startedUtc": "2026-12-11T09:39:45.2412402Z",
+          "milliseconds": 909.2013,
+          "files": 245027,
+          "inventoryHash": "44ACA86B4C28A269493BBEC1B5E862EA2C073E95FED57C5379055B89475A32D2",
+          "phases": {
+            "FileCount": 245027,
+            "JournalDepth": 2025,
+            "MetadataFiles": 2026,
+            "MetadataBytes": 129538293,
+            "TotalMs": 908.7245,
+            "CheckpointReadMs": 41.2479,
+            "DeltaReadMs": 265.33670000000086,
+            "HashMs": 64.25620000000038,
+            "CheckpointJsonMs": 292.1164,
+            "DeltaJsonMs": 10.921899999999956,
+            "IndexMs": 229.735
+          }
+        }
+      ],
+      "scope": "Read-only pinned journal metadata, fresh store cache; OS cache not purged. No Parquet, research outcomes, DB or broker.",
+      "canSendOrders": false,
+      "medianMilliseconds": 1040.5337
+    },
+    "metadata-candidate-b": {
+      "startedOrCompletedUtc": "2026-12-11T09:39:55.9202979Z",
+      "infrastructureSha256": "9838BEA0D571036E1E357396CD0B5D0BBB0D0267861DB6926AB33AF6662B65FC",
+      "headSha256": "BF359EE5153EC8D211AC883F296EE675DDEF26156B71DAB4C11F2B53AA916E06",
+      "records": [
+        {
+          "sample": 1,
+          "startedUtc": "2026-12-11T09:39:51.431513Z",
+          "milliseconds": 1544.6604,
+          "files": 245027,
+          "inventoryHash": "44ACA86B4C28A269493BBEC1B5E862EA2C073E95FED57C5379055B89475A32D2",
+          "phases": {
+            "FileCount": 245027,
+            "JournalDepth": 2025,
+            "MetadataFiles": 2026,
+            "MetadataBytes": 129538293,
+            "TotalMs": 1496.0669,
+            "CheckpointReadMs": 41.8353,
+            "DeltaReadMs": 293.2873000000003,
+            "HashMs": 73.6650999999996,
+            "CheckpointJsonMs": 730.8251,
+            "DeltaJsonMs": 21.046599999999934,
+            "IndexMs": 326.20250000000004
+          }
+        },
+        {
+          "sample": 2,
+          "startedUtc": "2026-12-11T09:39:53.546044Z",
+          "milliseconds": 1009.7953,
+          "files": 245027,
+          "inventoryHash": "44ACA86B4C28A269493BBEC1B5E862EA2C073E95FED57C5379055B89475A32D2",
+          "phases": {
+            "FileCount": 245027,
+            "JournalDepth": 2025,
+            "MetadataFiles": 2026,
+            "MetadataBytes": 129538293,
+            "TotalMs": 1008.7847,
+            "CheckpointReadMs": 38.8646,
+            "DeltaReadMs": 303.04269999999974,
+            "HashMs": 70.23829999999828,
+            "CheckpointJsonMs": 349.9933,
+            "DeltaJsonMs": 14.391899999999977,
+            "IndexMs": 226.5024
+          }
+        },
+        {
+          "sample": 3,
+          "startedUtc": "2026-12-11T09:39:54.8115099Z",
+          "milliseconds": 941.4413,
+          "files": 245027,
+          "inventoryHash": "44ACA86B4C28A269493BBEC1B5E862EA2C073E95FED57C5379055B89475A32D2",
+          "phases": {
+            "FileCount": 245027,
+            "JournalDepth": 2025,
+            "MetadataFiles": 2026,
+            "MetadataBytes": 129538293,
+            "TotalMs": 940.9775,
+            "CheckpointReadMs": 40.9349,
+            "DeltaReadMs": 257.5593000000003,
+            "HashMs": 69.09009999999975,
+            "CheckpointJsonMs": 289.2273,
+            "DeltaJsonMs": 10.544399999999918,
+            "IndexMs": 269.5972
+          }
+        }
+      ],
+      "scope": "Read-only pinned journal metadata, fresh store cache; OS cache not purged. No Parquet, research outcomes, DB or broker.",
+      "canSendOrders": false,
+      "medianMilliseconds": 1009.7953
+    },
+    "metadata-final": {
+      "startedOrCompletedUtc": "2026-12-11T09:44:42.4259505Z",
+      "infrastructureSha256": "5AF6EE8ADD0EEBFD716A4EE0FC03004889F9B709C69F58CA9870EDFD3BE5F34D",
+      "headSha256": "BF359EE5153EC8D211AC883F296EE675DDEF26156B71DAB4C11F2B53AA916E06",
+      "records": [
+        {
+          "sample": 1,
+          "startedUtc": "2026-12-11T09:44:37.6162793Z",
+          "milliseconds": 1653.3768,
+          "files": 245027,
+          "inventoryHash": "44ACA86B4C28A269493BBEC1B5E862EA2C073E95FED57C5379055B89475A32D2",
+          "phases": {
+            "FileCount": 245027,
+            "JournalDepth": 2025,
+            "MetadataFiles": 2026,
+            "MetadataBytes": 129538293,
+            "TotalMs": 1601.7797,
+            "CheckpointReadMs": 39.1357,
+            "DeltaReadMs": 363.30660000000006,
+            "HashMs": 72.62270000000075,
+            "CheckpointJsonMs": 762.8988,
+            "DeltaJsonMs": 20.925900000000027,
+            "IndexMs": 332.014
+          }
+        },
+        {
+          "sample": 2,
+          "startedUtc": "2026-12-11T09:44:39.8513784Z",
+          "milliseconds": 1134.171,
+          "files": 245027,
+          "inventoryHash": "44ACA86B4C28A269493BBEC1B5E862EA2C073E95FED57C5379055B89475A32D2",
+          "phases": {
+            "FileCount": 245027,
+            "JournalDepth": 2025,
+            "MetadataFiles": 2026,
+            "MetadataBytes": 129538293,
+            "TotalMs": 1132.8548,
+            "CheckpointReadMs": 45.7403,
+            "DeltaReadMs": 356.7708000000005,
+            "HashMs": 70.69219999999783,
+            "CheckpointJsonMs": 383.4834,
+            "DeltaJsonMs": 12.128399999999903,
+            "IndexMs": 258.83570000000003
+          }
+        },
+        {
+          "sample": 3,
+          "startedUtc": "2026-12-11T09:44:41.2610218Z",
+          "milliseconds": 990.0534,
+          "files": 245027,
+          "inventoryHash": "44ACA86B4C28A269493BBEC1B5E862EA2C073E95FED57C5379055B89475A32D2",
+          "phases": {
+            "FileCount": 245027,
+            "JournalDepth": 2025,
+            "MetadataFiles": 2026,
+            "MetadataBytes": 129538293,
+            "TotalMs": 989.5306,
+            "CheckpointReadMs": 44.931,
+            "DeltaReadMs": 305.78640000000024,
+            "HashMs": 65.9041999999999,
+            "CheckpointJsonMs": 302.8251,
+            "DeltaJsonMs": 13.51729999999991,
+            "IndexMs": 251.4741
+          }
+        }
+      ],
+      "scope": "Read-only pinned journal metadata, fresh store cache; OS cache not purged. No Parquet, research outcomes, DB or broker.",
+      "canSendOrders": false,
+      "medianMilliseconds": 1134.171
+    }
+  },
+  "all12InventoryHashesEqual": true,
+  "inventoryHash": "44ACA86B4C28A269493BBEC1B5E862EA2C073E95FED57C5379055B89475A32D2",
+  "rejectedExperiment": {
+    "description": "Bounded synchronous reads for delta metadata <=64 KiB; reverted before final build/tests.",
+    "reason": "Synthetic warm-file improvement was not confirmed by alternating candidate/baseline/candidate reads of pinned actual metadata. No confirmed improvement in the real 25-second cold-OS/S4U startup case.",
+    "syntheticBaseline": {
+      "version": "manifest-journal-load-benchmark-v1",
+      "createdUtc": "2026-12-11T09:30:42.1286384Z",
+      "counts": [
+        250000
+      ],
+      "samples": 2,
+      "depth": 1650,
+      "infrastructureSha256": "5AF6EE8ADD0EEBFD716A4EE0FC03004889F9B709C69F58CA9870EDFD3BE5F34D",
+      "scope": "Synthetic linked metadata; production GetManifestAsync with new store per sample. No DB/broker/live dataset.",
+      "limitations": [
+        "Cold store cache, NOT cold OS/disk cache: metadata was just created and OS caches are not purged.",
+        "Runtime shares machine resources; this diagnostic interval is not collector acceptance.",
+        "Nonexistent seed Parquet files: output is not valid research input. No N3 or power-loss claim."
+      ],
+      "results": [
+        {
+          "inventoryEntries": 250000,
+          "chainDepth": 1650,
+          "sample": 1,
+          "startedUtc": "2026-12-11T09:30:38.7013578Z",
+          "milliseconds": 1646.476,
+          "allocatedBytes": 514253560,
+          "inventoryHash": "77F9C6CA966CBBC20898FD9AE27EC7EF0B720EC25F957EB0CD35BF609A9DEEED",
+          "metadataVerified": true,
+          "phases": {
+            "FileCount": 251650,
+            "JournalDepth": 1650,
+            "MetadataFiles": 1651,
+            "MetadataBytes": 111054294,
+            "TotalMs": 1643.1143,
+            "CheckpointReadMs": 52.5349,
+            "DeltaReadMs": 368.74789999999985,
+            "HashMs": 101.21529999999996,
+            "CheckpointJsonMs": 747.0628,
+            "DeltaJsonMs": 17.126700000000024,
+            "IndexMs": 346.6892
+          }
+        },
+        {
+          "inventoryEntries": 250000,
+          "chainDepth": 1650,
+          "sample": 2,
+          "startedUtc": "2026-12-11T09:30:40.5501723Z",
+          "milliseconds": 1329.3016,
+          "allocatedBytes": 520509136,
+          "inventoryHash": "77F9C6CA966CBBC20898FD9AE27EC7EF0B720EC25F957EB0CD35BF609A9DEEED",
+          "metadataVerified": true,
+          "phases": {
+            "FileCount": 251650,
+            "JournalDepth": 1650,
+            "MetadataFiles": 1651,
+            "MetadataBytes": 111054294,
+            "TotalMs": 1327.994,
+            "CheckpointReadMs": 44.1135,
+            "DeltaReadMs": 454.8186000000002,
+            "HashMs": 80.45219999999941,
+            "CheckpointJsonMs": 378.552,
+            "DeltaJsonMs": 14.97989999999999,
+            "IndexMs": 347.3809
+          }
+        }
+      ],
+      "canSendOrders": false
+    },
+    "syntheticRejectedCandidate": {
+      "version": "manifest-journal-load-benchmark-v1",
+      "createdUtc": "2026-12-11T09:32:53.0464019Z",
+      "counts": [
+        250000
+      ],
+      "samples": 2,
+      "depth": 1650,
+      "infrastructureSha256": "9838BEA0D571036E1E357396CD0B5D0BBB0D0267861DB6926AB33AF6662B65FC",
+      "scope": "Synthetic linked metadata; production GetManifestAsync with new store per sample. No DB/broker/live dataset.",
+      "limitations": [
+        "Cold store cache, NOT cold OS/disk cache: metadata was just created and OS caches are not purged.",
+        "Runtime shares machine resources; this diagnostic interval is not collector acceptance.",
+        "Nonexistent seed Parquet files: output is not valid research input. No N3 or power-loss claim."
+      ],
+      "results": [
+        {
+          "inventoryEntries": 250000,
+          "chainDepth": 1650,
+          "sample": 1,
+          "startedUtc": "2026-12-11T09:32:50.3457602Z",
+          "milliseconds": 1330.4941,
+          "allocatedBytes": 520668456,
+          "inventoryHash": "77F9C6CA966CBBC20898FD9AE27EC7EF0B720EC25F957EB0CD35BF609A9DEEED",
+          "metadataVerified": true,
+          "phases": {
+            "FileCount": 251650,
+            "JournalDepth": 1650,
+            "MetadataFiles": 1651,
+            "MetadataBytes": 111054294,
+            "TotalMs": 1329.4368,
+            "CheckpointReadMs": 38.3549,
+            "DeltaReadMs": 286.85949999999934,
+            "HashMs": 62.5208000000007,
+            "CheckpointJsonMs": 623.0029,
+            "DeltaJsonMs": 15.642600000000014,
+            "IndexMs": 296.7651
+          }
+        },
+        {
+          "inventoryEntries": 250000,
+          "chainDepth": 1650,
+          "sample": 2,
+          "startedUtc": "2026-12-11T09:32:51.8609911Z",
+          "milliseconds": 1009.2316,
+          "allocatedBytes": 519128096,
+          "inventoryHash": "77F9C6CA966CBBC20898FD9AE27EC7EF0B720EC25F957EB0CD35BF609A9DEEED",
+          "metadataVerified": true,
+          "phases": {
+            "FileCount": 251650,
+            "JournalDepth": 1650,
+            "MetadataFiles": 1651,
+            "MetadataBytes": 111054294,
+            "TotalMs": 1008.0021,
+            "CheckpointReadMs": 34.3083,
+            "DeltaReadMs": 277.9715000000001,
+            "HashMs": 64.94030000000099,
+            "CheckpointJsonMs": 370.5768,
+            "DeltaJsonMs": 10.479699999999951,
+            "IndexMs": 244.7049
+          }
+        }
+      ],
+      "canSendOrders": false
+    }
+  },
+  "validation": {
+    "build": {
+      "configuration": "Release",
+      "warnings": 0,
+      "errors": 0,
+      "sdk": "10.0.405"
+    },
+    "fullTests": {
+      "total": "928",
+      "executed": "928",
+      "passed": "928",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "fullTrxSha256": "05503E9EC2C7C8C33A188169BDF1037189C3FF24FB0A826475BD89FA598F5A91",
+    "strategyReview": {
+      "counts": {
+        "executed": 268,
+        "total": 268,
+        "passed": 268,
+        "failed": 0
+      },
+      "testAssemblySha256": "EACDCE407FD3F5B16D2B8E444C79EDE602124774FA1963FCB73DC257E6453D1B",
+      "ibkrAssemblySha256": "6CAA826F09F5C9860E1729FDAC95E7EAB4E58C9CE1F60DCDE09F4069C9BB8D3D",
+      "trxSha256": "354D52339B682A62B91817389E84B6C199A3148E3200F855C5779148BCC5AD9D",
+      "path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\review-checks\\a61a280cec154a31b2980f0f601d27da\\summary.json"
+    },
+    "smoke": {
+      "smoke-load": {
+        "path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\fe3f499be4c64224afceac56b33fa248\\report.json",
+        "sha256": "64909A8C5F22D40554B68F39E773BD0E8495EE48AB5C8CDBEA57C76AEABC155A",
+        "report": {
+          "version": "manifest-journal-load-benchmark-v1",
+          "createdUtc": "2026-12-11T09:43:25.8123978Z",
+          "counts": [
+            10,
+            20
+          ],
+          "samples": 2,
+          "depth": 32,
+          "infrastructureSha256": "5AF6EE8ADD0EEBFD716A4EE0FC03004889F9B709C69F58CA9870EDFD3BE5F34D",
+          "scope": "Synthetic linked metadata; production GetManifestAsync with new store per sample. No DB/broker/live dataset.",
+          "limitations": [
+            "Cold store cache, NOT cold OS/disk cache: metadata was just created and OS caches are not purged.",
+            "Runtime shares machine resources; this diagnostic interval is not collector acceptance.",
+            "Nonexistent seed Parquet files: output is not valid research input. No N3 or power-loss claim."
+          ],
+          "results": [
+            {
+              "inventoryEntries": 10,
+              "chainDepth": 32,
+              "sample": 1,
+              "startedUtc": "2026-12-11T09:43:25.2442212Z",
+              "milliseconds": 53.2266,
+              "allocatedBytes": 277928,
+              "inventoryHash": "0D27B3FD1D056CA11AEFA23C4C016F74E980F3F53DA14FC2EEFC0C861B862B86",
+              "metadataVerified": true,
+              "phases": {
+                "FileCount": 42,
+                "JournalDepth": 32,
+                "MetadataFiles": 33,
+                "MetadataBytes": 24792,
+                "TotalMs": 47.5306,
+                "CheckpointReadMs": 1.455,
+                "DeltaReadMs": 40.19650000000001,
+                "HashMs": 0.751,
+                "CheckpointJsonMs": 0.3128,
+                "DeltaJsonMs": 3.2556999999999996,
+                "IndexMs": 0.3344
+              }
+            },
+            {
+              "inventoryEntries": 10,
+              "chainDepth": 32,
+              "sample": 2,
+              "startedUtc": "2026-12-11T09:43:25.3880155Z",
+              "milliseconds": 87.2686,
+              "allocatedBytes": 278776,
+              "inventoryHash": "0D27B3FD1D056CA11AEFA23C4C016F74E980F3F53DA14FC2EEFC0C861B862B86",
+              "metadataVerified": true,
+              "phases": {
+                "FileCount": 42,
+                "JournalDepth": 32,
+                "MetadataFiles": 33,
+                "MetadataBytes": 24792,
+                "TotalMs": 84.2518,
+                "CheckpointReadMs": 1.1321,
+                "DeltaReadMs": 77.83319999999998,
+                "HashMs": 0.8479999999999999,
+                "CheckpointJsonMs": 0.2825,
+                "DeltaJsonMs": 2.5844999999999994,
+                "IndexMs": 0.4511
+              }
+            },
+            {
+              "inventoryEntries": 20,
+              "chainDepth": 32,
+              "sample": 1,
+              "startedUtc": "2026-12-11T09:43:25.5692627Z",
+              "milliseconds": 126.3441,
+              "allocatedBytes": 299144,
+              "inventoryHash": "4A37FC39F897D3E84804A103201E22F2344503F5B5C3F8A23F0C237868EECE48",
+              "metadataVerified": true,
+              "phases": {
+                "FileCount": 52,
+                "JournalDepth": 32,
+                "MetadataFiles": 33,
+                "MetadataBytes": 29192,
+                "TotalMs": 124.9165,
+                "CheckpointReadMs": 1.0419,
+                "DeltaReadMs": 114.66029999999998,
+                "HashMs": 0.9839,
+                "CheckpointJsonMs": 0.6061,
+                "DeltaJsonMs": 4.792700000000002,
+                "IndexMs": 0.5207999999999999
+              }
+            },
+            {
+              "inventoryEntries": 20,
+              "chainDepth": 32,
+              "sample": 2,
+              "startedUtc": "2026-12-11T09:43:25.6973025Z",
+              "milliseconds": 113.0237,
+              "allocatedBytes": 296232,
+              "inventoryHash": "4A37FC39F897D3E84804A103201E22F2344503F5B5C3F8A23F0C237868EECE48",
+              "metadataVerified": true,
+              "phases": {
+                "FileCount": 52,
+                "JournalDepth": 32,
+                "MetadataFiles": 33,
+                "MetadataBytes": 29192,
+                "TotalMs": 111.337,
+                "CheckpointReadMs": 0.9309,
+                "DeltaReadMs": 103.626,
+                "HashMs": 0.9363999999999999,
+                "CheckpointJsonMs": 0.382,
+                "DeltaJsonMs": 3.522900000000001,
+                "IndexMs": 0.5125
+              }
+            }
+          ],
+          "canSendOrders": false
+        }
+      },
+      "smoke-write": {
+        "path": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\manifest-write-benchmark\\94109e8c409142d786ab56066d27d325\\report.json",
+        "sha256": "8B22446955A6857E0FC4B074FD367A949D053F70CDC410ABBD5E1B5FDEAEDC9C",
+        "report": {
+          "version": "manifest-write-benchmark-v2",
+          "createdUtc": "2026-12-11T09:43:29.1502231Z",
+          "counts": [
+            10,
+            20
+          ],
+          "samples": 1,
+          "mode": "journal",
+          "infrastructureSha256": "5AF6EE8ADD0EEBFD716A4EE0FC03004889F9B709C69F58CA9870EDFD3BE5F34D",
+          "scope": "Synthetic metadata inventory; production WriteBatchAsync, no SQLite/broker/live data. Not a valid replay dataset.",
+          "limitations": [
+            "Sequential warm-cache experiment, not an isolated disk or cold-cache benchmark.",
+            "Active collector/other processes may share CPU and disk; timestamps identify interference.",
+            "Append timings do not include producer queue/flush interval; no profitability or N3 acceptance claim."
+          ],
+          "results": [
+            {
+              "inventoryEntriesBefore": 10,
+              "sample": 1,
+              "startedUtc": "2026-12-11T09:43:28.0159714Z",
+              "kind": "conversion",
+              "manifestBytesBefore": 5314,
+              "writeMilliseconds": 202.2036,
+              "allocatedBytes": 1602840,
+              "gcCollections": [
+                1,
+                0,
+                0
+              ],
+              "phases": {
+                "DatasetWriteGate": 0.0035,
+                "ManifestRead": 3.1158,
+                "ParquetSerialize": 112.6207,
+                "ManifestWrite": 36.6611
+              },
+              "filesCreated": 2,
+              "rowsWritten": 100,
+              "manifestHashVerified": true
+            },
+            {
+              "inventoryEntriesBefore": 12,
+              "sample": 2,
+              "startedUtc": "2026-12-11T09:43:28.2459843Z",
+              "kind": "journal-append",
+              "manifestBytesBefore": 457,
+              "writeMilliseconds": 192.0846,
+              "allocatedBytes": 1502072,
+              "gcCollections": [
+                0,
+                0,
+                0
+              ],
+              "phases": {
+                "DatasetWriteGate": 0.0049,
+                "ManifestRead": 2.6528,
+                "ParquetSerialize": 112.8815,
+                "ManifestWrite": 49.0783
+              },
+              "filesCreated": 2,
+              "rowsWritten": 100,
+              "manifestHashVerified": true
+            },
+            {
+              "inventoryEntriesBefore": 14,
+              "sample": 3,
+              "startedUtc": "2026-12-11T09:43:28.4435518Z",
+              "kind": "checkpoint",
+              "manifestBytesBefore": 627,
+              "writeMilliseconds": 178.168,
+              "allocatedBytes": 1678776,
+              "gcCollections": [
+                1,
+                1,
+                1
+              ],
+              "phases": {
+                "DatasetWriteGate": 0.0039,
+                "ManifestRead": 1.6984,
+                "ParquetSerialize": 108.7875,
+                "ManifestWrite": 41.6249
+              },
+              "filesCreated": 2,
+              "rowsWritten": 100,
+              "manifestHashVerified": true
+            },
+            {
+              "inventoryEntriesBefore": 20,
+              "sample": 1,
+              "startedUtc": "2026-12-11T09:43:28.6354096Z",
+              "kind": "conversion",
+              "manifestBytesBefore": 10514,
+              "writeMilliseconds": 191.3253,
+              "allocatedBytes": 1579656,
+              "gcCollections": [
+                0,
+                0,
+                0
+              ],
+              "phases": {
+                "DatasetWriteGate": 0.0038,
+                "ManifestRead": 3.686,
+                "ParquetSerialize": 109.925,
+                "ManifestWrite": 52.7344
+              },
+              "filesCreated": 2,
+              "rowsWritten": 100,
+              "manifestHashVerified": true
+            },
+            {
+              "inventoryEntriesBefore": 22,
+              "sample": 2,
+              "startedUtc": "2026-12-11T09:43:28.8343228Z",
+              "kind": "journal-append",
+              "manifestBytesBefore": 457,
+              "writeMilliseconds": 154.7466,
+              "allocatedBytes": 1503296,
+              "gcCollections": [
+                0,
+                0,
+                0
+              ],
+              "phases": {
+                "DatasetWriteGate": 0.0036,
+                "ManifestRead": 2.7674,
+                "ParquetSerialize": 84.2569,
+                "ManifestWrite": 41.7862
+              },
+              "filesCreated": 2,
+              "rowsWritten": 100,
+              "manifestHashVerified": true
+            },
+            {
+              "inventoryEntriesBefore": 24,
+              "sample": 3,
+              "startedUtc": "2026-12-11T09:43:28.9941495Z",
+              "kind": "checkpoint",
+              "manifestBytesBefore": 627,
+              "writeMilliseconds": 151.8236,
+              "allocatedBytes": 1655072,
+              "gcCollections": [
+                0,
+                0,
+                0
+              ],
+              "phases": {
+                "DatasetWriteGate": 0.0035,
+                "ManifestRead": 1.2356,
+                "ParquetSerialize": 75.0549,
+                "ManifestWrite": 55.7302
+              },
+              "filesCreated": 2,
+              "rowsWritten": 100,
+              "manifestHashVerified": true
+            }
+          ],
+          "canSendOrders": false
+        }
+      }
+    },
+    "initialErrorsResolved": [
+      "Initial diagnostic compile await/span expression split before comparison.",
+      "Synthetic checkpoint schema explicitly set.",
+      "Local-only pinned-metadata helper project reference corrected."
+    ],
+    "preliminaryCandidateTestsNotFinalAcceptance": {
+      "fullPassed": 928,
+      "strategyPassed": 268,
+      "journalPassed": 34
+    }
+  },
+  "n5ReservationHashes": {
+    "n5-reserved-splits-2026-11-23.json": "5A4CEFD00727F102DCF9EC2D8014A2089B714C2CC8FAC5F3DA1B4DCB9D1CCEA9",
+    "n5-reserved-splits-v2-2026-11-25.json": "C9F25272147AA0CCD24D80B3AD484D7D3DEA426AFB6233519149B19C3D738EFB",
+    "n5-reserved-splits-v3-2026-11-30.json": "A2534837EF271DD2E6AEAECB83CEEF5720C130669DE4224D149774E4323D7625",
+    "n5-reserved-splits-v4-2026-12-03.json": "8EE03F742C541836A759A2529E2AF00D4DC0590D27179BE048401CB0CF3D15B5",
+    "n5-reserved-splits-v5-2026-12-07.json": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+    "n5-reserved-splits-v6-2026-12-09.json": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6"
+  },
+  "n5Unchanged": true,
+  "limitations": [
+    "Warm OS/filesystem caches were not purged; no reboot or S4U replication performed.",
+    "Pinned metadata has 245027 inventory entries and 2025 deltas; no Parquet/SQLite data copied or strategy outcomes inspected.",
+    "All recorded samples retained; first-sample JIT/GC and shared-machine load may differ. No causal speedup or performance-neutrality claim for added diagnostics.",
+    "Physical Parquet quality/integrity was not re-audited here.",
+    "Only a controlled deployment can produce the new phase metrics in collector cold-start/checkpoint logs. Current collector still runs 9f10862.",
+    "N3 25.29 s first flush and SQL outliers remain unresolved; full periodic checkpoint and daytime/restart acceptance still required.",
+    "No N5/FX-12 completion, model approval, paper execution or profit claim."
+  ],
+  "canSendOrders": false,
+  "n3Complete": false
+}

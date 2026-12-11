@@ -7,15 +7,32 @@ dotnet run --project scripts/ManifestWriteBenchmark/ManifestWriteBenchmark.cspro
 dotnet run --project scripts/ManifestWriteBenchmark/ManifestWriteBenchmark.csproj -c Release -- --counts 1000,25000,250000 --samples 3 --mode journal
 ```
 
-The diagnostic calls the existing `ParquetMarketDatasetStore.WriteBatchAsync` and
+For fresh-store loading of a long journal chain (no writer or Parquet work):
+
+```powershell
+dotnet run --project scripts/ManifestWriteBenchmark/ManifestWriteBenchmark.csproj -c Release -- --counts 250000 --samples 3 --mode journal-load --depth 1650
+```
+
+`journal-load` accepts a depth of 0–4095 and creates synthetic checkpoint/delta
+metadata in a new TestResults directory. It calls production `GetManifestAsync`
+with a new store for every observation, checks the inventory/content hash and
+unchanged head, and records the `DatasetJournalLoad` phase metrics. There is no
+source dataset, broker or DB argument. The number of old inventory entries plus
+chain depth is the expected final inventory count. Seed Parquet files do not exist.
+The cache is fresh only at the store level: files were just created and Windows
+cache is **not** purged. This does not reproduce a machine reboot or certify the
+observed 25-second startup stall as fixed. Full checkpoint creation and publication
+remain covered separately by `--mode journal`.
+
+In write modes the diagnostic calls the existing `ParquetMarketDatasetStore.WriteBatchAsync` and
 reads its existing `CollectionTiming` measurements through reflection. It does not
 implement another writer, access SQLite/TWS, load a real dataset or launch Web.
-Only `--counts` (1–5 distinct values, each 1–250000), `--samples` (1–10), and
-`--mode legacy|journal` (default legacy) are
-accepted. Every invocation creates a fresh directory under
+Only `--counts` (1–5 distinct values, each 1–250000), `--samples` (1–10),
+`--mode legacy|journal|journal-load` (default legacy), and `--depth` (0–4095,
+only for journal-load) are accepted. Every invocation creates a fresh directory under
 `TestResults/manifest-write-benchmark`; there is no arbitrary output/data path.
 
-A small unreported case warms up JIT/Parquet. Each inventory size then receives
+A small unreported case warms up the relevant reader/writer. In write modes each inventory size receives
 the same three batches of 100 synthetic events. Journal mode additionally reports
 the initial legacy conversion and a forced checkpoint as separate `kind` values;
 do not include these in the steady-append median or omit their cost from conclusions.

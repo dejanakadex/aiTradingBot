@@ -14,25 +14,35 @@ using TradingBot.Infrastructure.Services;
 var counts = new[] { 1000, 25000, 250000 };
 var samples = 3;
 var mode = "legacy";
+var depth = 1650;
 for (var i = 0; i < args.Length; i += 2)
 {
-    if (i + 1 == args.Length) throw new ArgumentException("Expected --counts N,N,N, --samples N or --mode legacy/journal.");
+    if (i + 1 == args.Length) throw new ArgumentException("Expected --counts N,N,N, --samples N, --mode legacy/journal/journal-load or --depth N.");
     switch (args[i])
     {
         case "--counts": counts = args[i + 1].Split(',').Select(int.Parse).ToArray(); break;
         case "--samples": samples = int.Parse(args[i + 1]); break;
         case "--mode": mode = args[i + 1]; break;
-        default: throw new ArgumentException("Only synthetic counts/samples/mode are accepted; no dataset or DB path.");
+        case "--depth": depth = int.Parse(args[i + 1]); break;
+        default: throw new ArgumentException("Only synthetic counts/samples/mode/depth are accepted; no dataset or DB path.");
     }
 }
 if (counts.Length is < 1 or > 5 || counts.Distinct().Count() != counts.Length
-    || counts.Any(x => x is < 1 or > 250000) || samples is < 1 or > 10 || mode is not ("legacy" or "journal"))
-    throw new ArgumentException("Use 1-5 distinct counts in 1..250000 and 1-10 samples.");
+    || counts.Any(x => x is < 1 or > 250000) || samples is < 1 or > 10 || depth is < 0 or > 4095
+    || mode is not ("legacy" or "journal" or "journal-load"))
+    throw new ArgumentException("Use 1-5 distinct counts in 1..250000, 1-10 samples, depth 0..4095 and legacy/journal/journal-load mode.");
+if (mode != "journal-load" && args.Contains("--depth"))
+    throw new ArgumentException("--depth applies only to journal-load mode.");
 if (!File.Exists("TradingBot.sln")) throw new InvalidOperationException("Run from the repository root.");
 var root = Path.GetFullPath(Path.Combine("TestResults", "manifest-write-benchmark", Guid.NewGuid().ToString("N")));
 Directory.CreateDirectory(root);
 await File.WriteAllTextAsync(Path.Combine(root, "NOT-A-REPLAY-DATASET.txt"),
     "Synthetic manifest inventory; old entries have no files. Never use as research/training input.\n");
+if (mode == "journal-load")
+{
+    await JournalLoadBenchmark.RunAsync(root, counts, samples, depth);
+    return;
+}
 var json = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 var reportJson = new JsonSerializerOptions(json) { WriteIndented = true };
 var now = new DateTime(2026, 1, 5, 12, 0, 0, DateTimeKind.Utc);

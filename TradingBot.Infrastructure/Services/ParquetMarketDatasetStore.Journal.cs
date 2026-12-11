@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Diagnostics;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -116,43 +117,79 @@ public sealed partial class ParquetMarketDatasetStore
         return root;
     }
 
-    private async Task<byte[]> ReadJournalFileAsync(JournalFile reference, CancellationToken token)
+    private sealed class JournalLoadTimings
+    {
+        public double CheckpointReadMs, DeltaReadMs, HashMs, CheckpointJsonMs, DeltaJsonMs, IndexMs;
+        public long MetadataBytes;
+        public int MetadataFiles;
+    }
+
+    private async Task<byte[]> ReadJournalFileAsync(JournalFile reference, CancellationToken token,
+        JournalLoadTimings? timings = null, bool checkpoint = false)
     {
         if (reference == null || reference.Sha256 == null || reference.Sha256.Length != 64
             || !reference.Sha256.All(Uri.IsHexDigit)
             || reference.Path != $"{JournalDirectory}/{reference.Sha256}.json")
             throw new InvalidDataException("Journal reference is invalid or escapes its directory.");
-        var raw = await File.ReadAllBytesAsync(ResolveManifestPath(reference.Path), token).ConfigureAwait(false);
-        if (!HashBytes(raw).Equals(reference.Sha256, StringComparison.Ordinal))
+        var path = ResolveManifestPath(reference.Path);
+        var started = Stopwatch.GetTimestamp();
+        var raw = await File.ReadAllBytesAsync(path, token).ConfigureAwait(false);
+        var readMs = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+        started = Stopwatch.GetTimestamp();
+        var hash = HashBytes(raw);
+        if (timings != null)
+        {
+            if (checkpoint) timings.CheckpointReadMs += readMs; else timings.DeltaReadMs += readMs;
+            timings.HashMs += Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+            timings.MetadataBytes += raw.Length;
+            timings.MetadataFiles++;
+        }
+        if (!hash.Equals(reference.Sha256, StringComparison.Ordinal))
             throw new InvalidDataException("Journal metadata SHA-256 mismatch.");
         return raw;
     }
 
     private async Task<JournalCache> LoadJournalAsync(JournalRoot root, CancellationToken token)
     {
-        var checkpoint = await ReadJournalFileAsync(root.State.Checkpoint, token).ConfigureAwait(false);
+        var total = Stopwatch.GetTimestamp();
+        var timings = new JournalLoadTimings();
+        var checkpoint = await ReadJournalFileAsync(root.State.Checkpoint, token, timings, checkpoint: true).ConfigureAwait(false);
+        var phase = Stopwatch.GetTimestamp();
         var manifest = JsonSerializer.Deserialize<DatasetManifest>(checkpoint, ManifestJsonOptions)
             ?? throw new InvalidDataException("Journal checkpoint is null.");
+        timings.CheckpointJsonMs = Stopwatch.GetElapsedTime(phase).TotalMilliseconds;
         if (manifest.Files == null || manifest.ForexDerivationVersion != null || manifest.RequiredForexCoverageSha256 != null
             || manifest.ForexDerivationProofSha256 != null || string.IsNullOrWhiteSpace(manifest.SchemaVersion))
             throw new InvalidDataException("Invalid or derived journal checkpoint.");
         var index = new Dictionary<string, DatasetFileManifestEntry>(StringComparer.Ordinal);
+        phase = Stopwatch.GetTimestamp();
         foreach (var entry in manifest.Files) AddIndex(entry);
+        timings.IndexMs += Stopwatch.GetElapsedTime(phase).TotalMilliseconds;
         var stack = new Stack<JournalDelta>();
         var next = root.State.Tail;
         var visited = new HashSet<string>(StringComparer.Ordinal);
         for (var n = 0; n < root.State.Depth; n++)
         {
             if (next == null || !visited.Add(next.Path)) throw new InvalidDataException("Missing or cyclic journal chain.");
-            var delta = JsonSerializer.Deserialize<JournalDelta>(await ReadJournalFileAsync(next, token), ManifestJsonOptions)
+            var deltaBytes = await ReadJournalFileAsync(next, token, timings).ConfigureAwait(false);
+            phase = Stopwatch.GetTimestamp();
+            var delta = JsonSerializer.Deserialize<JournalDelta>(deltaBytes, ManifestJsonOptions)
                 ?? throw new InvalidDataException("Journal delta is null.");
+            timings.DeltaJsonMs += Stopwatch.GetElapsedTime(phase).TotalMilliseconds;
             if (delta.Entries == null || delta.Entries.Count == 0) throw new InvalidDataException("Empty journal delta.");
             stack.Push(delta); next = delta.Previous;
         }
         if (next != null) throw new InvalidDataException("Journal depth does not match its chain.");
+        phase = Stopwatch.GetTimestamp();
         while (stack.TryPop(out var delta))
             foreach (var entry in delta.Entries) { AddIndex(entry); manifest.Files.Add(entry); }
+        timings.IndexMs += Stopwatch.GetElapsedTime(phase).TotalMilliseconds;
         manifest.UpdatedAtUtc = root.State.UpdatedAtUtc;
+        _logger.LogInformation(new EventId(7301, "DatasetJournalLoad"),
+            "Loaded dataset journal Files={FileCount} Depth={JournalDepth} MetadataFiles={MetadataFiles} MetadataBytes={MetadataBytes} TotalMs={TotalMs} CheckpointReadMs={CheckpointReadMs} DeltaReadMs={DeltaReadMs} HashMs={HashMs} CheckpointJsonMs={CheckpointJsonMs} DeltaJsonMs={DeltaJsonMs} IndexMs={IndexMs}.",
+            manifest.Files.Count, root.State.Depth, timings.MetadataFiles, timings.MetadataBytes,
+            Stopwatch.GetElapsedTime(total).TotalMilliseconds, timings.CheckpointReadMs, timings.DeltaReadMs,
+            timings.HashMs, timings.CheckpointJsonMs, timings.DeltaJsonMs, timings.IndexMs);
         return new JournalCache("", root.State, manifest, index);
 
         void AddIndex(DatasetFileManifestEntry entry)

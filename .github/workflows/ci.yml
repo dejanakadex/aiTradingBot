@@ -72,6 +72,9 @@ jobs:
       - name: Smoke test journal conversion, append and checkpoint (synthetic metadata only)
         run: dotnet run --project scripts/ManifestWriteBenchmark/ManifestWriteBenchmark.csproj --configuration Release --no-build -- --counts 10,20 --samples 1 --mode journal
 
+      - name: Smoke test cold-store journal chain reads (synthetic metadata only)
+        run: dotnet run --project scripts/ManifestWriteBenchmark/ManifestWriteBenchmark.csproj --configuration Release --no-build -- --counts 10,20 --samples 2 --mode journal-load --depth 32
+
       - name: Verify offline review runner failure handling
         run: python3 -m unittest discover -s scripts/tests -p test_review_checks.py
 

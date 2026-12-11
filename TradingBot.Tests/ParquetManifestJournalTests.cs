@@ -179,6 +179,44 @@ public sealed class ParquetManifestJournalTests : IDisposable, IClock
         Assert.False(File.Exists(Head));
     }
 
+    [Theory]
+    [InlineData(65535)]
+    [InlineData(65536)]
+    [InlineData(65537)]
+    [InlineData(131072)]
+    public async Task SmallAndLargeDeltasPreserveGenerationAndRejectTrailingCorruption(int metadataBytes)
+    {
+        var writer = Store(interval: 20);
+        await writer.WriteBatchAsync(Records(0)); await writer.WriteBatchAsync(Records(1));
+        var head = JsonNode.Parse(File.ReadAllText(Head))!;
+        var state = head["state"]!;
+        var delta = JsonNode.Parse(File.ReadAllText(Path.Combine(root, state["tail"]!["path"]!.GetValue<string>())))!;
+        // Unknown JSON fields are supported by existing readers. Pad a legitimate delta
+        // at several metadata sizes without inventing Parquet entries.
+        delta["futureMetadata"] = "";
+        var emptyLength = JsonSerializer.SerializeToUtf8Bytes(delta, Json).Length;
+        delta["futureMetadata"] = new string('x', metadataBytes - emptyLength);
+        var bytes = JsonSerializer.SerializeToUtf8Bytes(delta, Json);
+        Assert.Equal(metadataBytes, bytes.Length);
+        var sha = Convert.ToHexString(SHA256.HashData(bytes));
+        var relative = $"_manifest-journal/{sha}.json";
+        File.WriteAllBytes(Path.Combine(root, relative), bytes);
+        state["tail"]!["path"] = relative;
+        state["tail"]!["sha256"] = sha;
+        head["sha256"] = Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(state, Json)));
+        File.WriteAllText(Head, head.ToJsonString(Json));
+        var committedHead = File.ReadAllBytes(Head);
+
+        Assert.Equal(4, (await Store(false).GetManifestAsync()).Files.Count);
+        Assert.True((await Store(false).VerifyAsync()).IsValid);
+        Assert.Equal(4, JsonSerializer.Deserialize<DatasetManifest>(await ParquetMarketDatasetStore.CaptureManifestAsync(root), Json)!.Files.Count);
+        Assert.Equal(committedHead, File.ReadAllBytes(Head));
+        File.AppendAllText(Path.Combine(root, relative), " ");
+        await Assert.ThrowsAsync<InvalidDataException>(() => Store(false).GetManifestAsync());
+        await Assert.ThrowsAsync<InvalidDataException>(() => Store().WriteBatchAsync(Records(2)));
+        Assert.Equal(committedHead, File.ReadAllBytes(Head));
+    }
+
     [Fact]
     public async Task CheckpointRevalidatesCachedMetadataAndRetryChecksCommittedParquet()
     {

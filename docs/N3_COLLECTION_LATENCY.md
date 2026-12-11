@@ -2,6 +2,11 @@
 
 **Aktualno 11.12.2026. ujutro: N3 ne prolazi nakon restarta.** Noćni uzorak starog procesa prolazi lokalne pragove, ali nakon Windows Update restarta prvi zapis traje 25,29 s (23,92 s učitavanje journal manifesta), durable 30,29 s. Automatski recovery pokrenuo je novi kolektor; nakon ručne TWS prijave u 10:01 feed je Healthy. Puni checkpoint i reprezentativni dnevni prihvat ostaju otvoreni. Nema naloga ni promjene N5 rezervacije.
 
+**Razvojni nastavak 11.12.:** pripremljena detaljna dijagnostika učitavanja i dubokog
+journal lanca, provjerena offline. Probno ubrzanje nije potvrđeno na stvarnim
+metapodacima i povučeno je. Aktivni kolektor nije ponovno objavljen; zastoj od
+25,29 s i dalje nije riješen. Detalji su na kraju dokumenta.
+
 23.11.2026. **N3 prihvat prikupljanja EUR/USD u AnalysisOnly načinu je završen.** Nova sesija od 69 aktivnih minutnih prozora prolazi zadane pragove, uz hash-provjerene podatke i potvrdu pariteta stare/nove quality putanje. Fizičko SQLite/NVMe čekanje i latencija paper izvršavanja nisu proglašeni riješenima. FX-12 i 25/30/31 ostaju otvoreni; N4 je sljedeći korak, nije započet.
 
 ## Što je promijenjeno
@@ -590,3 +595,65 @@ Teški lokalni testovi nisu ponavljani tijekom mjerenja; korišteni su postojeć
 analyzer, read-only SQL/status, hashovi i rules probe. [Strukturirani dokaz](evidence/n3-morning-reboot-2026-12-11.json)
 čuva odvojene izvještaje, prekide i pojedinačni spor zapis.
 **N3/N5/FX-12 ostaju otvoreni; kolektor nastavlja bez naloga.**
+
+## Izolirana dijagnostika hladnog učitavanja — 11.12.2026.
+
+Prije promjene readera proširen je postojeći `scripts/ManifestWriteBenchmark`:
+`--mode journal-load --depth 1650 --counts 250000 --samples 3` stvara sintetički
+checkpoint/lanac i koristi proizvodni `GetManifestAsync` s novim storeom po uzorku.
+Nema drugog replay enginea, runtime/DB ulaza ili tržišnih podataka. Novi CI smoke
+koristi 10/20 unosa i dubinu 32. Sve generacije provjerava stvarni reader; inventar
+i hash sadržaja moraju ostati isti, a head se ne smije promijeniti čitanjem.
+
+Zasebna lokalna read-only proba pinna jednu stvarnu generaciju metapodataka:
+**2.025 delta zapisa + checkpoint, 129.538.293 bajta, 245.027 unosa inventara**.
+Izvorni head SHA-256 je
+`BF359EE5153EC8D211AC883F296EE675DDEF26156B71DAB4C11F2B53AA916E06`.
+Svaka kopirana referenca provjerena je hashom. Kopija nema Parquet podatke i nije
+istraživački dataset; nema pregleda rezerviranih ishoda ili modela. Aktivni izvor
+nije zaustavljen niti mijenjan. Kopija ostaje u
+`TestResults/n3-coldload-20261211/pinned-metadata` s oznakom da nije replay ulaz.
+
+Probna izmjena čitala je male delte sinkrono, uz iste hash/strukturne provjere.
+Početna sintetička proba izgledala je brže, ali slijed kandidat → stari reader →
+kandidat na **istoj stvarnoj kopiji** nije potvrdio korist:
+
+| Reader / tri čitanja | Vremena (ms) | Medijan (ms) |
+| --- | --- | ---: |
+| Probni kandidat A | 1.522,38 / 1.040,53 / 909,20 | 1.040,53 |
+| Aktivna biblioteka `9f10862` | 1.634,30 / 983,32 / 937,36 | 983,32 |
+| Probni kandidat B | 1.544,66 / 1.009,80 / 941,44 | 1.009,80 |
+| Konačni async reader s dijagnostikom | 1.653,38 / 1.134,17 / 990,05 | 1.134,17 |
+
+**Sinkrona I/O izmjena je povučena.** Sva 12 čitanja daju identičan hash inventara.
+Cache storea bio je nov, ali OS/disk cache nije ispražnjen; datoteke su prethodno
+kopirane/čitane, a procesi dijele računalo s kolektorom. Nema tvrdnje o statistički
+potvrđenom ubrzanju, nultom overheadu dijagnostike ili reprodukciji S4U cold-start
+zastoja od 25 s. Sačuvani su svi uzorci, uključujući prve/JIT troškove.
+
+Konačni produkcijski diff dodaje samo fazno mjerenje u postojeći reader:
+`DatasetJournalLoad` event 7301 bilježi broj/veličinu metapodataka, checkpoint
+čitanje, delta čitanja, SHA-256, checkpoint JSON, delta JSON, path/index provjeru
+i ukupno vrijeme. Jedan zapis nastaje nakon uspješnog potpunog učitavanja, bez
+cijena, računa, ključeva ili loga za svaku deltu. Pogreške i otkazivanja i dalje
+propagiraju; nema promjene formata, intervala 4.096, atomskih granica ili kriterija.
+
+Konačna verzija: **Release build 0 upozorenja/grešaka, 928/928 testova solutiona,
+268/268 Strategy provjera**. Četiri dodatna integritetna slučaja pokrivaju male i
+velike metapodatke (65.535, 65.536, 65.537 i 131.072 bajta), stabilan capture i
+odbijanje naknadne korupcije bez promjene heada. Prolaze novi load smoke i postojeći
+journal conversion/append/checkpoint smoke. Dokaz veže konačni DLL
+`5AF6EE8ADD0EEBFD716A4EE0FC03004889F9B709C69F58CA9870EDFD3BE5F34D`, TRX i source hashove.
+
+**Nije objavljeno na kolektor.** PID 10372 i aktivni Infrastructure/profil hashovi
+ostaju isti; završna kontrola feeda Healthy i svih šest N5 rezervacija nepromijenjeno.
+Razdoblje razvoja od **10:26:44 Zagreb** do kraja teških provjera iz strukturiranog
+dokaza označeno je dodatnim opterećenjem istog računala; zadržati njegove outliere,
+ali ga ne prikazivati kao reprezentativno redovno N3 mjerenje.
+
+Sljedeći konkretni korak je kontrolirana aktivacija dijagnostike pa opažanje novog
+hladnog starta i punog checkpointa. Tada se mogu razlikovati stvarna I/O čekanja od
+JSON/hash/indeks faza. Trenutačno nema dokaza za promjenu durabilityja, preskakanje
+provjera, čišćenje OS cachea ili novu rekonstrukciju formata.
+[Strukturirani dokaz](evidence/n3-coldload-diagnostics-2026-12-11.json) uključuje i
+odbačenu probu. **N3/N5/FX-12 ostaju otvoreni.**
