@@ -1,0 +1,44 @@
+{
+  "version": "n3-report-v1",
+  "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+  "fromUtc": "2026-12-11T19:04:34.444948+00:00",
+  "toUtc": "2026-12-11T22:18:00+00:00",
+  "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+  "tickWindows": 174,
+  "events": 146488,
+  "failedProcessing": 0,
+  "negativeQueueClockDeltas": 0,
+  "sourceAgeOverTwoSeconds": 0,
+  "worstWindowPipelineP99UpperMs": 1.7423,
+  "maxPipelineMs": 11.1701,
+  "worstWindowQueueP99UpperMs": 30.1522,
+  "maxQueueMonotonicMs": 30.1522,
+  "maxQualityReadMs": null,
+  "maxQualitySaveMs": 10.8058,
+  "storageWindows": 167,
+  "maxFlushMs": 1822.6919,
+  "maxEnqueueToDurableMs": 6826.5913,
+  "storageFailures": 0,
+  "maxProcessCpuPercent": 3.034625320170036,
+  "maxWorkingSetBytes": 616394752,
+  "maxSlowDatabaseMilliseconds": 207992.157,
+  "thresholdsMs": {
+    "worstWindowPipelineP99UpperMs": 50,
+    "maxPipelineMs": 250,
+    "worstWindowQueueP99UpperMs": 100,
+    "maxQueueMonotonicMs": 500,
+    "maxFlushMs": 2000,
+    "maxEnqueueToDurableMs": 7500
+  },
+  "localLatencyThresholdsMet": true,
+  "minimum60TickWindowsPresent": true,
+  "processIds": [
+    23000
+  ],
+  "remainingChecks": [
+    "Gap/drop/reconnect evidence from collection status and SQLite",
+    "Explain outliers and compare equivalent market/load sessions",
+    "Source timestamp resolution and Windows clock synchronization",
+    "Feature/signal parity and repeat after restart"
+  ]
+}
