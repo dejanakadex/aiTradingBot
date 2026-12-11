@@ -1,0 +1,297 @@
+{
+  "version": "n3-empty-label-queue-v1",
+  "recordedUtc": "2026-12-11T10:28:58.376816+00:00",
+  "parentCommit": "4bace41e889a7090ae0c3f470c4cb7fc4ee1252f",
+  "scope": "Isolated query investigation and bounded empty-queue fast path. No collector deployment, broker calls/orders, model approvals, N5 reservation edits or outcome review.",
+  "runtimeDeployed": false,
+  "backupMetadata": {
+    "path": "C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\deployment-backups\\20261211-105833\\trading.db",
+    "databaseSha256AtBackup": "5212F080C4C1204F55020426A9751EE58400EAEB728BB87205067BA989D0C536",
+    "counts": {
+      "ResearchCandidateRecords": 1548020,
+      "CandidateLabelRecords": 0
+    },
+    "metadataOnly": true,
+    "candidateOutcomesRead": false,
+    "queryOnly": true
+  },
+  "baselineEfProbe": {
+    "ObservedUtc": "2026-12-11T10:21:20.9776427Z",
+    "Backup": "C:/PrivateGit/aiTradingBot/data/eurusd-collection/deployment-backups/20261211-105833/trading.db",
+    "ReadOnly": true,
+    "QueryPlan": [
+      "CO-ROUTINE r0",
+      "SEARCH r USING INDEX IX_ResearchCandidateRecords_ReplayRunId (ReplayRunId=?)",
+      "SEARCH c EXISTS USING INDEX IX_CandidateLabelRecords_Status_WindowEndUtc (Status=? AND WindowEndUtc<?)",
+      "USE TEMP B-TREE FOR ORDER BY",
+      "SCAN r0",
+      "SEARCH c0 USING INDEX IX_CandidateLabelRecords_ResearchCandidateId_HorizonSeconds (ResearchCandidateId=?) LEFT-JOIN"
+    ],
+    "ProgressCallbackInterval": 1000,
+    "VmStepsLowerBound": 100000,
+    "VmStepLimit": 100000,
+    "InterruptAfterSeconds": 3,
+    "Interrupted": true,
+    "LabelsProcessed": null,
+    "ElapsedMs": 34.073,
+    "DatasetAccessed": false,
+    "SqliteVersion": "3.53.3",
+    "InfrastructureSha256": "343C389875AC4BE87A55EDB558197258A28F9DAFA64AE4DE75CFA8562B62B197",
+    "SqlSha256": "550EB7177DC714F795AD2AD57DD726C0453EFA7FF5BF85D1A28737190972DC34",
+    "localArtifact": "TestResults\\n3-label-query-20261211\\baseline-ef.json",
+    "artifactSha256": "0192A5A5BF9103969061BF13C78AB3C021AC3D2D74BD2940AB24099BAFCAB08B"
+  },
+  "candidateEfProbe": {
+    "ObservedUtc": "2026-12-11T10:23:49.2832725Z",
+    "Backup": "C:/PrivateGit/aiTradingBot/data/eurusd-collection/deployment-backups/20261211-105833/trading.db",
+    "ReadOnly": true,
+    "QueryPlan": [
+      "SCAN CONSTANT ROW",
+      "SCALAR SUBQUERY 1",
+      "SEARCH c USING INDEX IX_CandidateLabelRecords_Status_WindowEndUtc (Status=? AND WindowEndUtc<?)"
+    ],
+    "ProgressCallbackInterval": 1000,
+    "VmStepsLowerBound": 0,
+    "VmStepLimit": 100000,
+    "InterruptAfterSeconds": 3,
+    "Interrupted": false,
+    "LabelsProcessed": 0,
+    "ElapsedMs": 33.6293,
+    "DatasetAccessed": false,
+    "SqliteVersion": "3.53.3",
+    "InfrastructureSha256": "287E846B938CF1D04FC0DF37002D89072DE5F9300FA48DFBACD25B58F9F7E7E1",
+    "SqlSha256": "A85807B1A6F0C6E1819F901AD239B638FCF0F658C77A1EF074E81DEDD4FF2A55",
+    "localArtifact": "TestResults\\n3-label-query-20261211\\candidate-ef.json",
+    "artifactSha256": "055E76E962C1ABBBF5B3D38119A16FC10AA4386397833068326768BD76CE13CA"
+  },
+  "implementation": "Indexed AnyAsync over pending matching-version mature labels before unchanged candidate-first scoped selection. No schema/index/migration or label-version change. Empty result is not cached; later work is seen next call.",
+  "behaviorChecks": [
+    "Empty queue never queries candidate history or dataset",
+    "Existing Status/WindowEndUtc index used",
+    "Future/other-version/completed labels do not trigger work",
+    "Next cycle observes new maturity at exact grace boundary",
+    "Live/replay scopes remain isolated even when global probe sees another scope",
+    "Stable EvaluatedAtUtc then Id order and candidate limit retained across multiple horizons",
+    "Cancellation and invalid limits still rejected",
+    "Existing stock label calculations/availability and full stock/FX regression suite"
+  ],
+  "verification": {
+    "sdk": "10.0.405",
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "targetedPassed": 7,
+    "full": {
+      "total": "932",
+      "executed": "932",
+      "passed": "932",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "fullTrxSha256": "67B9C5DD0CA01083EC88A659E8E24650094FCC7ABFDA069CA244379DBC12C0B7",
+    "fullTrx": "TestResults\\n3-label-query-20261211\\full\\full.trx",
+    "strategyCounts": {
+      "total": 275,
+      "failed": 0,
+      "passed": 275,
+      "executed": 275
+    },
+    "strategySummary": "TestResults/review-checks/def639722b2145b59118be1823f98c10/summary.json",
+    "testAssemblySha256": "63389F9346B7C9CA72829479F71C2335547100B77FA9CF66A9E40EEA6163938D",
+    "infrastructureSha256": "287E846B938CF1D04FC0DF37002D89072DE5F9300FA48DFBACD25B58F9F7E7E1"
+  },
+  "sourceSha256": {
+    "TradingBot.Infrastructure/Services/CandidateResearchService.cs": "9F7606B73DD106D94FA4E7B3BC1279884E88CEBD3A02C509E24F5F9DA6BFD746",
+    "TradingBot.Tests/CandidateLabelQueueTests.cs": "3AAEB3E7F36E0B64F8FA09E51C81FB6EE7F62A9F9EF2DD9D1520A38356566A74",
+    "scripts/verify-review-checks.ps1": "D3490686B7AD84FB4F4C2623D67D5BD105439169D0D055D7272C8A8C7DA48A7F"
+  },
+  "runtime": {
+    "ObservedUtc": "2026-12-11T10:28:04.7607024Z",
+    "ProcessId": 8360,
+    "Guards": {
+      "--IbkrSettings:ReadOnlyApi=true": true,
+      "--TradingSettings:Enabled=false": true,
+      "--TradingSettings:OperatingMode=AnalysisOnly": true,
+      "--TradingSettings:LiveTradingExplicitlyEnabled=false": true,
+      "--TradingSettings:ForexPaperExecutionEnabled=false": true,
+      "--ForexResearch:AutomaticPaperSignalsEnabled=false": true
+    },
+    "InfrastructureSha256": "5AF6EE8ADD0EEBFD716A4EE0FC03004889F9B709C69F58CA9870EDFD3BE5F34D",
+    "RecoveryDisabled": false,
+    "TaskResult": 0
+  },
+  "configByteIdentical": true,
+  "n5ReservationHashes": {
+    "n5-reserved-splits-2026-11-23.json": "5A4CEFD00727F102DCF9EC2D8014A2089B714C2CC8FAC5F3DA1B4DCB9D1CCEA9",
+    "n5-reserved-splits-v2-2026-11-25.json": "C9F25272147AA0CCD24D80B3AD484D7D3DEA426AFB6233519149B19C3D738EFB",
+    "n5-reserved-splits-v3-2026-11-30.json": "A2534837EF271DD2E6AEAECB83CEEF5720C130669DE4224D149774E4323D7625",
+    "n5-reserved-splits-v4-2026-12-03.json": "8EE03F742C541836A759A2529E2AF00D4DC0590D27179BE048401CB0CF3D15B5",
+    "n5-reserved-splits-v5-2026-12-07.json": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+    "n5-reserved-splits-v6-2026-12-09.json": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6"
+  },
+  "countsAfter": {
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "Trades": 0,
+    "NumericalModelRecords": 0,
+    "NumericalModelDecisionRecords": 0
+  },
+  "feed": {
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "state": "Healthy",
+    "canUsePrices": true,
+    "updatedUtc": "2026-12-11T10:28:58.3102147Z"
+  },
+  "recovery": {
+    "CheckedUtc": "2026-12-11T10:28:31.1094439Z",
+    "State": "Healthy",
+    "CanUsePrices": true,
+    "StartResult": "Collector already running: 8360.",
+    "FeedState": "Healthy",
+    "FeedUpdatedUtc": "2026-12-11T10:28:31.1218912Z"
+  },
+  "journal": {
+    "depth": 2556,
+    "updatedAtUtc": "2026-12-11T10:28:53.3136998Z",
+    "sameCheckpointAsRollout": true
+  },
+  "coverageGaps": [
+    [
+      "2026-12-11 10:07:10.1016378",
+      "2026-12-11 10:07:24.1278898",
+      "Tick quality rejected: Stale Event is stale at receipt.",
+      0
+    ],
+    [
+      "2026-12-11 10:07:24.1278898",
+      "2026-12-11 10:07:39.1515334",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      0
+    ],
+    [
+      "2026-12-11 10:07:39.1515334",
+      "2026-12-11 10:07:43.2421298",
+      "FX cross-feed verification warmup; unverified ticks withheld.",
+      0
+    ]
+  ],
+  "measurementReports": {
+    "beforeDevelopment": {
+      "version": "n3-report-v1",
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "fromUtc": "2026-12-11T10:05:00+00:00",
+      "toUtc": "2026-12-11T10:21:02.734527+00:00",
+      "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+      "tickWindows": 16,
+      "events": 52571,
+      "failedProcessing": 0,
+      "negativeQueueClockDeltas": 0,
+      "sourceAgeOverTwoSeconds": 1013,
+      "worstWindowPipelineP99UpperMs": 0.0984973267580763,
+      "maxPipelineMs": 10.9085,
+      "worstWindowQueueP99UpperMs": 5.39407797827637,
+      "maxQueueMonotonicMs": 5.9258,
+      "maxQualityReadMs": null,
+      "maxQualitySaveMs": 10.4024,
+      "storageWindows": 15,
+      "maxFlushMs": 149.5991,
+      "maxEnqueueToDurableMs": 5252.0777,
+      "storageFailures": 0,
+      "maxProcessCpuPercent": 1.3603804382179694,
+      "maxWorkingSetBytes": 654630912,
+      "maxSlowDatabaseMilliseconds": 153922.8969,
+      "thresholdsMs": {
+        "worstWindowPipelineP99UpperMs": 50,
+        "maxPipelineMs": 250,
+        "worstWindowQueueP99UpperMs": 100,
+        "maxQueueMonotonicMs": 500,
+        "maxFlushMs": 2000,
+        "maxEnqueueToDurableMs": 7500
+      },
+      "localLatencyThresholdsMet": true,
+      "minimum60TickWindowsPresent": false,
+      "processIds": [
+        8360
+      ],
+      "remainingChecks": [
+        "Gap/drop/reconnect evidence from collection status and SQLite",
+        "Explain outliers and compare equivalent market/load sessions",
+        "Source timestamp resolution and Windows clock synchronization",
+        "Feature/signal parity and repeat after restart"
+      ],
+      "slowDatabaseCommandCount": 15,
+      "reportSha256": "30B6F2CAC3AD306C9CA14FA0A84A516D692F2DA4E1B6C804F13E88E302B19956",
+      "localReport": "TestResults\\n3-label-query-20261211\\beforeDevelopment-latency.json"
+    },
+    "includingDevelopment": {
+      "version": "n3-report-v1",
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "fromUtc": "2026-12-11T10:05:00+00:00",
+      "toUtc": "2026-12-11T10:28:58.376816+00:00",
+      "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+      "tickWindows": 24,
+      "events": 72869,
+      "failedProcessing": 0,
+      "negativeQueueClockDeltas": 0,
+      "sourceAgeOverTwoSeconds": 1013,
+      "worstWindowPipelineP99UpperMs": 0.28102436848064327,
+      "maxPipelineMs": 10.9085,
+      "worstWindowQueueP99UpperMs": 64.946,
+      "maxQueueMonotonicMs": 64.946,
+      "maxQualityReadMs": null,
+      "maxQualitySaveMs": 10.4024,
+      "storageWindows": 23,
+      "maxFlushMs": 394.2714,
+      "maxEnqueueToDurableMs": 5463.7813,
+      "storageFailures": 0,
+      "maxProcessCpuPercent": 1.3603804382179694,
+      "maxWorkingSetBytes": 654630912,
+      "maxSlowDatabaseMilliseconds": 153922.8969,
+      "thresholdsMs": {
+        "worstWindowPipelineP99UpperMs": 50,
+        "maxPipelineMs": 250,
+        "worstWindowQueueP99UpperMs": 100,
+        "maxQueueMonotonicMs": 500,
+        "maxFlushMs": 2000,
+        "maxEnqueueToDurableMs": 7500
+      },
+      "localLatencyThresholdsMet": true,
+      "minimum60TickWindowsPresent": false,
+      "processIds": [
+        8360
+      ],
+      "remainingChecks": [
+        "Gap/drop/reconnect evidence from collection status and SQLite",
+        "Explain outliers and compare equivalent market/load sessions",
+        "Source timestamp resolution and Windows clock synchronization",
+        "Feature/signal parity and repeat after restart"
+      ],
+      "slowDatabaseCommandCount": 37,
+      "reportSha256": "A7196799E17B0906BDBDF87BA53ECB6421776741158312D4C9DD1A111F1D8EB5",
+      "localReport": "TestResults\\n3-label-query-20261211\\includingDevelopment-latency.json"
+    }
+  },
+  "diagnosticLoad": {
+    "fromUtc": "2026-12-11T10:21:02.7345275Z",
+    "toUtc": "2026-12-11T10:28:04.5619159Z",
+    "scope": "Same-machine builds/tests and bounded read-only backup probes. Original N3 start 10:05Z preserved; keep these windows/outliers and identify interference instead of claiming clean acceptance."
+  },
+  "limitations": [
+    "This confirms avoidable work for an empty generic-label queue, not the exact identity/cause of the sanitized runtime 153.92-second SELECT.",
+    "Old query was interrupted at 100000 SQLite VM instructions; its wall time is not a completed-query latency benchmark or a speedup denominator. New query completed below the 1000-instruction callback interval.",
+    "No performance claim for nonempty queues, cold OS/S4U startup, upstream tick delays or SQLite fsync tail; positive probe adds one small read before unchanged selection.",
+    "A label inserted after a negative probe waits for a later worker cycle; no pending work is removed or cached away.",
+    "N3 still lacks 60 active representative windows and natural full checkpoint. N5/FX-12 and broker execution remain open.",
+    "New code remains offline until a separate controlled deployment after current measurement."
+  ]
+}

@@ -10,6 +10,13 @@ aktivnih prozora, prirodni puni checkpoint i zasebno opažanje hladnog starta.
 Probno ubrzanje readera nije potvrđeno i povučeno je; jutarnji zastoj od 25,29 s
 i dalje nije riješen. Detalji su na kraju dokumenta.
 
+**Nastavak 11.12. u 11:29:** na zatvorenoj kopiji potvrđeno je nepotrebno
+pregledavanje povijesti 1.548.020 kandidata kada nema nijedne generičke labele.
+Pripremljena je indeksirana provjera praznog reda prije postojećeg upita;
+**932/932 testova i 275/275 Strategy provjera** prolaze. **Nije objavljena** na
+kolektor. N3 ima tek 24 izvještaja, bez punog checkpointa, uz sačuvan incident
+zakašnjelih kotacija; prvotni SQL zastoj još nije jednoznačno pripisan pozivu.
+
 23.11.2026. **N3 prihvat prikupljanja EUR/USD u AnalysisOnly načinu je završen.** Nova sesija od 69 aktivnih minutnih prozora prolazi zadane pragove, uz hash-provjerene podatke i potvrdu pariteta stare/nove quality putanje. Fizičko SQLite/NVMe čekanje i latencija paper izvršavanja nisu proglašeni riješenima. FX-12 i 25/30/31 ostaju otvoreni; N4 je sljedeći korak, nije započet.
 
 ## Što je promijenjeno
@@ -734,3 +741,71 @@ ritmu batch-eva. Ne forsirati ga niti čistiti OS cache. Sljedeći prirodni rest
 treba analizirati zasebno. **N3/N5/FX-12 ostaju otvoreni; nema paper izvršenja.**
 [Strukturirani dokaz](evidence/n3-diagnostics-rollout-2026-12-11.json) čuva oba
 izvještaja, faze, prekide, SQL outliere, hashove i unaprijed određeno mjerenje.
+
+## Prazan red labela — 11.12.2026.
+
+Nastavljena je izolirana provjera SQL upita na zatvorenoj kopiji od 10:57:31,
+bez pregleda ishoda strategija. Kopija ima **1.548.020 `ResearchCandidateRecords`
+i nula `CandidateLabelRecords`**. FX shadow kandidati namjerno nemaju generičke
+stock labele; njihove izvršne labele pripadaju zasebnom FX istraživačkom postupku.
+Nula ovih labela stoga nije nedostajući FX trening koji ovaj worker treba popuniti.
+
+Stvarni EF upit iz `CandidateResearchService.LabelMatureCandidatesAsync` uhvaćen
+je interceptorom prije izvršenja. Njegov SQLite 3.53.3 plan najprije prolazi
+kandidate preko `IX_ResearchCandidateRecords_ReplayRunId`, zatim provjerava
+label `EXISTS`, sortira i uključuje labele. Ograničena read-only proba prekinuta je
+nakon **100.000 VM instrukcija / 34,07 ms**, bez čitanja tržišnih podataka ili
+pisanja. To dokazuje nepotreban rad kod praznog reda; **nije dovršen baseline
+benchmark i njegovo vrijeme nije nazivnik za izračun ubrzanja**.
+
+Dodana je uska provjera `AnyAsync` nad labelama: isti Pending status, verzija i
+dospjelost nakon grace razdoblja. Koristi postojeći
+`IX_CandidateLabelRecords_Status_WindowEndUtc`; kada nema posla, vraća nulu prije
+upita nad poviješću kandidata. Na istoj read-only kopiji stvarni servis sada
+završava s nulom obrađenih labela za **33,63 ms**, prije prvog callbacka na 1.000
+VM instrukcija, bez pristupa povijesti kandidata ili datasetu. Nije dodan indeks,
+migracija, čišćenje baze, promjena label verzije ili isključivanje workera.
+
+Kod nepraznog reda ostaje postojeći upit, uključujući live/replay scope, poredak
+`EvaluatedAtUtc` pa `Id`, limit kandidata i sva računanja labela. Globalna početna
+provjera može vidjeti posao drugog replaya, ali scoped upit ga i dalje isključuje.
+Negativan rezultat nije cacheiran; novo umetnute ili naknadno dospjele labele
+obrađuju se u sljedećem ciklusu. Pozitivan rezultat dodaje jedan mali read;
+performanse velikog nepraznog reda nisu ovime optimizirane niti potvrđene.
+
+Četiri nova slučaja u `CandidateLabelQueueTests` provjeravaju prazni indeksirani
+red bez pristupa povijesti/datasetu, verzije/status/maturity, sljedeći ciklus,
+live/replay scope, točnu grace granicu, stabilan redoslijed, dva horizonta unutar
+jednog kandidatskog limita te cancellation/invalid limit. Postojeći stock
+izračuni i availability testovi ostaju uključeni. Obje klase sada ulaze u
+`verify-review-checks.ps1 -Scope Strategy`. Konačno: **Release build 0 upozorenja
+i 0 grešaka, 932/932 testova solutiona, 275/275 Strategy provjera**.
+
+**Granica zaključka:** sanitizirani runtime log za SELECT od 153,92 s ne sadrži
+identitet metode ni SQL tekst. Potvrđena je konkretna neučinkovitost jednog
+relevantnog workera, ali ne da je on jedini uzrok tog događaja, povremenog SQLite
+commita od gotovo dvije sekunde ili hladnog journal učitavanja. Poslije zasebne
+objave treba promatrati novi startup i ponavljanje SELECT outliera; ako ostanu,
+sljedeća provjera je FX watermark upit i ciljana dijagnostika identiteta upita.
+
+**Kolektor nije mijenjan:** isti PID 8360, Infrastructure SHA-256 `5AF6EE8A…`, svih
+šest zabrana naloga, konfiguracije i N5 rezervacije ostaju isti. U 11:28:58 feed
+i recovery su Healthy, baza i dalje ima nula naloga/izvršenja/tradeova/modela.
+Journal je dubine **2.556**, s istim checkpointom; puni 4.096 checkpoint još nije
+opažen. Mjerenje i dalje počinje u **11:05**:
+
+| Uzorak | Tick izvještaji / događaji | Flush max | Durable max | Pipeline max | Red max |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Prije offline build/proba, do 11:21:02 | 16 / 52.571 | 149,60 ms | 5.252,08 ms | 10,91 ms | 5,93 ms |
+| Do 11:28:58, uključujući razvojno opterećenje | 24 / 72.869 | 394,27 ms | 5.463,78 ms | 10,91 ms | 64,95 ms |
+
+U oba izvještaja ostaje 1.013 source-age >2 s događaja iz ranijeg incidenta.
+Nema processing/storage grešaka, ali to nije prihvat potpunosti feeda. Buildovi,
+ograničene probe i testovi od **11:21:02 do 11:28:04** dijele računalo s kolektorom;
+njihovi prozori/outlieri nisu obrisani niti proglašeni reprezentativnom čistom
+sesijom. Izvještaji su po vremenu objave minute; rubne minute mogu prelaziti
+granice. Za puni N3 još trebaju dovoljan aktivni uzorak, prirodni checkpoint,
+objašnjenje incidenata i hladni restart. Nova ispravka ostaje offline dok se
+postojeće mjerenje ne pregleda i ne napravi zasebna kontrolirana objava.
+[Strukturirani dokaz](evidence/n3-empty-label-queue-2026-12-11.json) veže query
+planove, VM limit, kod/binarne hashove, testove i nepromijenjen runtime.

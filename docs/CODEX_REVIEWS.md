@@ -36,6 +36,15 @@ The Strategy selection includes `ParquetManifestJournalTests`: interrupted batch
 publication/retry, concurrent capture, metadata integrity and stock/FX replay
 compatibility. See [manifest format and deployment limits](MANIFEST_JOURNAL.md).
 
+The Strategy selection also includes `CandidateResearchServiceTests` and
+`CandidateLabelQueueTests`. They cover stock label persistence/calculation,
+availability, an empty mature-label queue without candidate-history reads,
+the existing SQLite pending/time index, later maturity, live/replay scope,
+version filtering, grace boundaries, stable ordering, multi-horizon candidate
+limits and cancellation. The fast empty-queue probe does not change label
+semantics or optimize the existing nonempty candidate query. See the
+[N3 query investigation](N3_COLLECTION_LATENCY.md#prazan-red-labela--11122026).
+
 ## Existing real-data workflow (separate from the runner)
 
 Read `docs/N5_DATASET_READINESS.md` and the current reserved split JSON before

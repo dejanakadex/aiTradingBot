@@ -188,6 +188,14 @@ namespace TradingBot.Infrastructure.Services
             var limit = maximumCandidates ?? _settings.BatchSize;
             if (limit <= 0) throw new ArgumentOutOfRangeException(nameof(maximumCandidates));
             await using var db = await _dbFactory.CreateDbContextAsync(cancellationToken).ConfigureAwait(false);
+            // FX shadow candidates deliberately have no generic labels. The candidate-first
+            // EXISTS query below can scan their entire history even when the label queue is empty.
+            // Probe the indexed label queue first; a later insertion is picked up next cycle.
+            // Replay scope and deterministic candidate ordering remain enforced by the query below.
+            if (!await db.CandidateLabelRecords.AnyAsync(label =>
+                label.Status == CandidateLabelStatus.Pending && label.LabelVersion == LabelVersion
+                && label.WindowEndUtc <= maturityCutoff, cancellationToken).ConfigureAwait(false))
+                return 0;
             var query = db.ResearchCandidateRecords
                 .Include(item => item.Labels)
                 .Where(item => item.Labels.Any(label => label.Status == CandidateLabelStatus.Pending && label.LabelVersion == LabelVersion && label.WindowEndUtc <= maturityCutoff));
