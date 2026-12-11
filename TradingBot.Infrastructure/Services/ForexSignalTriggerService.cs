@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Globalization;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
@@ -88,10 +89,13 @@ public sealed class ForexSignalTriggerService
             // All decisions for one bar are committed atomically. Resume this exact contract's last completed bar.
             var featureVersion = _inputs.Compute(instrument.InstrumentId, selection.IntervalSeconds, now)?.FeatureVersion;
             var version = detector.Version + "+" + profile.Version;
-            var source = await db.ResearchCandidateRecords.AsNoTracking()
-                .Where(x => x.ReplayRunId == replayRunId && x.InstrumentId == instrument.InstrumentId && x.StrategyId == selection.StrategyId
-                    && x.Timeframe == selection.Timeframe && x.PatternVersion == version && x.FeatureVersion == featureVersion)
-                .OrderByDescending(x => x.SourceEventId).Select(x => x.SourceEventId).FirstOrDefaultAsync(token).ConfigureAwait(false);
+            var started = Stopwatch.GetTimestamp();
+            var source = await LatestSource(db, replayRunId, instrument.InstrumentId, selection.StrategyId, selection.Timeframe,
+                version, featureVersion).FirstOrDefaultAsync(token).ConfigureAwait(false);
+            _logs.CreateLogger<ForexSignalTriggerService>().LogInformation(
+                "FX watermark lookup Instrument={Instrument} Strategy={Strategy} Timeframe={Timeframe} Replay={Replay} Found={Found} Milliseconds={Milliseconds}",
+                instrument.InstrumentId, selection.StrategyId, selection.Timeframe, replayRunId.HasValue, source != null,
+                Stopwatch.GetElapsedTime(started).TotalMilliseconds);
             if (source != null && DateTime.TryParseExact(source.Split('|')[^1], "O", CultureInfo.InvariantCulture,
                 DateTimeStyles.RoundtripKind, out var resume))
                 lock (_processed) _processed[key] = resume;
@@ -153,6 +157,13 @@ public sealed class ForexSignalTriggerService
         }
         return output;
     }
+
+    internal static IQueryable<string> LatestSource(TradingBotDbContext db, Guid? replayRunId, string instrumentId,
+        string strategyId, Timeframe timeframe, string patternVersion, string? featureVersion) =>
+        db.ResearchCandidateRecords.AsNoTracking()
+            .Where(x => x.ReplayRunId == replayRunId && x.InstrumentId == instrumentId && x.StrategyId == strategyId
+                && x.Timeframe == timeframe && x.PatternVersion == patternVersion && x.FeatureVersion == featureVersion)
+            .OrderByDescending(x => x.SourceEventId).Select(x => x.SourceEventId);
 
     private static PatternEvaluation WithSignalVersion(PatternEvaluation x, string signalVersion, Dictionary<string, string> extra)
     {

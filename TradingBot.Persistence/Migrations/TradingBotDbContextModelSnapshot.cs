@@ -1480,6 +1480,8 @@ namespace TradingBot.Persistence.Migrations
                     b.HasIndex("InstrumentId", "StrategyId", "Timeframe", "Direction", "EvaluatedAtUtc");
                     b.HasIndex("ReplayRunId", "InstrumentId", "StrategyId", "Timeframe", "DecisionStage", "Outcome", "EvaluatedAtUtc")
                         .HasDatabaseName("IX_ResearchCandidate_FxCooldown");
+                    b.HasIndex("ReplayRunId", "InstrumentId", "StrategyId", "Timeframe", "PatternVersion", "FeatureVersion", "SourceEventId")
+                        .HasDatabaseName("IX_ResearchCandidate_FxWatermark");
                     b.ToTable("ResearchCandidateRecords");
                 });
 

@@ -319,6 +319,8 @@ namespace TradingBot.Persistence
                 b.HasIndex(x => new { x.InstrumentId, x.StrategyId, x.Timeframe, x.Direction, x.EvaluatedAtUtc });
                 b.HasIndex(x => new { x.ReplayRunId, x.InstrumentId, x.StrategyId, x.Timeframe, x.DecisionStage, x.Outcome, x.EvaluatedAtUtc })
                     .HasDatabaseName("IX_ResearchCandidate_FxCooldown");
+                b.HasIndex(x => new { x.ReplayRunId, x.InstrumentId, x.StrategyId, x.Timeframe, x.PatternVersion, x.FeatureVersion, x.SourceEventId })
+                    .HasDatabaseName("IX_ResearchCandidate_FxWatermark");
                 b.Property(x => x.InstrumentId).UseCollation("NOCASE");
                 b.HasMany(x => x.Labels)
                     .WithOne(x => x.ResearchCandidate)

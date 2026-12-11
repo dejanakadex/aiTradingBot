@@ -18,7 +18,7 @@ $strategy = @(
     'ForexReplayCoverageTests', 'ForexStreamingReplayTests', 'ForexResearchTests',
     'ForexResearchPreparationTests', 'DeterministicReplayServiceTests', 'ReplayTradeSimulatorTests',
     'CandidateLabelCalculatorTests', 'CandidateResearchServiceTests', 'CandidateLabelQueueTests', 'ResearchEvaluationCalculatorTests',
-    'ResearchEvaluationServiceTests', 'NumericalModelServiceTests', 'StockCompatibilityBaselineTests'
+    'ResearchEvaluationServiceTests', 'NumericalModelServiceTests', 'StockCompatibilityBaselineTests', 'ForexWatermarkIndexTests'
 )
 $orders = @(
     'OrderManagerTests', 'FakeIbkrOrderLifecycleTests', 'IbkrForexLifecycleAdapterTests',
