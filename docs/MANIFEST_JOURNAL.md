@@ -113,6 +113,20 @@ durability are not certified by these tests.
 
 ## Offline verification and deployment boundary
 
+Checkpoint revalidation uses the writer's private, previously verified generation
+only when its exact head hash still matches. Every referenced checkpoint/delta is
+reopened and SHA-256 checked, with at most 16 concurrent readers and bounded pooled
+buffers. Only then can that identical inventory be reused without reparsing/indexing
+it. A different head uses the full reader. Missing/corrupt metadata or cancellation
+prevents publication; all readers are joined before releasing the writer. Cache and
+reference updates happen only after atomic head publication. Public capture/read/verify
+still reload the complete chain, and cold startup still uses the original reader.
+
+`DatasetJournalValidation` (7302) records elapsed validation time, metadata count/bytes,
+concurrency limit and slowest file read+hash. Concurrent durations are not summed as
+wall time. The existing `DatasetJournalLoad` event remains for full loads. Neither
+the format, 4,096 interval, write-through/flush behavior nor N5 inputs change.
+
 Use the existing procedure, with no broker or operational database:
 
 ```powershell

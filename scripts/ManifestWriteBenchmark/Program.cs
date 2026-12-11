@@ -17,7 +17,7 @@ var mode = "legacy";
 var depth = 1650;
 for (var i = 0; i < args.Length; i += 2)
 {
-    if (i + 1 == args.Length) throw new ArgumentException("Expected --counts N,N,N, --samples N, --mode legacy/journal/journal-load or --depth N.");
+    if (i + 1 == args.Length) throw new ArgumentException("Expected --counts N,N,N, --samples N, --mode legacy/journal/journal-load/journal-checkpoint or --depth N.");
     switch (args[i])
     {
         case "--counts": counts = args[i + 1].Split(',').Select(int.Parse).ToArray(); break;
@@ -29,18 +29,20 @@ for (var i = 0; i < args.Length; i += 2)
 }
 if (counts.Length is < 1 or > 5 || counts.Distinct().Count() != counts.Length
     || counts.Any(x => x is < 1 or > 250000) || samples is < 1 or > 10 || depth is < 0 or > 4095
-    || mode is not ("legacy" or "journal" or "journal-load"))
-    throw new ArgumentException("Use 1-5 distinct counts in 1..250000, 1-10 samples, depth 0..4095 and legacy/journal/journal-load mode.");
-if (mode != "journal-load" && args.Contains("--depth"))
-    throw new ArgumentException("--depth applies only to journal-load mode.");
+    || mode is not ("legacy" or "journal" or "journal-load" or "journal-checkpoint"))
+    throw new ArgumentException("Use 1-5 distinct counts in 1..250000, 1-10 samples, depth 0..4095 and legacy/journal/journal-load/journal-checkpoint mode.");
+if (mode is not ("journal-load" or "journal-checkpoint") && args.Contains("--depth"))
+    throw new ArgumentException("--depth applies only to journal-load/checkpoint mode.");
+if (mode == "journal-checkpoint" && depth < 1)
+    throw new ArgumentException("Checkpoint benchmark needs depth 1..4095 before the measured write.");
 if (!File.Exists("TradingBot.sln")) throw new InvalidOperationException("Run from the repository root.");
 var root = Path.GetFullPath(Path.Combine("TestResults", "manifest-write-benchmark", Guid.NewGuid().ToString("N")));
 Directory.CreateDirectory(root);
 await File.WriteAllTextAsync(Path.Combine(root, "NOT-A-REPLAY-DATASET.txt"),
     "Synthetic manifest inventory; old entries have no files. Never use as research/training input.\n");
-if (mode == "journal-load")
+if (mode is "journal-load" or "journal-checkpoint")
 {
-    await JournalLoadBenchmark.RunAsync(root, counts, samples, depth);
+    await JournalLoadBenchmark.RunAsync(root, counts, samples, depth, mode == "journal-checkpoint");
     return;
 }
 var json = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };

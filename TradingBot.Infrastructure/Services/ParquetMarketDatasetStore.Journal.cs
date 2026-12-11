@@ -25,7 +25,7 @@ public sealed partial class ParquetMarketDatasetStore
     private sealed record JournalRoot(string Format, string Files, JournalState State, string Sha256);
     private sealed record JournalDelta(JournalFile? Previous, List<DatasetFileManifestEntry> Entries);
     private sealed record JournalCache(string RootHash, JournalState State, DatasetManifest Manifest,
-        Dictionary<string, DatasetFileManifestEntry> Index);
+        Dictionary<string, DatasetFileManifestEntry> Index, List<JournalFile> Metadata);
     private sealed class CaptureClock : IClock { public DateTime UtcNow => DateTime.UtcNow; }
 
     internal static bool IsJournalRoot(byte[] raw)
@@ -127,11 +127,7 @@ public sealed partial class ParquetMarketDatasetStore
     private async Task<byte[]> ReadJournalFileAsync(JournalFile reference, CancellationToken token,
         JournalLoadTimings? timings = null, bool checkpoint = false)
     {
-        if (reference == null || reference.Sha256 == null || reference.Sha256.Length != 64
-            || !reference.Sha256.All(Uri.IsHexDigit)
-            || reference.Path != $"{JournalDirectory}/{reference.Sha256}.json")
-            throw new InvalidDataException("Journal reference is invalid or escapes its directory.");
-        var path = ResolveManifestPath(reference.Path);
+        var path = ResolveJournalFile(reference);
         var started = Stopwatch.GetTimestamp();
         var raw = await File.ReadAllBytesAsync(path, token).ConfigureAwait(false);
         var readMs = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
@@ -147,6 +143,15 @@ public sealed partial class ParquetMarketDatasetStore
         if (!hash.Equals(reference.Sha256, StringComparison.Ordinal))
             throw new InvalidDataException("Journal metadata SHA-256 mismatch.");
         return raw;
+    }
+
+    private string ResolveJournalFile(JournalFile reference)
+    {
+        if (reference == null || reference.Sha256 == null || reference.Sha256.Length != 64
+            || !reference.Sha256.All(Uri.IsHexDigit)
+            || reference.Path != $"{JournalDirectory}/{reference.Sha256}.json")
+            throw new InvalidDataException("Journal reference is invalid or escapes its directory.");
+        return ResolveManifestPath(reference.Path);
     }
 
     private async Task<JournalCache> LoadJournalAsync(JournalRoot root, CancellationToken token)
@@ -166,12 +171,14 @@ public sealed partial class ParquetMarketDatasetStore
         foreach (var entry in manifest.Files) AddIndex(entry);
         timings.IndexMs += Stopwatch.GetElapsedTime(phase).TotalMilliseconds;
         var stack = new Stack<JournalDelta>();
+        var metadata = new List<JournalFile>(root.State.Depth + 1) { root.State.Checkpoint };
         var next = root.State.Tail;
         var visited = new HashSet<string>(StringComparer.Ordinal);
         for (var n = 0; n < root.State.Depth; n++)
         {
             if (next == null || !visited.Add(next.Path)) throw new InvalidDataException("Missing or cyclic journal chain.");
             var deltaBytes = await ReadJournalFileAsync(next, token, timings).ConfigureAwait(false);
+            metadata.Add(next);
             phase = Stopwatch.GetTimestamp();
             var delta = JsonSerializer.Deserialize<JournalDelta>(deltaBytes, ManifestJsonOptions)
                 ?? throw new InvalidDataException("Journal delta is null.");
@@ -190,7 +197,7 @@ public sealed partial class ParquetMarketDatasetStore
             manifest.Files.Count, root.State.Depth, timings.MetadataFiles, timings.MetadataBytes,
             Stopwatch.GetElapsedTime(total).TotalMilliseconds, timings.CheckpointReadMs, timings.DeltaReadMs,
             timings.HashMs, timings.CheckpointJsonMs, timings.DeltaJsonMs, timings.IndexMs);
-        return new JournalCache("", root.State, manifest, index);
+        return new JournalCache("", root.State, manifest, index, metadata);
 
         void AddIndex(DatasetFileManifestEntry entry)
         {
@@ -239,20 +246,33 @@ public sealed partial class ParquetMarketDatasetStore
         var updated = ToUtc(_clock.UtcNow);
         JournalState next;
         DatasetManifest? checkpoint = null;
+        JournalFile published;
         if (state == null || state.Depth + 1 >= _settings.ManifestJournalCheckpointBatches)
         {
-            // Revalidate the entire pinned generation before checkpointing; corruption must not be hidden by a cache.
+            // Same generation: rehash EVERY underlying file, then reuse the already structurally
+            // validated inventory. A different head requires the full reader; cache is never evidence alone.
             if (state != null)
-                manifest = (await LoadJournalAsync(ParseRoot((await ReadRootAsync(token))!), token)).Manifest;
+            {
+                var previous = await ReadRootAsync(token) ?? throw new InvalidDataException("Journal head disappeared.");
+                var previousRoot = ParseRoot(previous);
+                if (_journalCache!.RootHash == HashBytes(previous))
+                {
+                    await RevalidateJournalAsync(_journalCache, token).ConfigureAwait(false);
+                    manifest = _journalCache.Manifest;
+                }
+                else manifest = (await LoadJournalAsync(previousRoot, token).ConfigureAwait(false)).Manifest;
+            }
             checkpoint = new DatasetManifest { SchemaVersion = _settings.SchemaVersion, DatasetVersion = manifest.DatasetVersion,
                 UpdatedAtUtc = updated, Files = manifest.Files.Concat(entries).OrderBy(x => x.RelativePath, StringComparer.Ordinal).ToList() };
             var reference = await WriteImmutableJournalAsync(JsonSerializer.SerializeToUtf8Bytes(checkpoint, ManifestJsonOptions), token);
+            published = reference;
             PublicationHook?.Invoke("JournalCheckpointPublished");
             next = new JournalState(reference, null, 0, updated);
         }
         else
         {
             var reference = await WriteImmutableJournalAsync(JsonSerializer.SerializeToUtf8Bytes(new JournalDelta(state.Tail, entries), ManifestJsonOptions), token);
+            published = reference;
             PublicationHook?.Invoke("JournalDeltaPublished");
             next = state with { Tail = reference, Depth = state.Depth + 1, UpdatedAtUtc = updated };
         }
@@ -264,11 +284,12 @@ public sealed partial class ParquetMarketDatasetStore
         // Cache updates happen only after the single root replacement commits the entire batch.
         if (checkpoint != null)
             _journalCache = new JournalCache(HashBytes(raw), next, checkpoint,
-                checkpoint.Files.ToDictionary(x => x.RelativePath, StringComparer.Ordinal));
+                checkpoint.Files.ToDictionary(x => x.RelativePath, StringComparer.Ordinal), [published]);
         else
         {
             foreach (var entry in entries) { manifest.Files.Add(entry); _journalCache!.Index.Add(entry.RelativePath, entry); }
             manifest.UpdatedAtUtc = updated;
+            _journalCache!.Metadata.Add(published);
             _journalCache = _journalCache! with { RootHash = HashBytes(raw), State = next };
         }
         _logger.LogInformation("Committed dataset journal with {FileCount} files, depth {JournalDepth}, checkpoint {CheckpointCreated} and head SHA-256 {HeadHash}.",
@@ -277,7 +298,8 @@ public sealed partial class ParquetMarketDatasetStore
 
     private async Task<JournalFile> WriteImmutableJournalAsync(byte[] raw, CancellationToken token)
     {
-        var reference = new JournalFile($"{JournalDirectory}/{HashBytes(raw)}.json", HashBytes(raw));
+        var hash = HashBytes(raw);
+        var reference = new JournalFile($"{JournalDirectory}/{hash}.json", hash);
         var path = ResolveManifestPath(reference.Path);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         if (File.Exists(path)) { _ = await ReadJournalFileAsync(reference, token); return reference; }

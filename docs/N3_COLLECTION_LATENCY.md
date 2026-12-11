@@ -953,3 +953,11 @@ Pregled/hashiranje/testovi od **14:15 do 14:22 Zagreb** dodatno opterećuju isto
 računalo i treba ih označiti u sljedećem mjerenju. Nema restarta, publisha, naloga,
 promjene runtime postavki ili N5 rezervacije. [Strukturirani dokaz](evidence/n3-afternoon-checkpoint-2026-12-11.json)
 veže rezultate, faze, hashove, testove i ograničenja.
+
+## Optimizacija provjere checkpointa
+
+Writer pamti reference iz već provjerenog lanca za istu generaciju. Prije objave ponovo otvara svaku datoteku i računa SHA-256, uz najviše 16 istodobnih čitanja. Ponovno koristi inventar tek nakon uspješne provjere svih referenci i identiteta generacije. Promjena formata ili postavki nije potrebna. Hladno učitavanje i javno čitanje i dalje prolaze cijeli lanac. Testovi uključuju oštećenje i nedostajanje datoteke unutar lanca, očuvanje starog heada, sigurno ponavljanje te završetak svih čitanja pri otkazivanju.
+
+Na sintetičkom inventaru s 250.000 početnih unosa i dubinom 4.095 medijani dvaju pokretanja stare verzije bili su 2,23 s i 3,07 s. Tri završna mjerenja nove verzije dala su 1,31 / 1,67 / 1,14 s uz jednake izlazne hashove za odgovarajuće uzorke. Zagrijani OS cache i dijeljeno računalo ograničavaju usporedbu. Release build nema upozorenja ni grešaka. Prošlo je 941/941 testova, 284/284 Strategy provjere i IBKR publish guard. Lokalni paket je provjeren i pripremljen za objavu.
+
+Aktivni kolektor do ove provjere nije mijenjan. Oko 19:12–19:13 Zagreb postojeća je verzija više puta izgubila referentnu pretplatu nakon kratkotrajnog oporavka. Taj interval nije stabilan N3 uzorak. Prihvat traži novo mjerenje nakon kontrolirane objave, s prirodnim checkpointom i zasebnim hladnim startom. Svih šest N5 rezervacija zadržava izvorne hashove. [Dokaz](evidence/n3-checkpoint-optimization-2026-12-11.json).

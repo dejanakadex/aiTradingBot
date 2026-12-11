@@ -183,7 +183,10 @@ public sealed class ParquetManifestJournalTests : IDisposable, IClock
     [InlineData(65535)]
     [InlineData(65536)]
     [InlineData(65537)]
+    [InlineData(131071)]
     [InlineData(131072)]
+    [InlineData(131073)]
+    [InlineData(262145)]
     public async Task SmallAndLargeDeltasPreserveGenerationAndRejectTrailingCorruption(int metadataBytes)
     {
         var writer = Store(interval: 20);
@@ -211,10 +214,18 @@ public sealed class ParquetManifestJournalTests : IDisposable, IClock
         Assert.True((await Store(false).VerifyAsync()).IsValid);
         Assert.Equal(4, JsonSerializer.Deserialize<DatasetManifest>(await ParquetMarketDatasetStore.CaptureManifestAsync(root), Json)!.Files.Count);
         Assert.Equal(committedHead, File.ReadAllBytes(Head));
+        // Populate a writer-owned cache containing the padded delta, then force its checkpoint.
+        var cachedWriter = Store(interval: 3);
+        await cachedWriter.WriteBatchAsync(Records(2));
+        committedHead = File.ReadAllBytes(Head);
         File.AppendAllText(Path.Combine(root, relative), " ");
         await Assert.ThrowsAsync<InvalidDataException>(() => Store(false).GetManifestAsync());
         await Assert.ThrowsAsync<InvalidDataException>(() => Store().WriteBatchAsync(Records(2)));
+        await Assert.ThrowsAsync<InvalidDataException>(() => cachedWriter.WriteBatchAsync(Records(3)));
         Assert.Equal(committedHead, File.ReadAllBytes(Head));
+        File.WriteAllBytes(Path.Combine(root, relative), bytes);
+        await cachedWriter.WriteBatchAsync(Records(3));
+        Assert.Equal(8, (await Store(false).VerifyAsync()).RowCount);
     }
 
     [Fact]
@@ -230,6 +241,92 @@ public sealed class ParquetManifestJournalTests : IDisposable, IClock
         var entry = (await writer.GetManifestAsync()).Files[0];
         File.AppendAllText(Path.Combine(root, entry.RelativePath), "corrupt");
         await Assert.ThrowsAsync<InvalidDataException>(() => writer.WriteBatchAsync(Records(0)));
+    }
+
+    [Theory]
+    [InlineData("checkpoint", false)]
+    [InlineData("middle", false)]
+    [InlineData("tail", false)]
+    [InlineData("middle", true)]
+    public async Task WarmCheckpointRehashesAllMetadataAndPreservesHeadOnFailure(string target, bool missing)
+    {
+        const int interval = 7;
+        var writer = Store(interval: interval);
+        for (var n = 0; n < interval; n++) await writer.WriteBatchAsync(Records(n));
+        var originalHead = File.ReadAllBytes(Head);
+        var state = JsonNode.Parse(originalHead)!["state"]!;
+        var reference = state[target == "checkpoint" ? "checkpoint" : "tail"]!;
+        if (target == "middle")
+            for (var n = 0; n < 3; n++)
+                reference = JsonNode.Parse(File.ReadAllText(Path.Combine(root, reference["path"]!.GetValue<string>())))!["previous"]!;
+        var path = Path.Combine(root, reference["path"]!.GetValue<string>());
+        var original = File.ReadAllBytes(path);
+        if (missing) File.Delete(path); else File.AppendAllText(path, " ");
+        if (missing) await Assert.ThrowsAsync<FileNotFoundException>(() => writer.WriteBatchAsync(Records(interval)));
+        else await Assert.ThrowsAsync<InvalidDataException>(() => writer.WriteBatchAsync(Records(interval)));
+        Assert.Equal(originalHead, File.ReadAllBytes(Head));
+        File.WriteAllBytes(path, original);
+        await writer.WriteBatchAsync(Records(interval));
+        Assert.Equal(0, JsonNode.Parse(File.ReadAllBytes(Head))!["state"]!["depth"]!.GetValue<int>());
+        Assert.Equal(2 * (interval + 1), (await Store(false).VerifyAsync()).RowCount);
+        Assert.Equal(2 * interval, JsonSerializer.Deserialize<DatasetManifest>(
+            await CapturePinned(originalHead), Json)!.Files.Count);
+
+        async Task<byte[]> CapturePinned(byte[] pinned)
+        {
+            var current = File.ReadAllBytes(Head);
+            try { File.WriteAllBytes(Head, pinned); return await ParquetMarketDatasetStore.CaptureManifestAsync(root); }
+            finally { File.WriteAllBytes(Head, current); }
+        }
+    }
+
+    [Fact]
+    public async Task ParallelCheckpointCancellationJoinsBoundedReadersBeforeReleasingWriter()
+    {
+        var limit = ParquetMarketDatasetStore.JournalValidationConcurrency;
+        var interval = limit * 2 + 1;
+        var writer = Store(interval: interval);
+        for (var n = 0; n < interval; n++) await writer.WriteBatchAsync(Records(n));
+        var before = File.ReadAllBytes(Head);
+        using var cts = new CancellationTokenSource();
+        var allStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        int active = 0, started = 0;
+        writer.JournalValidationReadHook = async (_, token) =>
+        {
+            Interlocked.Increment(ref active);
+            if (Interlocked.Increment(ref started) == limit) allStarted.TrySetResult();
+            try { await Task.Delay(Timeout.Infinite, token); }
+            finally { Interlocked.Decrement(ref active); }
+        };
+        var pending = writer.WriteBatchAsync(Records(interval), cts.Token);
+        try
+        {
+            await allStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.Equal(limit, Volatile.Read(ref active));
+            Assert.Equal(limit, Volatile.Read(ref started));
+        }
+        finally { cts.Cancel(); }
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => pending);
+        Assert.Equal(0, Volatile.Read(ref active));
+        Assert.Equal(before, File.ReadAllBytes(Head));
+        writer.JournalValidationReadHook = null;
+        await writer.WriteBatchAsync(Records(interval));
+        Assert.Equal(2 * (interval + 1), (await Store(false).VerifyAsync()).RowCount);
+    }
+
+    [Fact]
+    public async Task WarmCheckpointUsesEveryReferenceAndCannotAdoptMutatedPublicManifest()
+    {
+        var writer = Store(interval: 5);
+        for (var n = 0; n < 5; n++) await writer.WriteBatchAsync(Records(n));
+        // GetManifest exposes a separate verified inventory, not writer-owned cache.
+        (await writer.GetManifestAsync()).Files.Clear();
+        var reads = new System.Collections.Concurrent.ConcurrentBag<string>();
+        writer.JournalValidationReadHook = (path, _) => { reads.Add(path); return Task.CompletedTask; };
+        await writer.WriteBatchAsync(Records(5));
+        Assert.Equal(5, reads.Count); // One checkpoint and four deltas, all distinct.
+        Assert.Equal(reads.Count, reads.Distinct().Count());
+        Assert.Equal(12, (await Store(false).VerifyAsync()).RowCount);
     }
 
     [Fact]

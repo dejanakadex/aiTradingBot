@@ -1,0 +1,146 @@
+{
+  "sourceBase": "8516ff4b831dce60059ad06e035071f289a93667",
+  "productionBefore": "5AF6EE8ADD0EEBFD716A4EE0FC03004889F9B709C69F58CA9870EDFD3BE5F34D",
+  "stagedSha256": "F0A31EA529843172262D1DFA31AE8D056907BB90CFE6E8FC8841F3139E3570F4",
+  "data": "Synthetic seed, 250000 entries, depth 4095, 3 writes per run, warm shared machine; intermediate candidate included. No cold-start or runtime acceptance claim.",
+  "benchmarks": {
+    "baseline": {
+      "reportSha256": "1BDD337285C527406673E861E63F51B18B55678FD5E44DC8BC0D797A4AA30686",
+      "writeMs": [
+        2478.2423,
+        2234.2508,
+        2204.0923
+      ],
+      "validationMs": [
+        1654.4616,
+        1499.2718,
+        1476.0872
+      ],
+      "inventoryHashes": [
+        "9DA79637A0B83621CD7A1F8D86543900B3BDC9E2FCA5AF2386336E676A62F4AD",
+        "A68716BE8B5312DE2E9A50D0149E99B371B38BF2D24233BCFA645DE7428D5CFF",
+        "008F35A65A0E42D359C6C361804D8244048893165EEFF9132D315D69CA3BE90A"
+      ]
+    },
+    "candidate": {
+      "reportSha256": "702F5B22AA9A5CD462F0281618E2E756DCB3AB9920CA0CCFE13080E79E1DEDCC",
+      "writeMs": [
+        2173.8256,
+        1833.0502,
+        1314.2366
+      ],
+      "validationMs": [
+        619.7231,
+        443.6929,
+        416.0484
+      ],
+      "inventoryHashes": [
+        "9DA79637A0B83621CD7A1F8D86543900B3BDC9E2FCA5AF2386336E676A62F4AD",
+        "A68716BE8B5312DE2E9A50D0149E99B371B38BF2D24233BCFA645DE7428D5CFF",
+        "008F35A65A0E42D359C6C361804D8244048893165EEFF9132D315D69CA3BE90A"
+      ]
+    },
+    "baseline-repeat": {
+      "reportSha256": "006F161B1283D058E039BC502DE0B1285EAAAA45B57D20C3634DC18DC04EA7E0",
+      "writeMs": [
+        3246.346,
+        2980.1518,
+        3071.5394
+      ],
+      "validationMs": [
+        2282.0884,
+        2148.0045,
+        2241.8428
+      ],
+      "inventoryHashes": [
+        "9DA79637A0B83621CD7A1F8D86543900B3BDC9E2FCA5AF2386336E676A62F4AD",
+        "A68716BE8B5312DE2E9A50D0149E99B371B38BF2D24233BCFA645DE7428D5CFF",
+        "008F35A65A0E42D359C6C361804D8244048893165EEFF9132D315D69CA3BE90A"
+      ]
+    },
+    "candidate-repeat": {
+      "reportSha256": "070E5364F2F0BA8F6704CBDAE85EED1B3CC68616AA1412624DD3CB1CF97996C9",
+      "writeMs": [
+        1704.3541,
+        2307.853,
+        1358.6993
+      ],
+      "validationMs": [
+        459.1302,
+        426.1527,
+        403.6982
+      ],
+      "inventoryHashes": [
+        "9DA79637A0B83621CD7A1F8D86543900B3BDC9E2FCA5AF2386336E676A62F4AD",
+        "A68716BE8B5312DE2E9A50D0149E99B371B38BF2D24233BCFA645DE7428D5CFF",
+        "008F35A65A0E42D359C6C361804D8244048893165EEFF9132D315D69CA3BE90A"
+      ]
+    },
+    "final-benchmark": {
+      "reportSha256": "0D1465767DEE0F66336EA7CCBAC331082889998A17C5572A3FEDF10CFE055DE1",
+      "writeMs": [
+        1312.8099,
+        1667.6674,
+        1139.6765
+      ],
+      "validationMs": [
+        363.0806,
+        287.9125,
+        276.6561
+      ],
+      "inventoryHashes": [
+        "9DA79637A0B83621CD7A1F8D86543900B3BDC9E2FCA5AF2386336E676A62F4AD",
+        "A68716BE8B5312DE2E9A50D0149E99B371B38BF2D24233BCFA645DE7428D5CFF",
+        "008F35A65A0E42D359C6C361804D8244048893165EEFF9132D315D69CA3BE90A"
+      ]
+    }
+  },
+  "fullTests": {
+    "total": "941",
+    "executed": "941",
+    "passed": "941",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "strategyTests": {
+    "passed": 284,
+    "executed": 284,
+    "total": 284,
+    "failed": 0
+  },
+  "fullTrxSha256": "4AA4550C56141D4636DEECA7287963DE997242567DD07ACBC3316AB4347CBB7A",
+  "n5ReservationHashes": {
+    "n5-reserved-splits-2026-11-23.json": "5A4CEFD00727F102DCF9EC2D8014A2089B714C2CC8FAC5F3DA1B4DCB9D1CCEA9",
+    "n5-reserved-splits-v2-2026-11-25.json": "C9F25272147AA0CCD24D80B3AD484D7D3DEA426AFB6233519149B19C3D738EFB",
+    "n5-reserved-splits-v3-2026-11-30.json": "A2534837EF271DD2E6AEAECB83CEEF5720C130669DE4224D149774E4323D7625",
+    "n5-reserved-splits-v4-2026-12-03.json": "8EE03F742C541836A759A2529E2AF00D4DC0590D27179BE048401CB0CF3D15B5",
+    "n5-reserved-splits-v5-2026-12-07.json": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+    "n5-reserved-splits-v6-2026-12-09.json": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6"
+  },
+  "configHashes": {
+    "appsettings.Development.json": "2F962AFB0C211AD8148ABE63029BB390C3E637C40D265B57C9E29E66FDA90651",
+    "appsettings.ForexCollection.json": "5B2186B7C5F2BC300B4C651865CA58A5C87C1703D2F9A9D4BA54AF4A3EC4667D",
+    "appsettings.json": "5383A4F11A16027E44D193B534F9237A181B7016455D4F77B385DE9BEFE963B2",
+    "nlog.config": "CF348B48777C824317EE05820C32898EE2560D4F2D4A2C252EF4C6DECB76F4E0"
+  },
+  "feedBeforeDeployment": [
+    {
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "state": "Stopped",
+      "canUsePrices": false,
+      "updatedUtc": "2026-12-11T18:13:10.5089279Z"
+    }
+  ],
+  "deployed": false
+}

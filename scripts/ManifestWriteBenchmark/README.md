@@ -24,12 +24,31 @@ cache is **not** purged. This does not reproduce a machine reboot or certify the
 observed 25-second startup stall as fixed. Full checkpoint creation and publication
 remain covered separately by `--mode journal`.
 
+For a full checkpoint with a warm writer and 4,095 pending delta references:
+
+```powershell
+dotnet run --project scripts/ManifestWriteBenchmark/ManifestWriteBenchmark.csproj -c Release -- --counts 250000 --samples 3 --mode journal-checkpoint --depth 4095
+```
+
+This mode seeds depth minus one, performs one preparation append to populate the
+writer cache, then times the next real `WriteBatchAsync` including revalidation,
+sorting/serialization, durable checkpoint and atomic head publication. The existing
+reader independently verifies the resulting inventory and newly written Parquet
+hashes outside timing. Each sample restores the same seed head only within the new
+synthetic root; it never resets or forces the active collector. Preparation time is
+reported separately. Samples deliberately contain different deterministic batches;
+compare matching sample inventory hashes across builds. Both the old full-load
+and new revalidation diagnostic events are captured. Keep slow/first samples.
+
+Depth is 1–4095 for this mode. This is still a warm OS-cache test on a shared machine,
+not reproduction of the observed 51-second runtime stall or a cold-start acceptance.
+
 In write modes the diagnostic calls the existing `ParquetMarketDatasetStore.WriteBatchAsync` and
 reads its existing `CollectionTiming` measurements through reflection. It does not
 implement another writer, access SQLite/TWS, load a real dataset or launch Web.
 Only `--counts` (1–5 distinct values, each 1–250000), `--samples` (1–10),
-`--mode legacy|journal|journal-load` (default legacy), and `--depth` (0–4095,
-only for journal-load) are accepted. Every invocation creates a fresh directory under
+`--mode legacy|journal|journal-load|journal-checkpoint` (default legacy), and `--depth` (0–4095,
+only for journal-load/checkpoint, with checkpoint minimum 1) are accepted. Every invocation creates a fresh directory under
 `TestResults/manifest-write-benchmark`; there is no arbitrary output/data path.
 
 A small unreported case warms up the relevant reader/writer. In write modes each inventory size receives
