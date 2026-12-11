@@ -1,6 +1,6 @@
 # N3 — dijagnostika i pouzdanost prikupljanja
 
-**Aktualno 11.12.2026. u 00:25 Zagreb: N3 je otvoren.** Journal optimizacija uključena je 10.12. u 22:42; isti kolektor nakon TWS prekida ponovno ima Healthy feed. Kratki mjerni uzorak daje max flush 101,83 ms i durable 5,13 s, bez processing/storage grešaka. Još nema 60 aktivnih prozora ni periodičnog checkpointa. Povijesni prihvat 23.11. nije prihvat današnjeg povećanog inventara.
+**Aktualno 11.12.2026. ujutro: N3 ne prolazi nakon restarta.** Noćni uzorak starog procesa prolazi lokalne pragove, ali nakon Windows Update restarta prvi zapis traje 25,29 s (23,92 s učitavanje journal manifesta), durable 30,29 s. Automatski recovery pokrenuo je novi kolektor; nakon ručne TWS prijave u 10:01 feed je Healthy. Puni checkpoint i reprezentativni dnevni prihvat ostaju otvoreni. Nema naloga ni promjene N5 rezervacije.
 
 23.11.2026. **N3 prihvat prikupljanja EUR/USD u AnalysisOnly načinu je završen.** Nova sesija od 69 aktivnih minutnih prozora prolazi zadane pragove, uz hash-provjerene podatke i potvrdu pariteta stare/nove quality putanje. Fizičko SQLite/NVMe čekanje i latencija paper izvršavanja nisu proglašeni riješenima. FX-12 i 25/30/31 ostaju otvoreni; N4 je sljedeći korak, nije započet.
 
@@ -527,3 +527,66 @@ Teški lokalni build/testovi nisu ponavljani kako ne bi opteretili aktivno mjere
 vremena prozora, coverage faze, status, sigurnosne zabrane i hashove rezervacija.
 Kolektor nastavlja mjerenje; slijede najmanje 60 aktivnih prozora, stvarni checkpoint
 i reprezentativna dnevna sesija. **N3/N5/FX-12 ostaju otvoreni**, bez paper naloga.
+
+## Jutarnji reboot i hladno učitavanje — 11.12.2026.
+
+Windows događaj 1074 u **02:33:04 Zagreb** navodi `MoUsoCoreWorker.exe`, razlog
+`Operating System: Service pack (Planned)`, kod `0x80020010`; novi boot je u
+**02:33:31**. Recovery je pokrenuo kolektor **10372 u 02:33:59**, a aplikacija je
+zapisala start u 02:34:03. Ovo je stvarno opažanje oporavka nakon Windows restarta.
+TWS prijava ostaje ručna: nova pretplata stigla je u **10:00:58**, a Healthy nakon
+warmupa u **10:01:01**. Tick praznina **02:33:03–10:00:58** i warmup ostaju u SQLiteu;
+minutni backfill nije zamjena za izgubljene tickove.
+
+Izvještaji završavaju u **10:04 Zagreb**. Postojeći analyzer primijenjen je
+odvojeno na PID 25628 i 10372, bez promjene mjernog početka ili pragova.
+
+| Uzorak | Tick izvještaji / događaji | Flush max | Durable max | Lokalni pragovi |
+| --- | ---: | ---: | ---: | --- |
+| Stari PID, 23:00–02:33:59 | 158 / 140.862 | 1.602,53 ms | 6.611,67 ms | prolaze |
+| Od toga noć, 00:25–02:33:59 | 127 / 134.772 | 1.602,53 ms | 6.611,67 ms | prolaze |
+| Novi PID, uključujući oporavak | 3 / 8.627 | 25.286,15 ms | 30.293,62 ms | **ne prolaze** |
+
+Stari proces ima 146 prozora bez evidentiranog gap/boundary preklapanja; novi samo
+dva. Broj događaja odnosi se na izvještaje po vremenu kraja prozora. Dugi intervali,
+startup i prekidi nisu izbrisani. Oba procesa imaju nula processing/storage grešaka
+i nula opaženih source-age >2s u tim izvještajima. DroppedEvents=0 u coverage
+zapisima ne dokazuje da nema nedostajućih tickova.
+
+Prvi jutarnji zapis sadrži 684 retka. **ManifestRead = 23.919,22 ms (94,59% flusha)**,
+ParquetSerialize = 944,46 ms, ManifestWrite = 79,45 ms; red naraste na 2.081 događaj.
+To nije puni periodični checkpoint. `LoadForWriteAsync` na praznom procesnom cacheu
+poziva `LoadJournalAsync`, koji provjerava checkpoint i zatim redom čita lanac
+delta datoteka. Isti puni put koristi periodični checkpoint. Mjerenje ne odvaja
+čitanje checkpointa, file I/O, hashiranje, JSON, indeksiranje i GC, pa **nije
+dokazano da je svih 23,9 s disk ili SQLite**. Head na kraju ima dubinu 1.690 i isti
+početni checkpoint; prag 4.096 nije dosegnut niti mijenjan. Kratki zagrijani uzorak
+nakon 10:03 ima flush max 576,16 ms i durable 5.920,83 ms, ali ne zamjenjuje
+neuspjeli prvi zapis.
+
+SQL ostaje zaseban problem: noćni commit max **2.016,67 ms**; nakon boota SELECT
+nad ResearchCandidateRecords traje **4.483,10 ms**, prije povratka tickova. To nije
+ista operacija kao jutarnji ManifestRead. Nisu isključeni durability ili kontrole
+kvalitete. Windows Time javlja Leap=0/Stratum=5 i uspješnu sinkronizaciju u 09:07:13;
+trenutačni offset nije posebno izmjeren.
+
+Recovery daje rezultat 0 i Healthy. Installed launcher/watch hashovi odgovaraju
+pregledanom kodu; runtime profil i Infrastructure DLL jednaki su aktivaciji od
+10.12. Iz ove sesije CommandLine S4U procesa nije vidljiv: šest zabrana potvrđuje
+zakazani watcher, čiji `already running` put zahtijeva svaku zabranu. Ograničenje
+nije prikazano kao izravno očitana komandna linija. Baza ima nula naloga/izvršenja/
+tradeova/modela/odobrenja. Svih šest N5 rezervacija ima iste hashove. Novo read-only
+opažanje pravila dostupno je tek od 10:04; staru prazninu od 09:16 ne popravlja.
+
+Sljedeća dorada N3 treba reproducirati hladno učitavanje na **izoliranoj kopiji
+metapodataka**, posebno izmjeriti checkpoint/lanac/hash/JSON/indeks i smanjiti
+zastoj bez preskakanja integriteta ili skrivanja prvog zapisa. Potom provjeriti
+stock/FX regresije i atomic retry, kontrolirano objaviti te ponoviti dnevni i
+restart prihvat s punim periodičnim checkpointom. Nema nove produkcijske izmjene
+ili restarta aktivnog procesa tijekom ovog pregleda.
+
+Prethodni [CI je prošao](https://github.com/dejanakadex/aiTradingBot/actions/runs/48672520395).
+Teški lokalni testovi nisu ponavljani tijekom mjerenja; korišteni su postojeći
+analyzer, read-only SQL/status, hashovi i rules probe. [Strukturirani dokaz](evidence/n3-morning-reboot-2026-12-11.json)
+čuva odvojene izvještaje, prekide i pojedinačni spor zapis.
+**N3/N5/FX-12 ostaju otvoreni; kolektor nastavlja bez naloga.**

@@ -1,0 +1,1031 @@
+{
+  "version": "n3-morning-reboot-v1",
+  "sourceCommit": "5921fee4b61b3ea42a9b2c990f78ab98f313c5ff",
+  "runtimeSourceCommit": "9f10862fceea29bc4c3342aca37721ab2ef42ffa",
+  "capturedUtc": "2026-12-11T09:04:58.093053+00:00",
+  "reportCutoffUtc": "2026-12-11T09:04:00+00:00",
+  "scope": "Operational observation and isolated read-only FX rules renewal; no deployment, collector restart, runtime configuration, reservations, strategy outcomes or trading changes.",
+  "windowsRestart": {
+    "event1074Local": "2026-12-11T02:33:04.6349676+01:00",
+    "initiatingExecutable": "MoUsoCoreWorker.exe",
+    "reason": "Operating System: Service pack (Planned)",
+    "reasonCode": "0x80020010",
+    "bootLocal": "2026-12-11T02:33:31.5+01:00",
+    "collectorCreatedLocal": "2026-12-11T02:33:59.444503+01:00",
+    "processId": 10372
+  },
+  "recoveryProof": {
+    "taskResult": 0,
+    "logonType": "S4U",
+    "runLevel": "Limited",
+    "actions": {
+      "Execute": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "Arguments": "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\\recovery\\watch-forex-collection.ps1\" -RuntimeDirectory \"C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection\" -PaperPort 7497 -ClientId 96 -WebPort 5098"
+    },
+    "runtimeProfileHash": "5B2186B7C5F2BC300B4C651865CA58A5C87C1703D2F9A9D4BA54AF4A3EC4667D",
+    "infrastructureHash": "09246B79510AF771CA09375B77F1287791A656FDF2C91839565B03CC145B2EA0",
+    "recoveryStatus": {
+      "CheckedUtc": "2026-12-11T09:05:30.3836024Z",
+      "State": "Healthy",
+      "CanUsePrices": true,
+      "StartResult": "Collector already running: 10372.",
+      "FeedState": "Healthy",
+      "FeedUpdatedUtc": "2026-12-11T09:05:30.2484091Z"
+    },
+    "bootLocal": "2026-12-11T02:33:31.5+01:00",
+    "collectorCreatedLocal": "2026-12-11T02:33:59.444503+01:00",
+    "directCommandLineVisible": false
+  },
+  "installedScriptHashes": [
+    {
+      "name": "start-forex-collection.ps1",
+      "repository": "B38032BB47141ED29347C7D4EF8F137B7480FACA4BED9923E7993BEC84937E6A",
+      "installed": "B38032BB47141ED29347C7D4EF8F137B7480FACA4BED9923E7993BEC84937E6A"
+    },
+    {
+      "name": "watch-forex-collection.ps1",
+      "repository": "7352EA4856040488513CA9C91BFBEBAE78F62E61D8C298C0331B738555E1E4F3",
+      "installed": "7352EA4856040488513CA9C91BFBEBAE78F62E61D8C298C0331B738555E1E4F3"
+    }
+  ],
+  "guardEvidenceLimit": "Direct CommandLine is not visible from this session for the S4U process. Installed launch/watch scripts match reviewed scripts; latest scheduled watcher reports already-running PID only after checking all six command-line guards. Runtime profile and assembly hashes match deployment; order/model tables remain empty.",
+  "recoveryChecks": {
+    "states": {
+      "Healthy": 128,
+      "AwaitingFeed": 450,
+      "AwaitingWebOrFeed": 1
+    },
+    "starts": [
+      {
+        "CheckedUtc": "2026-12-11T01:33:56.7034059Z",
+        "State": "AwaitingWebOrFeed",
+        "CanUsePrices": false,
+        "StartResult": "Collector process 10372 started; verify health at http://127.0.0.1:5098/api/health/ready. Runtime: C:\\PrivateGit\\aiTradingBot\\data\\eurusd-collection"
+      }
+    ],
+    "scope": "2026-12-10T23:25Z to reportCutoffUtc"
+  },
+  "reports": {
+    "old-process": {
+      "version": "n3-report-v1",
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "fromUtc": "2026-12-10T22:00:00+00:00",
+      "toUtc": "2026-12-11T01:33:59+00:00",
+      "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+      "tickWindows": 158,
+      "events": 140862,
+      "failedProcessing": 0,
+      "negativeQueueClockDeltas": 0,
+      "sourceAgeOverTwoSeconds": 0,
+      "worstWindowPipelineP99UpperMs": 1.6551,
+      "maxPipelineMs": 2.1886,
+      "worstWindowQueueP99UpperMs": 10.7629,
+      "maxQueueMonotonicMs": 10.7629,
+      "maxQualityReadMs": null,
+      "maxQualitySaveMs": null,
+      "storageWindows": 149,
+      "maxFlushMs": 1602.5253,
+      "maxEnqueueToDurableMs": 6611.6671,
+      "storageFailures": 0,
+      "maxProcessCpuPercent": 0.30131450245710456,
+      "maxWorkingSetBytes": 596709376,
+      "storageAttribution": {
+        "scope": "Slowest flush per reporting window only; not all flushes/global percentiles. Phase intervals exclude uninstrumented work.",
+        "sampleCount": 149,
+        "sampledWallSumMs": 17786.5343,
+        "sampledPhaseTotalsMs": {
+          "DatasetWriteGate": 0.1765,
+          "ManifestRead": 42.2551,
+          "ParquetSerialize": 3610.1193,
+          "ManifestWrite": 2928.5617
+        },
+        "sampledMedianFlushMs": 85.921,
+        "sampledManifestSharePercent": 16.70261755265049,
+        "largestFlushes": [
+          {
+            "AtUtc": "2026-12-10T23:39:14.9943116Z",
+            "Milliseconds": 1602.5253,
+            "Rows": 4,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0013,
+              "ManifestRead": 0.2078,
+              "ParquetSerialize": 20.3739,
+              "ManifestWrite": 23.1414
+            }
+          },
+          {
+            "AtUtc": "2026-12-11T01:22:54.8292328Z",
+            "Milliseconds": 1395.3832,
+            "Rows": 56,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0017,
+              "ManifestRead": 0.1828,
+              "ParquetSerialize": 20.9722,
+              "ManifestWrite": 15.8073
+            }
+          },
+          {
+            "AtUtc": "2026-12-11T00:45:58.1263593Z",
+            "Milliseconds": 1133.7204,
+            "Rows": 188,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0008,
+              "ManifestRead": 0.1824,
+              "ParquetSerialize": 17.6054,
+              "ManifestWrite": 22.2751
+            }
+          },
+          {
+            "AtUtc": "2026-12-11T00:57:47.5548805Z",
+            "Milliseconds": 332.5728,
+            "Rows": 184,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0009,
+              "ManifestRead": 0.3954,
+              "ParquetSerialize": 19.926499999999997,
+              "ManifestWrite": 17.1303
+            }
+          },
+          {
+            "AtUtc": "2026-12-11T00:09:13.5208605Z",
+            "Milliseconds": 301.5468,
+            "Rows": 50,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0023,
+              "ManifestRead": 0.8957,
+              "ParquetSerialize": 37.7854,
+              "ManifestWrite": 20.6975
+            }
+          }
+        ]
+      },
+      "maxSlowDatabaseMilliseconds": 2016.6666,
+      "thresholdsMs": {
+        "worstWindowPipelineP99UpperMs": 50,
+        "maxPipelineMs": 250,
+        "worstWindowQueueP99UpperMs": 100,
+        "maxQueueMonotonicMs": 500,
+        "maxFlushMs": 2000,
+        "maxEnqueueToDurableMs": 7500
+      },
+      "localLatencyThresholdsMet": true,
+      "minimum60TickWindowsPresent": true,
+      "processIds": [
+        25628
+      ],
+      "remainingChecks": [
+        "Gap/drop/reconnect evidence from collection status and SQLite",
+        "Explain outliers and compare equivalent market/load sessions",
+        "Source timestamp resolution and Windows clock synchronization",
+        "Feature/signal parity and repeat after restart"
+      ],
+      "slowSqlWarningCount": 42,
+      "slowSqlLargest": [
+        "transaction AsOfUtc=2026-12-11T00:44:27.2744178Z Milliseconds=2016.6666 Phase=Commit Context=cd53d019-9fd5-4eb9-a680-0bab2351e3fe",
+        "transaction AsOfUtc=2026-12-11T01:01:39.3475431Z Milliseconds=2013.2798 Phase=Commit Context=15505d9d-6b50-43b8-8b88-7dc3582f490e",
+        "transaction AsOfUtc=2026-12-11T01:22:54.7624249Z Milliseconds=1980.8966 Phase=Commit Context=da8a9719-e3b8-4b11-9ceb-9daf9c602c18",
+        "transaction AsOfUtc=2026-12-11T00:28:42.9329676Z Milliseconds=1904.5695 Phase=Commit Context=aac72a5b-ade9-450a-9597-b41da34057a8",
+        "transaction AsOfUtc=2026-12-11T00:45:58.0545795Z Milliseconds=1889.9856 Phase=Commit Context=4de6726c-28d8-4495-9816-af066d65160f"
+      ]
+    },
+    "night-before-reboot": {
+      "version": "n3-report-v1",
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "fromUtc": "2026-12-10T23:25:00+00:00",
+      "toUtc": "2026-12-11T01:33:59+00:00",
+      "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+      "tickWindows": 127,
+      "events": 134772,
+      "failedProcessing": 0,
+      "negativeQueueClockDeltas": 0,
+      "sourceAgeOverTwoSeconds": 0,
+      "worstWindowPipelineP99UpperMs": 0.3091268053287076,
+      "maxPipelineMs": 2.1886,
+      "worstWindowQueueP99UpperMs": 6.677,
+      "maxQueueMonotonicMs": 7.0669,
+      "maxQualityReadMs": null,
+      "maxQualitySaveMs": null,
+      "storageWindows": 122,
+      "maxFlushMs": 1602.5253,
+      "maxEnqueueToDurableMs": 6611.6671,
+      "storageFailures": 0,
+      "maxProcessCpuPercent": 0.30131450245710456,
+      "maxWorkingSetBytes": 596709376,
+      "storageAttribution": {
+        "scope": "Slowest flush per reporting window only; not all flushes/global percentiles. Phase intervals exclude uninstrumented work.",
+        "sampleCount": 122,
+        "sampledWallSumMs": 15520.1947,
+        "sampledPhaseTotalsMs": {
+          "DatasetWriteGate": 0.1448,
+          "ManifestRead": 34.5392,
+          "ParquetSerialize": 3100.4567,
+          "ManifestWrite": 2367.5538
+        },
+        "sampledMedianFlushMs": 85.3489,
+        "sampledManifestSharePercent": 15.477209187330624,
+        "largestFlushes": [
+          {
+            "AtUtc": "2026-12-10T23:39:14.9943116Z",
+            "Milliseconds": 1602.5253,
+            "Rows": 4,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0013,
+              "ManifestRead": 0.2078,
+              "ParquetSerialize": 20.3739,
+              "ManifestWrite": 23.1414
+            }
+          },
+          {
+            "AtUtc": "2026-12-11T01:22:54.8292328Z",
+            "Milliseconds": 1395.3832,
+            "Rows": 56,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0017,
+              "ManifestRead": 0.1828,
+              "ParquetSerialize": 20.9722,
+              "ManifestWrite": 15.8073
+            }
+          },
+          {
+            "AtUtc": "2026-12-11T00:45:58.1263593Z",
+            "Milliseconds": 1133.7204,
+            "Rows": 188,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0008,
+              "ManifestRead": 0.1824,
+              "ParquetSerialize": 17.6054,
+              "ManifestWrite": 22.2751
+            }
+          },
+          {
+            "AtUtc": "2026-12-11T00:57:47.5548805Z",
+            "Milliseconds": 332.5728,
+            "Rows": 184,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0009,
+              "ManifestRead": 0.3954,
+              "ParquetSerialize": 19.926499999999997,
+              "ManifestWrite": 17.1303
+            }
+          },
+          {
+            "AtUtc": "2026-12-11T00:09:13.5208605Z",
+            "Milliseconds": 301.5468,
+            "Rows": 50,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0023,
+              "ManifestRead": 0.8957,
+              "ParquetSerialize": 37.7854,
+              "ManifestWrite": 20.6975
+            }
+          }
+        ]
+      },
+      "maxSlowDatabaseMilliseconds": 2016.6666,
+      "thresholdsMs": {
+        "worstWindowPipelineP99UpperMs": 50,
+        "maxPipelineMs": 250,
+        "worstWindowQueueP99UpperMs": 100,
+        "maxQueueMonotonicMs": 500,
+        "maxFlushMs": 2000,
+        "maxEnqueueToDurableMs": 7500
+      },
+      "localLatencyThresholdsMet": true,
+      "minimum60TickWindowsPresent": true,
+      "processIds": [
+        25628
+      ],
+      "remainingChecks": [
+        "Gap/drop/reconnect evidence from collection status and SQLite",
+        "Explain outliers and compare equivalent market/load sessions",
+        "Source timestamp resolution and Windows clock synchronization",
+        "Feature/signal parity and repeat after restart"
+      ],
+      "slowSqlWarningCount": 42,
+      "slowSqlLargest": [
+        "transaction AsOfUtc=2026-12-11T00:44:27.2744178Z Milliseconds=2016.6666 Phase=Commit Context=cd53d019-9fd5-4eb9-a680-0bab2351e3fe",
+        "transaction AsOfUtc=2026-12-11T01:01:39.3475431Z Milliseconds=2013.2798 Phase=Commit Context=15505d9d-6b50-43b8-8b88-7dc3582f490e",
+        "transaction AsOfUtc=2026-12-11T01:22:54.7624249Z Milliseconds=1980.8966 Phase=Commit Context=da8a9719-e3b8-4b11-9ceb-9daf9c602c18",
+        "transaction AsOfUtc=2026-12-11T00:28:42.9329676Z Milliseconds=1904.5695 Phase=Commit Context=aac72a5b-ade9-450a-9597-b41da34057a8",
+        "transaction AsOfUtc=2026-12-11T00:45:58.0545795Z Milliseconds=1889.9856 Phase=Commit Context=4de6726c-28d8-4495-9816-af066d65160f"
+      ]
+    },
+    "new-process": {
+      "version": "n3-report-v1",
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "fromUtc": "2026-12-11T01:33:59+00:00",
+      "toUtc": "2026-12-11T09:04:00+00:00",
+      "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+      "tickWindows": 3,
+      "events": 8627,
+      "failedProcessing": 0,
+      "negativeQueueClockDeltas": 0,
+      "sourceAgeOverTwoSeconds": 0,
+      "worstWindowPipelineP99UpperMs": 184.0007,
+      "maxPipelineMs": 184.0007,
+      "worstWindowQueueP99UpperMs": 317.7861,
+      "maxQueueMonotonicMs": 317.7861,
+      "maxQualityReadMs": 13.7793,
+      "maxQualitySaveMs": 129.9602,
+      "storageWindows": 3,
+      "maxFlushMs": 25286.1465,
+      "maxEnqueueToDurableMs": 30293.6219,
+      "storageFailures": 0,
+      "maxProcessCpuPercent": 3.6357352966908922,
+      "maxWorkingSetBytes": 575508480,
+      "storageAttribution": {
+        "scope": "Slowest flush per reporting window only; not all flushes/global percentiles. Phase intervals exclude uninstrumented work.",
+        "sampleCount": 3,
+        "sampledWallSumMs": 26534.779,
+        "sampledPhaseTotalsMs": {
+          "DatasetWriteGate": 0.004,
+          "ManifestRead": 23921.1407,
+          "ParquetSerialize": 1987.068,
+          "ManifestWrite": 184.2105
+        },
+        "sampledMedianFlushMs": 672.4685,
+        "sampledManifestSharePercent": 90.84436391951861,
+        "largestFlushes": [
+          {
+            "AtUtc": "2026-12-11T09:01:28.9560309Z",
+            "Milliseconds": 25286.1465,
+            "Rows": 684,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0024,
+              "ManifestRead": 23919.2191,
+              "ParquetSerialize": 944.4599,
+              "ManifestWrite": 79.4546
+            }
+          },
+          {
+            "AtUtc": "2026-12-11T09:01:41.1010446Z",
+            "Milliseconds": 672.4685,
+            "Rows": 360,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0011,
+              "ManifestRead": 1.0097,
+              "ParquetSerialize": 568.7934,
+              "ManifestWrite": 57.9549
+            }
+          },
+          {
+            "AtUtc": "2026-12-11T09:03:09.286858Z",
+            "Milliseconds": 576.164,
+            "Rows": 345,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0005,
+              "ManifestRead": 0.9119,
+              "ParquetSerialize": 473.8147,
+              "ManifestWrite": 46.801
+            }
+          }
+        ]
+      },
+      "maxSlowDatabaseMilliseconds": 4483.1033,
+      "thresholdsMs": {
+        "worstWindowPipelineP99UpperMs": 50,
+        "maxPipelineMs": 250,
+        "worstWindowQueueP99UpperMs": 100,
+        "maxQueueMonotonicMs": 500,
+        "maxFlushMs": 2000,
+        "maxEnqueueToDurableMs": 7500
+      },
+      "localLatencyThresholdsMet": false,
+      "minimum60TickWindowsPresent": false,
+      "processIds": [
+        10372
+      ],
+      "remainingChecks": [
+        "Gap/drop/reconnect evidence from collection status and SQLite",
+        "Explain outliers and compare equivalent market/load sessions",
+        "Source timestamp resolution and Windows clock synchronization",
+        "Feature/signal parity and repeat after restart"
+      ],
+      "slowSqlWarningCount": 5349,
+      "slowSqlLargest": [
+        "command AsOfUtc=2026-12-11T01:34:16.3441600Z Milliseconds=4483.1033 Operation=SELECT Table=ResearchCandidateRecords Context=161ad16e-c17f-4426-bb37-126261d4d0a2 Source=LinqQuery Phase=Execute",
+        "command AsOfUtc=2026-12-11T02:25:43.3661859Z Milliseconds=1731.0771 Operation=INSERT Table=InstrumentRolloutEvaluationRecords Context=034b682c-f47d-4e78-8087-13904c16d12b Source=Reader Phase=ReaderLifetime",
+        "command AsOfUtc=2026-12-11T01:34:13.4583544Z Milliseconds=1589.4386 Operation=SELECT Table=Candles Context=ac37a41e-fcb0-4268-b7da-6b174fe9f6e1 Source=LinqQuery Phase=Execute",
+        "command AsOfUtc=2026-12-11T01:34:14.1648963Z Milliseconds=648.2232 Operation=SELECT Table=TickCoverageGapRecords Context=ac37a41e-fcb0-4268-b7da-6b174fe9f6e1 Source=LinqQuery Phase=Execute",
+        "command AsOfUtc=2026-12-11T04:05:57.1091336Z Milliseconds=612.1996 Operation=SELECT Table=ResearchCandidateRecords Context=0d2653d2-73bb-42a8-b07f-d7ffea6096d4 Source=LinqQuery Phase=Execute"
+      ]
+    },
+    "warm-after-recovery-diagnostic": {
+      "version": "n3-report-v1",
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "fromUtc": "2026-12-11T09:03:00+00:00",
+      "toUtc": "2026-12-11T09:04:00+00:00",
+      "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+      "tickWindows": 1,
+      "events": 4260,
+      "failedProcessing": 0,
+      "negativeQueueClockDeltas": 0,
+      "sourceAgeOverTwoSeconds": 0,
+      "worstWindowPipelineP99UpperMs": 0.1586309297171495,
+      "maxPipelineMs": 0.4366,
+      "worstWindowQueueP99UpperMs": 3.3492980349556154,
+      "maxQueueMonotonicMs": 7.0422,
+      "maxQualityReadMs": null,
+      "maxQualitySaveMs": null,
+      "storageWindows": 1,
+      "maxFlushMs": 576.164,
+      "maxEnqueueToDurableMs": 5920.83,
+      "storageFailures": 0,
+      "maxProcessCpuPercent": 3.569298031398169,
+      "maxWorkingSetBytes": 575508480,
+      "storageAttribution": {
+        "scope": "Slowest flush per reporting window only; not all flushes/global percentiles. Phase intervals exclude uninstrumented work.",
+        "sampleCount": 1,
+        "sampledWallSumMs": 576.164,
+        "sampledPhaseTotalsMs": {
+          "DatasetWriteGate": 0.0005,
+          "ManifestRead": 0.9119,
+          "ParquetSerialize": 473.8147,
+          "ManifestWrite": 46.801
+        },
+        "sampledMedianFlushMs": 576.164,
+        "sampledManifestSharePercent": 8.2811317610958,
+        "largestFlushes": [
+          {
+            "AtUtc": "2026-12-11T09:03:09.286858Z",
+            "Milliseconds": 576.164,
+            "Rows": 345,
+            "Failed": false,
+            "Phases": {
+              "DatasetWriteGate": 0.0005,
+              "ManifestRead": 0.9119,
+              "ParquetSerialize": 473.8147,
+              "ManifestWrite": 46.801
+            }
+          }
+        ]
+      },
+      "maxSlowDatabaseMilliseconds": 329.534,
+      "thresholdsMs": {
+        "worstWindowPipelineP99UpperMs": 50,
+        "maxPipelineMs": 250,
+        "worstWindowQueueP99UpperMs": 100,
+        "maxQueueMonotonicMs": 500,
+        "maxFlushMs": 2000,
+        "maxEnqueueToDurableMs": 7500
+      },
+      "localLatencyThresholdsMet": true,
+      "minimum60TickWindowsPresent": false,
+      "processIds": [
+        10372
+      ],
+      "remainingChecks": [
+        "Gap/drop/reconnect evidence from collection status and SQLite",
+        "Explain outliers and compare equivalent market/load sessions",
+        "Source timestamp resolution and Windows clock synchronization",
+        "Feature/signal parity and repeat after restart"
+      ],
+      "slowSqlWarningCount": 10,
+      "slowSqlLargest": [
+        "command AsOfUtc=2026-12-11T09:03:31.9849647Z Milliseconds=329.534 Operation=SELECT Table=ResearchCandidateRecords Context=d3b455aa-0bf6-4614-a7a6-accf76237fde Source=LinqQuery Phase=Execute",
+        "command AsOfUtc=2026-12-11T09:03:21.9524745Z Milliseconds=296.0033 Operation=SELECT Table=ResearchCandidateRecords Context=6cb5aa4f-ea32-4b4c-8394-26dc8817f425 Source=LinqQuery Phase=Execute",
+        "command AsOfUtc=2026-12-11T09:03:26.9551265Z Milliseconds=295.4218 Operation=SELECT Table=ResearchCandidateRecords Context=3151524a-140c-4c15-8934-4e1792d424b5 Source=LinqQuery Phase=Execute",
+        "command AsOfUtc=2026-12-11T09:03:46.9225653Z Milliseconds=273.3217 Operation=SELECT Table=ResearchCandidateRecords Context=1bb61211-a71d-42b2-b3e5-8bc3456d19d4 Source=LinqQuery Phase=Execute",
+        "command AsOfUtc=2026-12-11T09:03:36.9340708Z Milliseconds=271.5779 Operation=SELECT Table=ResearchCandidateRecords Context=58727588-c39e-431c-90c7-1ccc4e8fb52b Source=LinqQuery Phase=Execute"
+      ]
+    }
+  },
+  "windowAccounting": {
+    "25628": {
+      "reportedWindows": 158,
+      "withoutGapOrBoundaryOverlap": 146,
+      "diagnosticWindows": [
+        {
+          "asOfUtc": "2026-12-10T22:15:38.9802849Z",
+          "elapsedSeconds": 982.8018998,
+          "events": 409,
+          "processId": 25628
+        },
+        {
+          "asOfUtc": "2026-12-10T22:16:42.0221841Z",
+          "elapsedSeconds": 63.041008,
+          "events": 6,
+          "processId": 25628
+        },
+        {
+          "asOfUtc": "2026-12-10T22:17:42.1049463Z",
+          "elapsedSeconds": 60.0819147,
+          "events": 0,
+          "processId": 25628
+        },
+        {
+          "asOfUtc": "2026-12-10T22:18:52.2125779Z",
+          "elapsedSeconds": 70.1066496,
+          "events": 0,
+          "processId": 25628
+        },
+        {
+          "asOfUtc": "2026-12-10T22:20:07.3336631Z",
+          "elapsedSeconds": 75.1200317,
+          "events": 0,
+          "processId": 25628
+        },
+        {
+          "asOfUtc": "2026-12-10T22:21:07.4266991Z",
+          "elapsedSeconds": 60.0921958,
+          "events": 207,
+          "processId": 25628
+        },
+        {
+          "asOfUtc": "2026-12-10T22:42:43.8759735Z",
+          "elapsedSeconds": 62.4423566,
+          "events": 36,
+          "processId": 25628
+        },
+        {
+          "asOfUtc": "2026-12-10T22:43:43.9995987Z",
+          "elapsedSeconds": 60.1227587,
+          "events": 0,
+          "processId": 25628
+        },
+        {
+          "asOfUtc": "2026-12-10T22:44:48.1180357Z",
+          "elapsedSeconds": 64.1175357,
+          "events": 10,
+          "processId": 25628
+        },
+        {
+          "asOfUtc": "2026-12-10T23:23:11.0310262Z",
+          "elapsedSeconds": 2302.8809672,
+          "events": 38,
+          "processId": 25628
+        },
+        {
+          "asOfUtc": "2026-12-10T23:24:11.5776283Z",
+          "elapsedSeconds": 60.5457442,
+          "events": 187,
+          "processId": 25628
+        },
+        {
+          "asOfUtc": "2026-12-10T23:30:17.2629304Z",
+          "elapsedSeconds": 60.9927356,
+          "events": 308,
+          "processId": 25628
+        }
+      ]
+    },
+    "10372": {
+      "reportedWindows": 3,
+      "withoutGapOrBoundaryOverlap": 2,
+      "diagnosticWindows": [
+        {
+          "asOfUtc": "2026-12-11T09:01:02.1519682Z",
+          "elapsedSeconds": 26808.1624046,
+          "events": 1,
+          "processId": 10372
+        }
+      ]
+    }
+  },
+  "coverageGaps": [
+    {
+      "Id": 5832,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 21:59:59.3039904",
+      "EndUtc": "2026-12-10 22:00:00",
+      "Reason": "FX L1 field 1 invalid price -1.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:00:00.1702429"
+    },
+    {
+      "Id": 5833,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:15:00",
+      "EndUtc": "2026-12-10 22:15:33.9659703",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:15:33.9665899"
+    },
+    {
+      "Id": 5834,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:15:33.9659703",
+      "EndUtc": "2026-12-10 22:15:53.4649643",
+      "Reason": "FX cross-feed verification warmup; unverified ticks withheld.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:15:53.4651698"
+    },
+    {
+      "Id": 5835,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:16:16.9979696",
+      "EndUtc": "2026-12-10 22:17:17.0574626",
+      "Reason": "Tick heartbeat timeout.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:17:17.0575367"
+    },
+    {
+      "Id": 5836,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:17:17.0574626",
+      "EndUtc": "2026-12-10 22:17:32.0765434",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:17:32.0771125"
+    },
+    {
+      "Id": 5837,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:17:32.0765434",
+      "EndUtc": "2026-12-10 22:18:32.1765801",
+      "Reason": "Tick heartbeat timeout.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:18:32.1766383"
+    },
+    {
+      "Id": 5838,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:18:32.1765801",
+      "EndUtc": "2026-12-10 22:18:47.1988567",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:18:47.1992982"
+    },
+    {
+      "Id": 5839,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:18:47.1988567",
+      "EndUtc": "2026-12-10 22:19:47.2917466",
+      "Reason": "Tick heartbeat timeout.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:19:47.2918003"
+    },
+    {
+      "Id": 5840,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:19:47.2917466",
+      "EndUtc": "2026-12-10 22:20:02.3158713",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:20:02.3164222"
+    },
+    {
+      "Id": 5841,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:20:02.3158713",
+      "EndUtc": "2026-12-10 22:20:12.034063",
+      "Reason": "FX cross-feed verification warmup; unverified ticks withheld.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:20:12.0341584"
+    },
+    {
+      "Id": 5842,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:42:18.8449452",
+      "EndUtc": "2026-12-10 22:43:18.9392643",
+      "Reason": "Tick heartbeat timeout.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:43:18.9393313"
+    },
+    {
+      "Id": 5843,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:43:18.9392643",
+      "EndUtc": "2026-12-10 22:43:33.9652681",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:43:33.9656824"
+    },
+    {
+      "Id": 5844,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:43:33.9652681",
+      "EndUtc": "2026-12-10 22:44:13.3360063",
+      "Reason": "FX cross-feed verification warmup; unverified ticks withheld.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:44:13.3360959"
+    },
+    {
+      "Id": 5845,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:45:00.9563752",
+      "EndUtc": "2026-12-10 22:45:01.180814",
+      "Reason": "IBKR exception callback.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 22:45:01.1808799"
+    },
+    {
+      "Id": 5846,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 22:45:01.180814",
+      "EndUtc": "2026-12-10 23:23:05.8623422",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 23:23:05.8630976"
+    },
+    {
+      "Id": 5847,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 23:23:05.8623422",
+      "EndUtc": "2026-12-10 23:23:12.5460077",
+      "Reason": "FX cross-feed verification warmup; unverified ticks withheld.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 23:23:12.5461031"
+    },
+    {
+      "Id": 5848,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 23:29:19.8340667",
+      "EndUtc": "2026-12-10 23:29:22.1006528",
+      "Reason": "FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld. Bid age=4.234s, ask age=6.099s, type=1.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 23:29:22.1007105"
+    },
+    {
+      "Id": 5849,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 23:29:22.1006528",
+      "EndUtc": "2026-12-10 23:29:37.1174802",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 23:29:37.1180931"
+    },
+    {
+      "Id": 5850,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-10 23:29:37.1174802",
+      "EndUtc": "2026-12-10 23:29:43.6284907",
+      "Reason": "FX cross-feed verification warmup; unverified ticks withheld.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-10 23:29:43.6286605"
+    },
+    {
+      "Id": 5851,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-11 01:33:03.3974944",
+      "EndUtc": "2026-12-11 09:00:58.0643996",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-11 09:00:58.0729935"
+    },
+    {
+      "Id": 5852,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-11 09:00:58.0643996",
+      "EndUtc": "2026-12-11 09:01:01.9450487",
+      "Reason": "FX cross-feed verification warmup; unverified ticks withheld.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-11 09:01:01.9468421"
+    }
+  ],
+  "firstNewProcessStorageWindow": {
+    "asOfUtc": "2026-12-11T09:01:28.9568180Z",
+    "metrics": {
+      "Version": "collection-timing-v2",
+      "ProcessId": 10372,
+      "ElapsedSeconds": 26843.9976928,
+      "WrittenRows": 684,
+      "Failures": 0,
+      "QueueDepth": 2081,
+      "Flush": {
+        "Count": 1,
+        "P50UpperMs": 25286.1465,
+        "P95UpperMs": 25286.1465,
+        "P99UpperMs": 25286.1465,
+        "MaxMs": 25286.1465
+      },
+      "EnqueueToDurable": {
+        "Count": 684,
+        "P50UpperMs": 30293.6219,
+        "P95UpperMs": 30293.6219,
+        "P99UpperMs": 30293.6219,
+        "MaxMs": 30293.6219
+      },
+      "Phases": {
+        "DatasetWriteGate": {
+          "Count": 1,
+          "P50UpperMs": 0.0024,
+          "P95UpperMs": 0.0024,
+          "P99UpperMs": 0.0024,
+          "MaxMs": 0.0024
+        },
+        "ManifestRead": {
+          "Count": 1,
+          "P50UpperMs": 23919.2191,
+          "P95UpperMs": 23919.2191,
+          "P99UpperMs": 23919.2191,
+          "MaxMs": 23919.2191
+        },
+        "ParquetSerialize": {
+          "Count": 1,
+          "P50UpperMs": 944.4599,
+          "P95UpperMs": 944.4599,
+          "P99UpperMs": 944.4599,
+          "MaxMs": 944.4599
+        },
+        "ManifestWrite": {
+          "Count": 1,
+          "P50UpperMs": 79.4546,
+          "P95UpperMs": 79.4546,
+          "P99UpperMs": 79.4546,
+          "MaxMs": 79.4546
+        }
+      },
+      "SlowestFlush": {
+        "AtUtc": "2026-12-11T09:01:28.9560309Z",
+        "Milliseconds": 25286.1465,
+        "Rows": 684,
+        "Failed": false,
+        "Phases": {
+          "DatasetWriteGate": 0.0024,
+          "ManifestRead": 23919.2191,
+          "ParquetSerialize": 944.4599,
+          "ManifestWrite": 79.4546
+        }
+      }
+    }
+  },
+  "coldLoadFinding": {
+    "flushMs": 25286.1465,
+    "manifestReadMs": 23919.2191,
+    "manifestReadSharePercent": 94.59416483251016,
+    "parquetSerializeMs": 944.4599,
+    "manifestWriteMs": 79.4546,
+    "enqueueToDurableMs": 30293.6219,
+    "code": "ParquetMarketDatasetStore.Journal.cs LoadJournalAsync validates/deserializes the checkpoint then reads the content-addressed linked delta chain sequentially; LoadForWriteAsync invokes it on cache miss. Periodic checkpoint also invokes this path.",
+    "notEstablished": "Current logs do not split cold manifest time into checkpoint read, delta I/O, hash, JSON, path/index validation, GC and OS waits. No claim that all 23.9 seconds is disk latency or SQLite."
+  },
+  "head": {
+    "format": "market-manifest-journal-v1",
+    "files": "Journal manifest: use a journal-aware reader or export a legacy snapshot.",
+    "state": {
+      "checkpoint": {
+        "path": "_manifest-journal/FDA60D3145B683BE8C4C55EEDC35C8E27936ACA43A48E44F7BFFB68A1BA006F2.json",
+        "sha256": "FDA60D3145B683BE8C4C55EEDC35C8E27936ACA43A48E44F7BFFB68A1BA006F2"
+      },
+      "tail": {
+        "path": "_manifest-journal/B2E4435FBB2FD8329C4B8858DCCFAD6C05A833DD568350FE2770F196135DD425.json",
+        "sha256": "B2E4435FBB2FD8329C4B8858DCCFAD6C05A833DD568350FE2770F196135DD425"
+      },
+      "depth": 1690,
+      "updatedAtUtc": "2026-12-11T09:04:52.704674Z"
+    },
+    "sha256": "C8914127D44CFAAB1B6E1AB97EE9CBA9E200A36F990D1D686D51D9EBB7D46A93"
+  },
+  "periodicCheckpointObserved": false,
+  "counts": {
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "Trades": 0,
+    "NumericalModelRecords": 0,
+    "NumericalModelDecisionRecords": 0
+  },
+  "feed": [
+    {
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "state": "Healthy",
+      "canUsePrices": true,
+      "reason": "Real-time L1 and tick bid/ask agree within the configured tolerance.",
+      "updatedUtc": "2026-12-11T09:04:58.0964605Z",
+      "tickBid": "1.08376",
+      "tickAsk": "1.08377",
+      "referenceBid": "1.08376",
+      "referenceAsk": "1.08377",
+      "marketDataType": 1,
+      "consecutiveMatches": 5,
+      "acceptedPairs": 7348,
+      "withheldPairs": 89,
+      "lastIncidentUtc": null,
+      "lastIncidentReason": null,
+      "maximumDeviationBps": 5,
+      "referenceBidAgeSeconds": 0.1862556,
+      "referenceAskAgeSeconds": 0.1862539,
+      "referenceRefreshes": 1
+    }
+  ],
+  "collection": [
+    {
+      "streamKey": "FX-CASH-EUR-USD-IDEALPRO|BAR|1M",
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "symbol": "EURUSD",
+      "timeframe": "1m",
+      "status": 3,
+      "statusReason": "Market-data heartbeat received.",
+      "brokerConnected": true,
+      "subscribed": true,
+      "lastHeartbeatUtc": "2026-12-11T09:04:05.4229153Z",
+      "lastEventTimeUtc": "2026-12-11T09:03:00Z",
+      "receiveLagMilliseconds": 65422,
+      "heartbeatTimeoutSeconds": 150,
+      "consecutiveFailures": 0,
+      "reconnectCount": 0,
+      "gapFillCount": 1,
+      "lastGapFillStartUtc": "2026-12-11T01:32:00Z",
+      "lastGapFillEndUtc": "2026-12-11T09:00:00Z",
+      "lastGapFillBars": 448,
+      "lastError": "",
+      "updatedAtUtc": "2026-12-11T09:04:05.4229153Z"
+    },
+    {
+      "streamKey": "FX-CASH-EUR-USD-IDEALPRO|TICK|ALL",
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "symbol": "EURUSD",
+      "timeframe": "TICK",
+      "status": 3,
+      "statusReason": "Market-data heartbeat received.",
+      "brokerConnected": true,
+      "subscribed": true,
+      "lastHeartbeatUtc": "2026-12-11T09:04:58.0971477Z",
+      "lastEventTimeUtc": "2026-12-11T09:04:57Z",
+      "receiveLagMilliseconds": 1096,
+      "heartbeatTimeoutSeconds": 60,
+      "consecutiveFailures": 0,
+      "reconnectCount": 0,
+      "gapFillCount": 0,
+      "lastGapFillStartUtc": null,
+      "lastGapFillEndUtc": null,
+      "lastGapFillBars": 0,
+      "lastError": "",
+      "updatedAtUtc": "2026-12-11T09:04:58.0971477Z"
+    }
+  ],
+  "n5Hashes": {
+    "n5-reserved-splits-2026-11-23.json": "5A4CEFD00727F102DCF9EC2D8014A2089B714C2CC8FAC5F3DA1B4DCB9D1CCEA9",
+    "n5-reserved-splits-v2-2026-11-25.json": "C9F25272147AA0CCD24D80B3AD484D7D3DEA426AFB6233519149B19C3D738EFB",
+    "n5-reserved-splits-v3-2026-11-30.json": "A2534837EF271DD2E6AEAECB83CEEF5720C130669DE4224D149774E4323D7625",
+    "n5-reserved-splits-v4-2026-12-03.json": "8EE03F742C541836A759A2529E2AF00D4DC0590D27179BE048401CB0CF3D15B5",
+    "n5-reserved-splits-v5-2026-12-07.json": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+    "n5-reserved-splits-v6-2026-12-09.json": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6"
+  },
+  "n5Unchanged": true,
+  "rulesRenewal": {
+    "evidence": "n5-rules-2026-12-11.json",
+    "passed": true,
+    "canSendOrders": false,
+    "priorExpiresUtc": "2026-12-11T08:16:42.916366Z",
+    "observedUtc": "2026-12-11T09:04:15.4192433Z",
+    "expiresUtc": "2026-12-12T09:03:45.091075+00:00",
+    "historicalGapPreserved": true,
+    "previousRules": 15,
+    "newRules": 16,
+    "onlyAppendedRule": true,
+    "newConfigPath": "C:\\Users\\Dorinet\\.codex\\worktrees\\dd5e\\aiTradingBot\\TestResults\\n3-morning-20261211\\research-v6-100.json",
+    "oldConfigSha256": "AE06FD8EB477039CAB74C951C38F1897000BE930DA6F7EA07D014AC98F0A244F",
+    "newConfigSha256": "739E0B129586D737E1399FFABF57CAF37C710BFC1B2E2BDA9E53959C32467413",
+    "initialProbeRejectedBeforeConnection": "Local diagnostic config used +00:00 rather than required UTC Z; corrected to Z without changing the observation time, then probe passed."
+  },
+  "clockStatus": {
+    "leapIndicator": 0,
+    "stratum": 5,
+    "lastSuccessfulSyncLocal": "2026-12-11T09:07:13+01:00",
+    "rootDispersionSeconds": 0.3042224,
+    "pollSeconds": 4096,
+    "currentOffsetMeasured": false,
+    "settingsChanged": false
+  },
+  "validation": {
+    "previousCi": "https://github.com/dejanakadex/aiTradingBot/actions/runs/48672520395",
+    "previousCiConclusion": "success",
+    "localTestsRerun": false,
+    "reason": "No production code changes; avoid heavy builds during N3 collection. Existing latency analyzer, read-only DB queries, hashes, scheduled recovery evidence and rules probe used."
+  },
+  "nextSteps": [
+    "Keep collecting without altering reservations or thresholds; preserve old/new PID reports separately.",
+    "Reproduce cold journal loading on an isolated pinned metadata copy; measure checkpoint, chain I/O, parsing/hash/index stages separately.",
+    "Reduce cold-load/revalidation stalls while preserving full integrity checks, atomic commit/retry and stock/FX compatibility; regression tests before a separately controlled rollout.",
+    "Observe full 4096-batch checkpoint and repeat representative daytime/restart acceptance; warm short sample cannot replace failed recovery window.",
+    "Keep SQLite commit/read outliers separate from manifest optimization; source timing and feature parity remain independent checks."
+  ],
+  "acceptanceComplete": false,
+  "newProcessLatencyThresholdsMet": false,
+  "canSendOrders": false
+}

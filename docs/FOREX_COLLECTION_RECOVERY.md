@@ -1,5 +1,16 @@
 # EUR/USD kolektor — oporavak nakon Windows restarta
 
+## Potvrđen stvarni reboot — 11.12.2026.
+
+Windows Update (`MoUsoCoreWorker.exe`, događaj 1074) pokrenuo je planirani restart
+u 02:33. S4U zadatak sam je pokrenuo kolektor PID 10372 u **02:33:59 Zagreb**;
+TWS je do ručne prijave ostao nedostupan. Feed se oporavio u **10:01:01** bez novog
+restarta kolektora. Task rezultat 0, hashovi instaliranih sigurnih skripti/runtimea
+nepromijenjeni, nula naloga/modela. Ovo potvrđuje jedan stvarni startup oporavak;
+ne automatizira brokersku prijavu niti popravlja tick prazninu. Prvi zapis nakon
+povratka ne prolazi N3 latenciju (25,29 s); to je zasebna otvorena dorada journala.
+[Analiza i ograničenja](N3_COLLECTION_LATENCY.md#jutarnji-reboot-i-hladno-učitavanje--11122026).
+
 ## Kontrolirano održavanje 10.12.2026.
 
 Pri uključivanju manifest journala recovery je pauziran markerom, a stari PID
