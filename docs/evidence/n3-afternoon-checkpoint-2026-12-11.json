@@ -1,0 +1,836 @@
+{
+  "version": "n3-afternoon-review-v1",
+  "recordedUtc": "2026-12-11T13:21:27.870682+00:00",
+  "sourceCommit": "1ab1a33de89acc02105d1b79bb0fb3ed98e4edf8",
+  "decision": "N3 remains open: observed checkpoint/storage threshold failure, separate cold-start and SQLite tails unresolved.",
+  "measurementDeclaration": "TestResults/n3-diag-rollout-20261211/measurement.json",
+  "measurementFromUtc": "2026-12-11T10:05:00+00:00",
+  "cutoffUtc": "2026-12-11T13:15:00+00:00",
+  "scope": "Operational timing, integrity and live collection quality only. No strategy/label/return/holdout outcome inspection, training or broker calls.",
+  "latency": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-11T10:05:00+00:00",
+    "toUtc": "2026-12-11T13:15:00+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 188,
+    "events": 377787,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 1021,
+    "worstWindowPipelineP99UpperMs": 0.8819748525897503,
+    "maxPipelineMs": 28.0463,
+    "worstWindowQueueP99UpperMs": 64.946,
+    "maxQueueMonotonicMs": 64.946,
+    "maxQualityReadMs": null,
+    "maxQualitySaveMs": 10.4024,
+    "storageWindows": 180,
+    "maxFlushMs": 51120.7832,
+    "maxEnqueueToDurableMs": 56128.9675,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": 1.3603804382179694,
+    "maxWorkingSetBytes": 1226129408,
+    "maxSlowDatabaseMilliseconds": 153922.8969,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": false,
+    "minimum60TickWindowsPresent": true,
+    "processIds": [
+      8360
+    ],
+    "remainingChecks": [
+      "Gap/drop/reconnect evidence from collection status and SQLite",
+      "Explain outliers and compare equivalent market/load sessions",
+      "Source timestamp resolution and Windows clock synchronization",
+      "Feature/signal parity and repeat after restart"
+    ]
+  },
+  "storageAttribution": {
+    "scope": "Slowest flush per reporting window only; not all flushes/global percentiles. Phase intervals exclude uninstrumented work.",
+    "sampleCount": 180,
+    "sampledWallSumMs": 77323.6886,
+    "sampledPhaseTotalsMs": {
+      "DatasetWriteGate": 0.3886,
+      "ManifestRead": 150.2393,
+      "ParquetSerialize": 5946.4784,
+      "ManifestWrite": 55266.957800000004
+    },
+    "sampledMedianFlushMs": 85.9651,
+    "sampledManifestSharePercent": 71.66910697532349,
+    "largestFlushes": [
+      {
+        "AtUtc": "2026-12-11T12:52:02.0063621Z",
+        "Milliseconds": 51120.7832,
+        "Rows": 215,
+        "Failed": false,
+        "Phases": {
+          "DatasetWriteGate": 0.0011,
+          "ManifestRead": 0.3088,
+          "ParquetSerialize": 21.71,
+          "ManifestWrite": 51054.5258
+        }
+      },
+      {
+        "AtUtc": "2026-12-11T10:31:03.7893112Z",
+        "Milliseconds": 2004.3635,
+        "Rows": 392,
+        "Failed": false,
+        "Phases": {
+          "DatasetWriteGate": 0.0024,
+          "ManifestRead": 0.4017,
+          "ParquetSerialize": 56.482,
+          "ManifestWrite": 19.6026
+        }
+      },
+      {
+        "AtUtc": "2026-12-11T10:46:16.1505787Z",
+        "Milliseconds": 1892.8001,
+        "Rows": 192,
+        "Failed": false,
+        "Phases": {
+          "DatasetWriteGate": 0.0021,
+          "ManifestRead": 0.2885,
+          "ParquetSerialize": 18.025199999999998,
+          "ManifestWrite": 17.8589
+        }
+      },
+      {
+        "AtUtc": "2026-12-11T11:38:08.0474502Z",
+        "Milliseconds": 1177.3818,
+        "Rows": 155,
+        "Failed": false,
+        "Phases": {
+          "DatasetWriteGate": 0.0008,
+          "ManifestRead": 0.295,
+          "ParquetSerialize": 28.6166,
+          "ManifestWrite": 18.0004
+        }
+      },
+      {
+        "AtUtc": "2026-12-11T10:31:36.3968873Z",
+        "Milliseconds": 770.6932,
+        "Rows": 484,
+        "Failed": false,
+        "Phases": {
+          "DatasetWriteGate": 0.001,
+          "ManifestRead": 0.2526,
+          "ParquetSerialize": 24.5445,
+          "ManifestWrite": 19.4216
+        }
+      }
+    ]
+  },
+  "active50to70SecondTickWindows": 188,
+  "journalLoads": [
+    {
+      "logTimeZagreb": "2026-12-11 13:52:01.216",
+      "metrics": {
+        "Files": 249357.0,
+        "Depth": 4095.0,
+        "MetadataFiles": 4096.0,
+        "MetadataBytes": 132233057.0,
+        "TotalMs": 50264.5841,
+        "CheckpointReadMs": 115.3641,
+        "DeltaReadMs": 49290.93850000012,
+        "HashMs": 94.52790000000007,
+        "CheckpointJsonMs": 254.3002,
+        "DeltaJsonMs": 92.48779999999996,
+        "IndexMs": 384.2079
+      }
+    }
+  ],
+  "checkpointLogLines": [
+    "2026-12-11 13:52:02.0059|INFO|TradingBot.Infrastructure.Services.ParquetMarketDatasetStore|Committed dataset journal with 249360 files, depth 0, checkpoint True and head SHA-256 00DB93CB4E4A88EAB536FA04FCB3D7F8687B4D82A97DDC781A6F5BD908308F54."
+  ],
+  "storageViolationWindows": [
+    {
+      "atUtc": "2026-12-11T10:31:03.7893120Z",
+      "metrics": {
+        "Version": "collection-timing-v2",
+        "ProcessId": 8360,
+        "ElapsedSeconds": 66.2640585,
+        "WrittenRows": 3889,
+        "Failures": 0,
+        "QueueDepth": 74,
+        "Flush": {
+          "Count": 12,
+          "P50UpperMs": 70.71633096370105,
+          "P95UpperMs": 2004.3635,
+          "P99UpperMs": 2004.3635,
+          "MaxMs": 2004.3635
+        },
+        "EnqueueToDurable": {
+          "Count": 3889,
+          "P50UpperMs": 2404.634482291413,
+          "P95UpperMs": 5670.002325218021,
+          "P99UpperMs": 7008.1162,
+          "MaxMs": 7008.1162
+        },
+        "Phases": {
+          "DatasetWriteGate": {
+            "Count": 12,
+            "P50UpperMs": 0.0024,
+            "P95UpperMs": 0.0024,
+            "P99UpperMs": 0.0024,
+            "MaxMs": 0.0024
+          },
+          "ManifestRead": {
+            "Count": 12,
+            "P50UpperMs": 0.2322515441988787,
+            "P95UpperMs": 0.4017,
+            "P99UpperMs": 0.4017,
+            "MaxMs": 0.4017
+          },
+          "ParquetSerialize": {
+            "Count": 12,
+            "P50UpperMs": 18.621820132595264,
+            "P95UpperMs": 56.482,
+            "P99UpperMs": 56.482,
+            "MaxMs": 56.482
+          },
+          "ManifestWrite": {
+            "Count": 12,
+            "P50UpperMs": 18.621820132595264,
+            "P95UpperMs": 23.3764,
+            "P99UpperMs": 23.3764,
+            "MaxMs": 23.3764
+          }
+        },
+        "SlowestFlush": {
+          "AtUtc": "2026-12-11T10:31:03.7893112Z",
+          "Milliseconds": 2004.3635,
+          "Rows": 392,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0024,
+            "ManifestRead": 0.4017,
+            "ParquetSerialize": 56.482,
+            "ManifestWrite": 19.6026
+          }
+        }
+      }
+    },
+    {
+      "atUtc": "2026-12-11T12:52:02.0063629Z",
+      "metrics": {
+        "Version": "collection-timing-v2",
+        "ProcessId": 8360,
+        "ElapsedSeconds": 105.5893496,
+        "WrittenRows": 2231,
+        "Failures": 0,
+        "QueueDepth": 2044,
+        "Flush": {
+          "Count": 10,
+          "P50UpperMs": 70.71633096370105,
+          "P95UpperMs": 51120.7832,
+          "P99UpperMs": 51120.7832,
+          "MaxMs": 51120.7832
+        },
+        "EnqueueToDurable": {
+          "Count": 2231,
+          "P50UpperMs": 3520.6253455228584,
+          "P95UpperMs": 55848.00717460519,
+          "P99UpperMs": 55848.00717460519,
+          "MaxMs": 56128.9675
+        },
+        "Phases": {
+          "DatasetWriteGate": {
+            "Count": 10,
+            "P50UpperMs": 0.0019,
+            "P95UpperMs": 0.0019,
+            "P99UpperMs": 0.0019,
+            "MaxMs": 0.0019
+          },
+          "ManifestRead": {
+            "Count": 10,
+            "P50UpperMs": 0.28102436848064327,
+            "P95UpperMs": 0.4012,
+            "P99UpperMs": 0.4012,
+            "MaxMs": 0.4012
+          },
+          "ParquetSerialize": {
+            "Count": 10,
+            "P50UpperMs": 16.92892739326842,
+            "P95UpperMs": 21.71,
+            "P99UpperMs": 21.71,
+            "MaxMs": 21.71
+          },
+          "ManifestWrite": {
+            "Count": 10,
+            "P50UpperMs": 20.48400214585479,
+            "P95UpperMs": 51054.5258,
+            "P99UpperMs": 51054.5258,
+            "MaxMs": 51054.5258
+          }
+        },
+        "SlowestFlush": {
+          "AtUtc": "2026-12-11T12:52:02.0063621Z",
+          "Milliseconds": 51120.7832,
+          "Rows": 215,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0011,
+            "ManifestRead": 0.3088,
+            "ParquetSerialize": 21.71,
+            "ManifestWrite": 51054.5258
+          }
+        }
+      }
+    },
+    {
+      "atUtc": "2026-12-11T12:53:06.4245816Z",
+      "metrics": {
+        "Version": "collection-timing-v2",
+        "ProcessId": 8360,
+        "ElapsedSeconds": 64.4170402,
+        "WrittenRows": 4360,
+        "Failures": 0,
+        "QueueDepth": 0,
+        "Flush": {
+          "Count": 14,
+          "P50UpperMs": 64.2875736033646,
+          "P95UpperMs": 119.5086,
+          "P99UpperMs": 119.5086,
+          "MaxMs": 119.5086
+        },
+        "EnqueueToDurable": {
+          "Count": 4360,
+          "P50UpperMs": 4685.952334890926,
+          "P95UpperMs": 46155.37783025221,
+          "P99UpperMs": 50770.91561327744,
+          "MaxMs": 50996.1198
+        },
+        "Phases": {
+          "DatasetWriteGate": {
+            "Count": 14,
+            "P50UpperMs": 0.01,
+            "P95UpperMs": 0.0137,
+            "P99UpperMs": 0.0137,
+            "MaxMs": 0.0137
+          },
+          "ManifestRead": {
+            "Count": 14,
+            "P50UpperMs": 0.2322515441988787,
+            "P95UpperMs": 0.4182,
+            "P99UpperMs": 0.4182,
+            "MaxMs": 0.4182
+          },
+          "ParquetSerialize": {
+            "Count": 14,
+            "P50UpperMs": 15.389933993880382,
+            "P95UpperMs": 39.9246,
+            "P99UpperMs": 39.9246,
+            "MaxMs": 39.9246
+          },
+          "ManifestWrite": {
+            "Count": 14,
+            "P50UpperMs": 18.621820132595264,
+            "P95UpperMs": 35.5965,
+            "P99UpperMs": 35.5965,
+            "MaxMs": 35.5965
+          }
+        },
+        "SlowestFlush": {
+          "AtUtc": "2026-12-11T12:52:07.2490135Z",
+          "Milliseconds": 119.5086,
+          "Rows": 205,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0011,
+            "ManifestRead": 0.2574,
+            "ParquetSerialize": 39.9246,
+            "ManifestWrite": 35.5965
+          }
+        }
+      }
+    }
+  ],
+  "checkpointResources": [
+    {
+      "atUtc": "2026-12-11T12:50:04.0095485Z",
+      "metrics": {
+        "ProcessId": 8360,
+        "CpuPercentOfMachine": 0.26039365958487404,
+        "WorkingSetBytes": 563019776,
+        "AllocatedBytesDelta": 148236712,
+        "GcCollectionsDelta": [
+          19,
+          5,
+          0
+        ],
+        "ThreadPoolPending": 0,
+        "DiskFreeBytes": 32346976256,
+        "LogBytes": 1714233923,
+        "DiskLow": false,
+        "LogsLarge": false
+      }
+    },
+    {
+      "atUtc": "2026-12-11T12:51:04.4617850Z",
+      "metrics": {
+        "ProcessId": 8360,
+        "CpuPercentOfMachine": 0.254160520951544,
+        "WorkingSetBytes": 563847168,
+        "AllocatedBytesDelta": 140003112,
+        "GcCollectionsDelta": [
+          18,
+          6,
+          0
+        ],
+        "ThreadPoolPending": 0,
+        "DiskFreeBytes": 32345608192,
+        "LogBytes": 1714244283,
+        "DiskLow": false,
+        "LogsLarge": false
+      }
+    },
+    {
+      "atUtc": "2026-12-11T12:52:05.0791367Z",
+      "metrics": {
+        "ProcessId": 8360,
+        "CpuPercentOfMachine": 0.6809357289814569,
+        "WorkingSetBytes": 1214251008,
+        "AllocatedBytesDelta": 1448511544,
+        "GcCollectionsDelta": [
+          10,
+          6,
+          3
+        ],
+        "ThreadPoolPending": 0,
+        "DiskFreeBytes": 32212598784,
+        "LogBytes": 1714253245,
+        "DiskLow": false,
+        "LogsLarge": false
+      }
+    },
+    {
+      "atUtc": "2026-12-11T12:53:06.1737056Z",
+      "metrics": {
+        "ProcessId": 8360,
+        "CpuPercentOfMachine": 0.2621510430483092,
+        "WorkingSetBytes": 1216937984,
+        "AllocatedBytesDelta": 142361544,
+        "GcCollectionsDelta": [
+          1,
+          0,
+          0
+        ],
+        "ThreadPoolPending": 0,
+        "DiskFreeBytes": 32211402752,
+        "LogBytes": 1714262894,
+        "DiskLow": false,
+        "LogsLarge": false
+      }
+    }
+  ],
+  "sourceAgeOutliers": [
+    {
+      "atUtc": "2026-12-11T10:05:37.8662503Z",
+      "ReceiveAgeOverTwoSeconds": 1,
+      "MaxReceiveMinusEventMs": 2865.5042,
+      "OldestQuoteEventUtc": "2026-12-11T10:05:35Z",
+      "OldestQuoteReceivedUtc": "2026-12-11T10:05:37.8655042Z",
+      "OldestQuoteDequeueMinusReceiptMs": 0.0873,
+      "OldestQuotePipelineMs": 0.5946
+    },
+    {
+      "atUtc": "2026-12-11T10:06:38.4073864Z",
+      "ReceiveAgeOverTwoSeconds": 229,
+      "MaxReceiveMinusEventMs": 3926.3048,
+      "OldestQuoteEventUtc": "2026-12-11T10:06:11Z",
+      "OldestQuoteReceivedUtc": "2026-12-11T10:06:14.9263048Z",
+      "OldestQuoteDequeueMinusReceiptMs": 0.1438,
+      "OldestQuotePipelineMs": 0.0034
+    },
+    {
+      "atUtc": "2026-12-11T10:07:43.2439063Z",
+      "ReceiveAgeOverTwoSeconds": 783,
+      "MaxReceiveMinusEventMs": 17113.8719,
+      "OldestQuoteEventUtc": "2026-12-11T10:07:07Z",
+      "OldestQuoteReceivedUtc": "2026-12-11T10:07:24.1138719Z",
+      "OldestQuoteDequeueMinusReceiptMs": 0.0555,
+      "OldestQuotePipelineMs": 10.9085
+    },
+    {
+      "atUtc": "2026-12-11T11:36:22.4656290Z",
+      "ReceiveAgeOverTwoSeconds": 4,
+      "MaxReceiveMinusEventMs": 2661.9964,
+      "OldestQuoteEventUtc": "2026-12-11T11:36:07Z",
+      "OldestQuoteReceivedUtc": "2026-12-11T11:36:09.6619964Z",
+      "OldestQuoteDequeueMinusReceiptMs": 0.0784,
+      "OldestQuotePipelineMs": 0.0172
+    },
+    {
+      "atUtc": "2026-12-11T13:11:12.7832024Z",
+      "ReceiveAgeOverTwoSeconds": 4,
+      "MaxReceiveMinusEventMs": 2373.164,
+      "OldestQuoteEventUtc": "2026-12-11T13:11:04Z",
+      "OldestQuoteReceivedUtc": "2026-12-11T13:11:06.373164Z",
+      "OldestQuoteDequeueMinusReceiptMs": 0.3763,
+      "OldestQuotePipelineMs": 0.0093
+    }
+  ],
+  "sqlGroups": {
+    "SELECT/ResearchCandidateRecords/Execute": {
+      "count": 71,
+      "maxMs": 153922.8969,
+      "worst": "command AsOfUtc=2026-12-11T10:05:16.2061548Z Milliseconds=153922.8969 Operation=SELECT Table=ResearchCandidateRecords Context=7034fe42-1db0-4ce8-8403-a260a713c6b0 Source=LinqQuery Phase=Execute"
+    },
+    "TRANSACTION/-/Commit": {
+      "count": 44,
+      "maxMs": 1982.6677,
+      "worst": "transaction AsOfUtc=2026-12-11T10:13:14.2599778Z Milliseconds=1982.6677 Phase=Commit Context=a9d91df4-36af-494d-a0c5-da285d951692"
+    },
+    "TRANSACTION/-/Begin": {
+      "count": 17,
+      "maxMs": 2028.2665,
+      "worst": "transaction AsOfUtc=2026-12-11T10:13:14.3620908Z Milliseconds=2028.2665 Phase=Begin Context=13046b24-188f-41d7-84a1-2e9c8bab19f7"
+    },
+    "INSERT/ResearchCandidateRecords/Execute": {
+      "count": 3,
+      "maxMs": 1903.9805,
+      "worst": "command AsOfUtc=2026-12-11T10:25:49.1906218Z Milliseconds=1903.9805 Operation=INSERT Table=ResearchCandidateRecords Context=09297232-3b28-4700-98e3-c502d58c901a Source=SaveChanges Phase=Execute"
+    },
+    "SELECT/ExitManagementRecords/Execute": {
+      "count": 1,
+      "maxMs": 1001.0564,
+      "worst": "command AsOfUtc=2026-12-11T10:13:14.2737275Z Milliseconds=1001.0564 Operation=SELECT Table=ExitManagementRecords Context=1c07e8e6-4823-40b0-b98f-82186debfb2f Source=LinqQuery Phase=Execute"
+    },
+    "INSERT/InstrumentRolloutEvaluationRecords/Execute": {
+      "count": 2,
+      "maxMs": 626.2303,
+      "worst": "command AsOfUtc=2026-12-11T11:45:36.7315654Z Milliseconds=626.2303 Operation=INSERT Table=InstrumentRolloutEvaluationRecords Context=d9f3e887-0b6c-4afc-b15d-a5e397355884 Source=SaveChanges Phase=Execute"
+    },
+    "INSERT/InstrumentRolloutEvaluationRecords/ReaderLifetime": {
+      "count": 1,
+      "maxMs": 1857.502,
+      "worst": "command AsOfUtc=2026-12-11T11:38:07.9623803Z Milliseconds=1857.502 Operation=INSERT Table=InstrumentRolloutEvaluationRecords Context=4d448d30-c452-4095-8c6b-c8b07e693038 Source=Reader Phase=ReaderLifetime"
+    },
+    "SELECT/ReplayRunRecords/Execute": {
+      "count": 1,
+      "maxMs": 365.8186,
+      "worst": "command AsOfUtc=2026-12-11T11:38:07.9746900Z Milliseconds=365.8186 Operation=SELECT Table=ReplayRunRecords Context=e0862945-2dc4-4cde-af8b-f3bd31188f80 Source=LinqQuery Phase=Execute"
+    },
+    "UPDATE/MarketDataStreamStateRecords/Execute": {
+      "count": 1,
+      "maxMs": 466.0525,
+      "worst": "command AsOfUtc=2026-12-11T12:52:05.8699909Z Milliseconds=466.0525 Operation=UPDATE Table=MarketDataStreamStateRecords Context=80fb5c10-3c3d-4b9a-bd35-011418e40f03 Source=SaveChanges Phase=Execute"
+    }
+  },
+  "coverageGaps": [
+    {
+      "Id": 5855,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-11 10:07:10.1016378",
+      "EndUtc": "2026-12-11 10:07:24.1278898",
+      "Reason": "Tick quality rejected: Stale Event is stale at receipt.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-11 10:07:24.1279459"
+    },
+    {
+      "Id": 5856,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-11 10:07:24.1278898",
+      "EndUtc": "2026-12-11 10:07:39.1515334",
+      "Reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-11 10:07:39.1518803"
+    },
+    {
+      "Id": 5857,
+      "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "Symbol": "EURUSD",
+      "StartUtc": "2026-12-11 10:07:39.1515334",
+      "EndUtc": "2026-12-11 10:07:43.2421298",
+      "Reason": "FX cross-feed verification warmup; unverified ticks withheld.",
+      "DroppedEvents": 0,
+      "RecordedAtUtc": "2026-12-11 10:07:43.2423414"
+    }
+  ],
+  "liveQuality": {
+    "scope": "Live diagnostic counters over reporting windows; boundary windows can cross measurement range. Not an exact fixed-window replay or N5 acceptance.",
+    "windows": 190,
+    "qualityDeltas": {
+      "RejectedEventsDelta": 1020,
+      "StaleEventsDelta": 1020,
+      "FutureEventsDelta": 0,
+      "IncompletePairsDelta": 0,
+      "LatePairsDelta": 0,
+      "ToleratedFutureEventsDelta": 722
+    },
+    "intervals": {
+      "5": {
+        "completed": 2259,
+        "suppressed": 10,
+        "last": {
+          "IntervalSeconds": 5,
+          "CompletedDelta": 12,
+          "SuppressedDelta": 0,
+          "ConsecutiveBars": 41,
+          "LastBarEndUtc": "2026-12-11T13:14:30Z",
+          "LastBarAgeSeconds": 6.4146222,
+          "NoRecentBar": false,
+          "EmptyIntervalsBeforeLastBar": 0,
+          "RetentionLimit": 512
+        }
+      },
+      "15": {
+        "completed": 751,
+        "suppressed": 8,
+        "last": {
+          "IntervalSeconds": 15,
+          "CompletedDelta": 4,
+          "SuppressedDelta": 0,
+          "ConsecutiveBars": 13,
+          "LastBarEndUtc": "2026-12-11T13:14:30Z",
+          "LastBarAgeSeconds": 6.4146222,
+          "NoRecentBar": false,
+          "EmptyIntervalsBeforeLastBar": 0,
+          "RetentionLimit": 512
+        }
+      }
+    }
+  },
+  "integrity": {
+    "version": "n3-pinned-metadata-integrity-v1",
+    "startedUtc": "2026-12-11T13:19:47.750570+00:00",
+    "completedUtc": "2026-12-11T13:19:55.557423+00:00",
+    "sourceHeadSha256": "7FB76D5FC2A759F2D0D4B87DE74EB02DCFAAA350DB388B9F031A6543DCAAAB88",
+    "sourceHead": {
+      "format": "market-manifest-journal-v1",
+      "files": "Journal manifest: use a journal-aware reader or export a legacy snapshot.",
+      "state": {
+        "checkpoint": {
+          "path": "_manifest-journal/0911EB8DB3C7B2CF1700359ACA4E75620FE437BFB1545488A1D2B813184CA37E.json",
+          "sha256": "0911EB8DB3C7B2CF1700359ACA4E75620FE437BFB1545488A1D2B813184CA37E"
+        },
+        "tail": {
+          "path": "_manifest-journal/F9E4E66E1BF8BD2D0B7C7B8DDDA9715355D14DCB007DD334D304D63DC7B3C925.json",
+          "sha256": "F9E4E66E1BF8BD2D0B7C7B8DDDA9715355D14DCB007DD334D304D63DC7B3C925"
+        },
+        "depth": 310,
+        "updatedAtUtc": "2026-12-11T13:19:47.793433Z"
+      },
+      "sha256": "115AB1CD0484FB58867E6B48CD03CBF58D96DABE9CBDBAB1BABE097A757C1F93"
+    },
+    "previousHeadSha256": "B8EB55B2A7141F171DD054E14C96C5DF41DD5D2A9DE79C4A9876C941B2FCFC1C",
+    "previousEntryCount": 245541,
+    "currentEntryCount": 250008,
+    "previousEntriesIdentical": true,
+    "newParquetFilesHashVerified": 4467,
+    "newParquetBytes": 34635704,
+    "newRowsByKind": {
+      "ask": 197232,
+      "bar": 202,
+      "bid": 197233
+    },
+    "metadataFilesHashVerified": 2583,
+    "metadataBytes": 261681504,
+    "checkpointChanged": true,
+    "latestNewMaxEventTimeUtc": "2026-12-11T13:19:47Z",
+    "scope": "Integrity only: metadata and opaque Parquet SHA-256; no parsing market prices, features, labels or PnL. Old v5 holdout not reused for strategy research. Existing reserved files unmodified.",
+    "limitations": [
+      "Pinned head can be older than latest active writer head; referenced files immutable.",
+      "Historical Parquet files before latest closed backup not rehashed.",
+      "Reader timings here are warmed synchronous Python diagnostics, not production reader or cold-cache benchmark."
+    ],
+    "metadataReadMs": {
+      "sum": 618.2491998551995,
+      "max": 80.32440000533825
+    }
+  },
+  "runtime": {
+    "pid": 8360,
+    "infrastructureSha256": "5AF6EE8ADD0EEBFD716A4EE0FC03004889F9B709C69F58CA9870EDFD3BE5F34D",
+    "configurationUnchanged": true,
+    "guards": {
+      "Pid": 8360,
+      "CheckedUtc": "2026-12-11T13:18:57.3124145Z",
+      "Guards": [
+        {
+          "Guard": "--IbkrSettings:ReadOnlyApi=true",
+          "Present": true
+        },
+        {
+          "Guard": "--TradingSettings:Enabled=false",
+          "Present": true
+        },
+        {
+          "Guard": "--TradingSettings:OperatingMode=AnalysisOnly",
+          "Present": true
+        },
+        {
+          "Guard": "--TradingSettings:LiveTradingExplicitlyEnabled=false",
+          "Present": true
+        },
+        {
+          "Guard": "--TradingSettings:ForexPaperExecutionEnabled=false",
+          "Present": true
+        },
+        {
+          "Guard": "--ForexResearch:AutomaticPaperSignalsEnabled=false",
+          "Present": true
+        }
+      ]
+    },
+    "finalFeed": {
+      "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+      "state": "Healthy",
+      "canUsePrices": true,
+      "updatedUtc": "2026-12-11T13:21:27.361021Z"
+    },
+    "counts": {
+      "OrderRecords": 0,
+      "ExecutionRecords": 0,
+      "Trades": 0,
+      "NumericalModelRecords": 0,
+      "NumericalModelDecisionRecords": 0
+    },
+    "recovery": {
+      "CheckedUtc": "2026-12-11T13:20:31.0922280Z",
+      "State": "Healthy",
+      "CanUsePrices": true,
+      "StartResult": "Collector already running: 8360.",
+      "FeedState": "Healthy",
+      "FeedUpdatedUtc": "2026-12-11T13:20:31.8817252Z"
+    },
+    "latestCompletedStorageWindow": {
+      "atUtc": "2026-12-11T13:14:10.3057997Z",
+      "metrics": {
+        "Version": "collection-timing-v2",
+        "ProcessId": 8360,
+        "ElapsedSeconds": 61.7430542,
+        "WrittenRows": 1779,
+        "Failures": 0,
+        "QueueDepth": 0,
+        "Flush": {
+          "Count": 11,
+          "P50UpperMs": 113.88935818035024,
+          "P95UpperMs": 125.6964,
+          "P99UpperMs": 125.6964,
+          "MaxMs": 125.6964
+        },
+        "EnqueueToDurable": {
+          "Count": 1779,
+          "P50UpperMs": 2645.097930520554,
+          "P95UpperMs": 5133.486,
+          "P99UpperMs": 5133.486,
+          "MaxMs": 5133.486
+        },
+        "Phases": {
+          "DatasetWriteGate": {
+            "Count": 11,
+            "P50UpperMs": 0.0021,
+            "P95UpperMs": 0.0021,
+            "P99UpperMs": 0.0021,
+            "MaxMs": 0.0021
+          },
+          "ManifestRead": {
+            "Count": 11,
+            "P50UpperMs": 0.49785181124993716,
+            "P95UpperMs": 0.577,
+            "P99UpperMs": 0.577,
+            "MaxMs": 0.577
+          },
+          "ParquetSerialize": {
+            "Count": 11,
+            "P50UpperMs": 36.288659325512675,
+            "P95UpperMs": 51.192800000000005,
+            "P99UpperMs": 51.192800000000005,
+            "MaxMs": 51.192800000000005
+          },
+          "ManifestWrite": {
+            "Count": 11,
+            "P50UpperMs": 32.98969029592062,
+            "P95UpperMs": 40.0342,
+            "P99UpperMs": 40.0342,
+            "MaxMs": 40.0342
+          }
+        },
+        "SlowestFlush": {
+          "AtUtc": "2026-12-11T13:14:10.3057981Z",
+          "Milliseconds": 125.6964,
+          "Rows": 111,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0013,
+            "ManifestRead": 0.3757,
+            "ParquetSerialize": 51.192800000000005,
+            "ManifestWrite": 29.3971
+          }
+        }
+      }
+    },
+    "freeBytesAtOperationalCheck": 29965373440
+  },
+  "n5ReservationHashes": {
+    "n5-reserved-splits-2026-11-23.json": "5A4CEFD00727F102DCF9EC2D8014A2089B714C2CC8FAC5F3DA1B4DCB9D1CCEA9",
+    "n5-reserved-splits-v2-2026-11-25.json": "C9F25272147AA0CCD24D80B3AD484D7D3DEA426AFB6233519149B19C3D738EFB",
+    "n5-reserved-splits-v3-2026-11-30.json": "A2534837EF271DD2E6AEAECB83CEEF5720C130669DE4224D149774E4323D7625",
+    "n5-reserved-splits-v4-2026-12-03.json": "8EE03F742C541836A759A2529E2AF00D4DC0590D27179BE048401CB0CF3D15B5",
+    "n5-reserved-splits-v5-2026-12-07.json": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+    "n5-reserved-splits-v6-2026-12-09.json": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6"
+  },
+  "clock": {
+    "status": "Leap 0, stratum 5, source time.windows.com,0x8; last successful sync 2026-12-11 13:40:33 Europe/Zagreb",
+    "stripchartLocalTime": "2026-12-11 14:16:36-14:16:44 Europe/Zagreb",
+    "offsetSeconds": [
+      0.0684574,
+      0.0690469,
+      0.0683596,
+      0.0675584,
+      0.0688127
+    ],
+    "meaning": "Observed difference against this NTP endpoint only; not a timestamp correction or explanation of 51-second storage stall."
+  },
+  "tests": {
+    "command": "./scripts/verify-review-checks.ps1 -Scope Strategy -SkipBuild",
+    "summaryPath": "TestResults\\review-checks\\85084327539d4c40b48acc0929cf2708\\summary.json",
+    "summarySha256": "E628D17EA6EC5888E71403D8AE35156C6D73DC47F2F1810091A663FDD082416E",
+    "counts": {
+      "failed": 0,
+      "passed": 275,
+      "executed": 275,
+      "total": 275
+    },
+    "testAssemblySha256": "63389F9346B7C9CA72829479F71C2335547100B77FA9CF66A9E40EEA6163938D",
+    "offlineInfrastructureSha256": "287E846B938CF1D04FC0DF37002D89072DE5F9300FA48DFBACD25B58F9F7E7E1",
+    "builtVersionNote": "Existing verified 9ed8e73 Release code; later 1ab1a33 only changed documentation. Offline empty-label fix not deployed to active collector.",
+    "reportTests": {
+      "command": "python -m unittest discover -s scripts/tests -p test_collection_latency.py",
+      "passed": 3
+    }
+  },
+  "localArtifacts": {
+    "TestResults\\n3-afternoon-20261211\\latency.json": "EDC3266C9472777D3DAF21F27D73BB562C94468F377936478EDB741FF1BE0FE4",
+    "TestResults\\n3-afternoon-20261211\\operational.json": "E428CC1296D4CA16EE833B09AEF22A19B8CA02E7768A8E447415C706510BC24D",
+    "TestResults\\n3-afternoon-20261211\\integrity.json": "E43850A9822AE11D588B2A8BAB1DB2551DCDC3F0135C10EC389EF0DC552E3862",
+    "TestResults\\n3-afternoon-20261211\\selected-metrics.log": "CE7F341B48B1B6707F5595558D13DA78A6A17D763C58FBCFC3D65ECD47DBC9EE",
+    "TestResults\\n3-afternoon-20261211\\live-quality.json": "4E316B8ACC4D7555DB05D9CD67167067979888E22EB1666A70805206E0FBBBA5"
+  },
+  "limitations": [
+    "Operational data-quality/storage evidence only; no strategy, label, PnL or holdout outcome inspection. Today overlaps old v5 holdout; no research input or revised reservation created.",
+    "All reports retained from predeclared start including development 11:21:02-11:28:04 and disk cleanup 12:39-12:50 Zagreb.",
+    "No collector restart or deployment. No repeated cold OS startup. Timing phases measure awaited elapsed time, not pure physical disk latency.",
+    "No Error/Fatal log lines or recorded drops observed in measurement; hash verification proves committed files intact, not independent source completeness or power-loss durability.",
+    "1,021 source-age events versus 1,020 quality rejection deltas use independently bounded reporting windows; not equal-population counters.",
+    "Checkpoint DeltaReadMs measures awaited elapsed read including file-open/OS/filter/scheduler wait; no new ETW evidence to attribute all 49.29 seconds to physical storage or antivirus.",
+    "Noncheckpoint flush 2004.36 ms also breaches original 2000 ms target; 1927.87 ms is outside the four named phases and overlaps SQL waiting. Correlation is not causal attribution.",
+    "Read-only integrity helper completed checks but first report failed on a wrong timestamp field name; corrected report reran checks successfully. No runtime mutation occurred.",
+    "Diagnostic reads/tests from 14:15 until this record share the collector machine; annotate subsequent N3 measurement, do not call it isolated baseline.",
+    "No runtime changes, forced checkpoint, restart, durability relaxation, thresholds changes or reservation changes."
+  ],
+  "nextSteps": [
+    "Diagnose/optimize checkpoint validation reads offline while retaining SHA-256, corruption rejection, atomic publication and previous-generation guarantees; do not skip revalidation or declare warm-cache timing a cold-start fix.",
+    "Measure residual noncheckpoint I/O phase and correlate SQLite tails; staged empty-label queue fix remains separately undeployed.",
+    "After a separately controlled tested rollout, repeat original thresholds for at least 60 active windows including a natural full checkpoint and observe cold startup without discarding outliers."
+  ]
+}

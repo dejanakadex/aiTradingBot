@@ -1,5 +1,12 @@
 # N3 — dijagnostika i pouzdanost prikupljanja
 
+**Aktualno 11.12.2026. u 14:15 Zagreb: N3 NE PROLAZI.** Prikupljanje radi na istom
+PID-u 8360, ali prvi prirodni puni checkpoint uzrokuje **51,12 s flush / 56,13 s
+do zapisa**, pretežno zbog **49,29 s čitanja delta metapodataka**. Dovoljnih 188
+aktivnih prozora sada postoji; puni checkpoint je opažen i nije prošao prag.
+Integritet novih datoteka prolazi, red se oporavio, rezervacije N5 ostaju iste.
+Detalji i sljedeći koraci nalaze se u posljednjem odjeljku.
+
 **Aktualno 11.12.2026. ujutro: N3 ne prolazi nakon restarta.** Noćni uzorak starog procesa prolazi lokalne pragove, ali nakon Windows Update restarta prvi zapis traje 25,29 s (23,92 s učitavanje journal manifesta), durable 30,29 s. Automatski recovery pokrenuo je novi kolektor; nakon ručne TWS prijave u 10:01 feed je Healthy. Puni checkpoint i reprezentativni dnevni prihvat ostaju otvoreni. Nema naloga ni promjene N5 rezervacije.
 
 **Nastavak 11.12. u 11:02 Zagreb:** testirana fazna dijagnostika kontrolirano je
@@ -834,3 +841,115 @@ Pregled metapodataka i čišćenje oko **12:39–12:50 Zagreb** bilježiti kao o
 aktivnost na istom disku pri tumačenju N3 mjerenja; ne izostavljati njegove outliere.
 [Dokaz čišćenja](evidence/disk-cleanup-2026-12-11.json) sadrži točan popis uklonjenih
 putanja, očuvane hashove i završnu provjeru. N3/N5/FX-12 ovime nisu zatvoreni.
+
+## Dnevni prihvat i prvi puni checkpoint — 11.12.2026.
+
+Analiziran je cijeli unaprijed započeti raspon **11:05–14:15 Zagreb** na PID-u
+**8360**: 188 aktivnih tick prozora (svi traju 50–70 s), **377.787 događaja** i
+180 storage izvještaja. Početak nije pomaknut nakon opažanja rezultata. Uključeni
+su razvoj 11:21:02–11:28:04, pregled/čišćenje diska 12:39–12:50 i svi outlieri;
+brojevi minutnih izvještaja nisu točan broj kotacija unutar granica.
+
+| Metrika | Opaženo | Izvorni prag | Rezultat |
+| --- | ---: | ---: | --- |
+| Najviši minutni pipeline p99, gornja granica | 0,882 ms | 50 ms | prolazi |
+| Pipeline maksimum | 28,046 ms | 250 ms | prolazi |
+| Najviši minutni monotoni queue p99 | 64,946 ms | 100 ms | prolazi |
+| Monotoni queue maksimum | 64,946 ms | 500 ms | prolazi |
+| Flush maksimum | **51.120,783 ms** | 2.000 ms | **ne prolazi** |
+| Enqueue-to-durable maksimum | **56.128,968 ms** | 7.500 ms | **ne prolazi** |
+
+Nula processing/storage grešaka, nula prijavljenih dropova i negativnih monotonic
+delta. To nije neovisni dokaz potpunosti brokerskog feeda ili otpornosti na nestanak
+napajanja. Sam broj prozora ili većina brzih zapisa ne zatvaraju N3.
+
+### Potvrđeno mjesto zastoja
+
+Pri prirodnom prijelazu dubine **4.095 → 0** u **13:52:02** checkpoint obuhvaća
+**249.360 unosa**. `CommitJournalAsync` prije objave ponovno učitava i provjerava
+cijelu prethodnu generaciju; taj je poziv unutar faze `ManifestWrite`.
+`LoadJournalAsync` prijavljuje **50.264,584 ms** za 4.096 metadata datoteka /
+132.233.057 bajtova. Od toga je čitanje 4.095 delta datoteka **49.290,939 ms**;
+checkpoint read 115,364 ms, SHA-256 94,528 ms, checkpoint JSON 254,300 ms,
+delta JSON 92,488 ms i indeks/putanje 384,208 ms. Serijalizacija i završna objava
+nisu glavni dio ovog konkretnog zastoja.
+
+Ta mjera obuhvaća čekanje `File.ReadAllBytesAsync`, uključujući otvaranje datoteka,
+OS/filter/scheduler čekanja. **Nije novo ETW mjerenje fizičkog diska niti dokaz
+antivirusa ili SSD kvara.** Minutni CPU računala oko 0,68% i uzorak thread-pool reda
+0 nisu potpuni trag raspoređivanja. Ponavljanje čitanja u zagrijanom cacheu ne može
+dokazati popravak hladnog starta. Ranija probna sinkrona izmjena nije potvrđena i
+ostaje povučena.
+
+Writer nakon checkpointa bilježi **2.044 događaja u redu**. Sljedeći izvještaj u
+13:53:06 ima red **0**, 4.360 spremljenih redaka i nula grešaka; durable rep od
+50,996 s u njemu još pripada događajima koji su čekali prethodni zastoj. Tick
+obrada kroz checkpoint ostaje brza: susjedne minute imaju max pipeline 0,694 /
+0,213 / 0,319 ms i max queue 4,629 / 4,061 / 3,263 ms. To potvrđuje odvajanje
+obrade od sporog writera, ne prihvat kašnjenja spremanja.
+
+Postoji i **ne-checkpoint flush 2.004,364 ms u 11:31:03**, koji zasebno prelazi
+2.000 ms. Četiri imenovane faze pokrivaju samo 76,489 ms; **1.927,875 ms ostaje
+izvan njih**. Istodobno se preklapaju SQL INSERT 1.409 ms i Begin 1.399 ms.
+Store otvara datoteku prije faze serijalizacije te nakon nje radi move/hash;
+bez dodatnog mjerenja tih granica ne pripisujemo sav ostatak jednoj operaciji.
+Drugi flush 1.893 ms u 11:46 preklapa se s commitom 1.494 ms. To je korelacija,
+ne dokaz da SQL uzrokuje Parquet čekanje.
+
+U cijelom rasponu SQLite Commit doseže **1.982,668 ms**, Begin **2.028,267 ms**.
+Startup SELECT **153.922,897 ms** završio je nakon početne granice i ostaje u
+izvještaju, iako je započeo prije nje. Nova provjera praznog reda labela iz
+`9ed8e73` još nije objavljena. Ovi nalazi ne smiju se proglasiti riješenima samo
+zato što quality hot path ne čeka svaki SQL commit.
+
+### Novi podaci i očuvanje N5
+
+Neovisna read-only provjera pina novu generaciju do **14:19:47 Zagreb**:
+**250.008 unosa**, od kojih svih **245.541 ranijih** odgovara zatvorenoj kopiji
+od 10:57:31. Provjereni su hashovi **2.583 metadata datoteke** preko stare i nove
+generacije te svih **4.467 novih Parqueta / 34.635.704 bajta**. Raniji Parqueti nisu
+ponovno fizički hashirani. To potvrđuje integritet spremljenog skupa, ne jednakost
+broja brokerovih događaja i redaka niti potpuno odsustvo izgubljenih izvornih tickova.
+
+Prvi pokušaj lokalnog pomoćnog izvještaja završio je nakon provjera s pogrešnim
+nazivom timestamp polja; ispravljen je i sve provjere ponovno su uspješno izvršene.
+Aktivni podaci nisu mijenjani. Današnji datum pripada starom **v5 holdoutu**:
+čitani su operativni brojači, metapodaci i neprozirni hashovi, bez strategy/label/PnL
+analize, replaysa ili korištenja ishoda za izbor modela. **V6 i svih šest povijesnih
+rezervacija ostaju bajtno identični.** Nije stvaran novi istraživački skup.
+
+U punom rasponu ostaje **1.021 source-age >2 s događaj**: ranijih 1.013 i još po
+četiri u 12:36 i 14:11. Najstariji novi primjeri već su pri primitku stari
+2.662 / 2.373 ms, uz lokalni red 0,078 / 0,376 ms i obradu 0,017 / 0,009 ms.
+Ne pripisujemo ih checkpointu. Coverage čuva tri faze incidenta 11:07:10–11:07:43,
+bez prijavljenih dropova. Live quality prozori bilježe 1.020 stale rejectiona;
+neovisne rubne minute objašnjavaju zašto to nije identična populacija kao tick
+izvještaj. Ukupno je prijavljeno 2.259 dovršenih 5s barova i 10 potisnutih intervala,
+751 dovršen 15s bar i 8 potisnutih. To nisu fiksni N5 acceptance postoci.
+
+Windows Time ima Leap 0 / Stratum 5. Pet stripchart uzoraka u 14:16 daje
+**+67,6 do +69,0 ms** prema tom NTP endpointu; to nije korekcija spremljenih vremena
+niti objašnjenje višesekundnog writer zastoja. Feed i recovery su pri završnoj
+kontroli **Healthy**, isti PID, identičan runtime DLL/profil i svih šest guardova.
+Nula naloga, izvršenja, tradeova, modela i approval odluka. Slobodno je oko
+**27,9 GiB** u trenutku operativne kontrole.
+
+### Zaključak i sljedeći korak
+
+**N3 ostaje otvoren.** Sada imamo dovoljno aktivnih prozora i stvarni puni
+checkpoint, ali checkpoint ne prolazi; hladni startup i dodatni storage/SQLite
+repovi još nisu zatvoreni. Sljedeće je izolirano istražiti/optimizirati čitanje i
+provjeru checkpointa uz očuvane SHA-256 provjere, odbijanje korupcije, atomske
+granice i prethodne generacije. Ne preskakati revalidaciju i ne mijenjati interval
+ili pragove kako bi se sakrio zastoj. Zasebno razlučiti nemjerene I/O faze i
+kontrolirano objaviti već testiranu provjeru praznog reda labela. Nakon testiranog
+popravka treba ponoviti isti prihvat, uključujući prirodni checkpoint i hladni start.
+
+**275/275 Strategy provjera** (`verify-review-checks.ps1 -Scope Strategy -SkipBuild`)
+i **3/3 testova izvještaja** prolaze. Korišten je provjereni Release build istog
+koda; nakon njega mijenjana je samo dokumentacija. Puni solution nije ponovno
+pokretan. Offline testovi nisu runtime prihvat ni stvarno paper izvršavanje.
+Pregled/hashiranje/testovi od **14:15 do 14:22 Zagreb** dodatno opterećuju isto
+računalo i treba ih označiti u sljedećem mjerenju. Nema restarta, publisha, naloga,
+promjene runtime postavki ili N5 rezervacije. [Strukturirani dokaz](evidence/n3-afternoon-checkpoint-2026-12-11.json)
+veže rezultate, faze, hashove, testove i ograničenja.
