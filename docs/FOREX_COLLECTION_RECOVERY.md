@@ -113,10 +113,26 @@ testova** kroz `verify-review-checks.ps1 -Scope All`, build bez upozorenja/greš
 Novi testovi uključeni su u postojeći CI. Početni ograničeni restore vratio je kod
 1 bez korisnog izlaza; ponovljeni restore/build/test s potrebnim pristupom prolazi.
 
-Ovo potvrđuje implementaciju, simulaciju kvarova i stvarno izvršavanje Windows
-zadatka uz postojeći proces. **Puni reboot Windowsa i automatsko pokretanje novog
-procesa pod S4U nakon njega još nisu opaženi**; računalo nije restartano radi testa.
-Nije potvrđen paper order/fill ciklus. [Strukturirani dokaz](evidence/n5-recovery-2026-12-09.json).
+Ovo je 9.12. potvrdilo implementaciju, simulaciju kvarova i stvarno izvršavanje
+Windows zadatka uz postojeći proces. Tada puni reboot i automatsko S4U pokretanje
+još nisu bili opaženi. Nije potvrđen paper order/fill ciklus.
+[Strukturirani dokaz od 9.12.](evidence/n5-recovery-2026-12-09.json).
+
+**Nadopuna 11.12.:** Windows Update restart u 02:33 stvarno je pokrenuo S4U
+kolektor PID 10372 u sesiji 0; nakon korisnikove TWS prijave u 10:01 feed se
+oporavio. Tick praznina ostaje zabilježena. To potvrđuje jedno stvarno automatsko
+pokretanje nakon restarta, ali ne automatsku TWS prijavu ili N3 prihvat;
+[jutarnji dokaz](evidence/n3-morning-reboot-2026-12-11.json) uključuje zastoj 25 s.
+
+Pri zasebno odobrenoj objavi dijagnostike kolektor je uredno zaustavljen u 10:57:31
+kroz jednokratnu, identitetom PID-a/vremena pokretanja/putanje i šest zabrana
+ograničenu radnju postojećeg zadatka u istoj sesiji. Helper odbija zajedničku
+konzolu s neočekivanim procesima; nije korišten force-kill. Izvorni watcher vraćen
+je prije slanja Ctrl+C i hash mu je ostao identičan. Registracija zadatka i launcher
+nisu mijenjani. Nakon sigurnosne kopije novi PID 8360 pokrenut je u 11:02, privremena
+recovery pauza uklonjena, a postojeći zadatak ponovno potvrđuje Healthy i isti PID.
+Ovo nije novi trajni maintenance API; lokalni jednokratni artefakti nisu aktivni.
+[Dokaz objave](evidence/n3-diagnostics-rollout-2026-12-11.json).
 
 TWS se mora zasebno pokrenuti i prijaviti nakon restarta ili logouta. Kolektor može
 raditi prije toga, ali bez prijavljenog TWS-a nema novih kotacija. Skripte ne spremaju

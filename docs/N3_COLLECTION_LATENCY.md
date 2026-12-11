@@ -2,10 +2,13 @@
 
 **Aktualno 11.12.2026. ujutro: N3 ne prolazi nakon restarta.** Noćni uzorak starog procesa prolazi lokalne pragove, ali nakon Windows Update restarta prvi zapis traje 25,29 s (23,92 s učitavanje journal manifesta), durable 30,29 s. Automatski recovery pokrenuo je novi kolektor; nakon ručne TWS prijave u 10:01 feed je Healthy. Puni checkpoint i reprezentativni dnevni prihvat ostaju otvoreni. Nema naloga ni promjene N5 rezervacije.
 
-**Razvojni nastavak 11.12.:** pripremljena detaljna dijagnostika učitavanja i dubokog
-journal lanca, provjerena offline. Probno ubrzanje nije potvrđeno na stvarnim
-metapodacima i povučeno je. Aktivni kolektor nije ponovno objavljen; zastoj od
-25,29 s i dalje nije riješen. Detalji su na kraju dokumenta.
+**Nastavak 11.12. u 11:02 Zagreb:** testirana fazna dijagnostika kontrolirano je
+uključena na kolektoru PID 8360. Postavke i N5 rezervacije ostaju iste; feed i
+recovery su Healthy. Prvi, zagrijani load traje 1,14 s, a prvi flush 1,44 s.
+Redovno mjerenje unaprijed je postavljeno od **11:05**; trebaju najmanje 60
+aktivnih prozora, prirodni puni checkpoint i zasebno opažanje hladnog starta.
+Probno ubrzanje readera nije potvrđeno i povučeno je; jutarnji zastoj od 25,29 s
+i dalje nije riješen. Detalji su na kraju dokumenta.
 
 23.11.2026. **N3 prihvat prikupljanja EUR/USD u AnalysisOnly načinu je završen.** Nova sesija od 69 aktivnih minutnih prozora prolazi zadane pragove, uz hash-provjerene podatke i potvrdu pariteta stare/nove quality putanje. Fizičko SQLite/NVMe čekanje i latencija paper izvršavanja nisu proglašeni riješenima. FX-12 i 25/30/31 ostaju otvoreni; N4 je sljedeći korak, nije započet.
 
@@ -657,3 +660,77 @@ JSON/hash/indeks faza. Trenutačno nema dokaza za promjenu durabilityja, preskak
 provjera, čišćenje OS cachea ili novu rekonstrukciju formata.
 [Strukturirani dokaz](evidence/n3-coldload-diagnostics-2026-12-11.json) uključuje i
 odbačenu probu. **N3/N5/FX-12 ostaju otvoreni.**
+
+## Aktivacija fazne dijagnostike — 11.12.2026.
+
+Na korisnikovo odobrenje objavljen je točno testirani `03aefa0`, Infrastructure
+SHA-256 `5AF6EE8ADD0EEBFD716A4EE0FC03004889F9B709C69F58CA9870EDFD3BE5F34D`.
+`dotnet publish -c Release --no-build --no-restore` koristi već provjeren build:
+**928/928 solution testova, 268/268 Strategy provjera, 0 build upozorenja/grešaka**.
+Testovi nisu nepotrebno ponavljani tijekom mjerenja; ovaj nastavak ne mijenja kod.
+
+Stari S4U proces 10372 uredno je ugašen u **10:57:31 Zagreb** jednokratnom radnjom
+postojećeg recovery zadatka u istoj Windows sesiji, uz provjeru identiteta procesa,
+konzole i svih šest zabrana naloga. Nema force-killa ili gašenja TWS-a. Izvorni
+watcher vraćen je prije gašenja; njegov hash, launcher i registracija ostaju isti.
+Novi PID **8360** pokrenut je u **11:02:34**, sa svih šest zabrana. Automatski
+recovery ponovno je uključen i potvrđuje Healthy/rezultat 0 bez duplog kolektora.
+
+Sačuvani su aplikacija, konfiguracija, zatvorena baza **14.418.550.784 bajta** i
+manifest u `C:\PrivateGit\aiTradingBot\data\eurusd-collection\deployment-backups\20261211-105833`.
+Hash baze i kopije je jednak; provjerene su sve **2.272 referencirane metadata
+datoteke / 129.858.387 bajtova**. Nakon objave prvih **95 novih delta zapisa / 199
+unosa** ima ispravne hashove i nastavlja isti stari tail/checkpoint. Ovo nije novo
+fizičko hashiranje svih Parqueta; prethodni puni audit ostaje zaseban dokaz.
+Sve konfiguracijske datoteke i svih šest N5 rezervacija ostaju identični. U bazi
+su i dalje nula naloga, izvršenja, tradeova, modela i odluka o odobrenju.
+
+SQLite coverage čuva prekid **10:57:31–11:02:36**, zatim warmup do **11:02:39**.
+Backfill minutnih barova ne popravlja izgubljene tickove. Sigurnosno kopiranje i
+hashiranje završili su u 11:02:03; time su OS/disk cacheovi bili zagrijani.
+
+Prvi load inventara od **245.541 unosa**, dubine 2.271, ima ukupno **1.144,63 ms**:
+
+| Faza | ms |
+| --- | ---: |
+| Čitanje checkpointa | 46,03 |
+| Čitanje delta zapisa | 184,39 |
+| SHA-256 | 70,07 |
+| Checkpoint JSON | 399,68 |
+| Delta JSON | 24,10 |
+| Indeks i putanje | 407,14 |
+
+Prvi minutni izvještaj ima 3.301 događaj, flush max **1.443,29 ms**, durable
+**6.570,36 ms**, pipeline **56,04 ms**, red **72,30 ms**, bez processing/storage
+grešaka. To potvrđuje da dijagnostika radi, **ne rješava hladni zastoj 25,29 s**.
+
+U 11:04:31 unaprijed je postavljen početak redovnog mjerenja na **11:05 Zagreb**.
+Početna kontrola do 11:11:43 daje šest tick izvještaja / 22.331 događaj, flush max
+**149,60 ms**, durable **5.252,08 ms**, pipeline **10,91 ms**, red **5,54 ms**, bez
+processing/storage grešaka. Prvi izvještaj može prelaziti početnu granicu i ostaje
+konzervativno uključen. Nema još 60 aktivnih prozora ni prirodnog checkpointa 4.096.
+
+**Uzorak nije bez problema.** Ima 1.013 događaja sa source-age >2 s. Najstariji
+događaj imao je **17.113,87 ms već pri primitku**, uz samo 0,0555 ms čekanja reda i
+10,91 ms obrade tog događaja. Quality rejection pokrenuo je postojeći retry u
+11:07:24; coverage čuva stale interval, prekid i warmup do 11:07:43. Nema dokaza
+da je to bio TWS logout. Iz ovih metrika ne možemo razlikovati TWS/mrežu od čekanja
+prije SDK callbacka; IBKR event vrijeme ima rezoluciju sekunde. Početak mjerenja
+nije pomaknut radi uklanjanja incidenta; feed je pri kontroli ponovno Healthy.
+
+**Zaseban SQLite nalaz:** SELECT nad `ResearchCandidateRecords`, `Phase=Execute`,
+završio je u 11:05:16 nakon **153.922,90 ms** (početak približno 11:02:42).
+To nije faza journal readera niti ReaderLifetime mjera. Sačuvan je u početnom
+izvještaju iako je započeo prije 11:05. Commit maksimum u tom uzorku je **1.348,13
+ms**, Begin **1.712,32 ms**, a jedan INSERT **1.593,65 ms**. SQL tekst i parametri
+namjerno nisu logirani: točan SELECT poziv/plan i uzrok još nisu potvrđeni.
+Sljedeći izolirani korak je provjera EF upita i indeksa na zatvorenoj kopiji,
+uključujući startup pretragu pending labela i obnovu FX watermarka; ne gasiti
+servise ili mijenjati aktivnu bazu kako bi mjerenje izgledalo bolje.
+
+Nastaviti od istog početka, sa svim outlierima; prva provjera 60 aktivnih minuta
+moguća je nakon **12:10**, a prirodni checkpoint treba pričekati prema stvarnom
+ritmu batch-eva. Ne forsirati ga niti čistiti OS cache. Sljedeći prirodni restart
+treba analizirati zasebno. **N3/N5/FX-12 ostaju otvoreni; nema paper izvršenja.**
+[Strukturirani dokaz](evidence/n3-diagnostics-rollout-2026-12-11.json) čuva oba
+izvještaja, faze, prekide, SQL outliere, hashove i unaprijed određeno mjerenje.

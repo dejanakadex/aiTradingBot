@@ -43,7 +43,7 @@ rehash it. This is corruption detection, not a signature against a hostile write
 Each commit logs file count, chain depth, checkpoint creation and the head hash;
 existing collection phase timings remain available for latency attribution.
 
-### Cold-load diagnostics (11 December, not deployed)
+### Cold-load diagnostics (deployed 11 December)
 
 Development adds `DatasetJournalLoad` (event 7301), emitted after a successful
 full load: inventory/depth/metadata byte counts and elapsed checkpoint read,
@@ -61,9 +61,13 @@ publication boundary, source timestamp or acceptance threshold changes.
 Synthetic long-chain measurements use the existing diagnostic's new
 `--mode journal-load --depth 1650` mode. Fresh store instances do not imply a cold
 OS/disk cache, and a faster warm-file experiment does not establish that the real
-25.29 s first flush after reboot is resolved. The collector retains its deployed
-binary until a separate controlled rollout; N3 remains open, including a real
-4096-batch checkpoint and representative restart/daytime observations.
+25.29 s first flush after reboot is resolved. The separately authorized rollout
+on 11 December at 11:02 Zagreb deployed the tested `03aefa0` diagnostics, preserving
+all runtime settings, the 4096 interval and N5 reservations. The first warmed-file
+load measured 1,144.63 ms; backup/hash reads preceded it, so it is not a cold-OS
+measurement. N3 remains open, including a real 4096-batch checkpoint and
+representative restart/daytime observations. See the
+[rollout evidence](evidence/n3-diagnostics-rollout-2026-12-11.json).
 
 Old checkpoints/deltas and crash leftovers are **not automatically deleted**:
 readers may have pinned an older head. Disk usage therefore grows. Safe retention
