@@ -16,6 +16,7 @@ public sealed partial class ParquetMarketDatasetStore
     private const string UpgradeMessage = "Journal manifest: use a journal-aware reader or export a legacy snapshot.";
     private const int MaximumJournalRootBytes = 16384;
     private JournalCache? _journalCache;
+    private JournalCache? _preloadedJournal;
     // Test fault injection at publication boundaries; never configured by application settings.
     internal Action<string>? PublicationHook { get; set; }
 
@@ -209,8 +210,29 @@ public sealed partial class ParquetMarketDatasetStore
         }
     }
 
+    // The collector may wait for TWS for hours. Traverse the linked deltas while idle,
+    // without creating files or holding the cross-process writer lease.
+    internal async Task PreloadJournalAsync(CancellationToken token)
+    {
+        if (!_settings.Enabled || !_settings.UseManifestJournal) return;
+        await _gate.WaitAsync(token).ConfigureAwait(false);
+        try
+        {
+            if (_journalCache != null || _preloadedJournal != null) return;
+            var head = new FileInfo(Path.Combine(_rootPath, ManifestFileName));
+            if (!head.Exists || head.Length > MaximumJournalRootBytes) return;
+            var raw = await ReadRootAsync(token).ConfigureAwait(false);
+            if (raw == null || !IsJournalRoot(raw)) return;
+            var loaded = await LoadJournalAsync(ParseRoot(raw), token).ConfigureAwait(false);
+            _preloadedJournal = loaded with { RootHash = HashBytes(raw) };
+        }
+        finally { _gate.Release(); }
+    }
+
     private async Task<(DatasetManifest Manifest, Dictionary<string, DatasetFileManifestEntry> Index, bool Journal)> LoadForWriteAsync(CancellationToken token)
     {
+        var preloaded = _preloadedJournal;
+        _preloadedJournal = null;
         if (File.Exists(Path.Combine(_rootPath, "derivation.json")))
             throw new InvalidOperationException("A derived FX dataset is immutable; use a new raw dataset root.");
         var path = Path.Combine(_rootPath, ManifestFileName);
@@ -227,7 +249,14 @@ public sealed partial class ParquetMarketDatasetStore
             var root = ParseRoot(raw);
             var hash = HashBytes(raw);
             // Only writer-owned immutable metadata is cached. Public reads/verify reload and verify all metadata.
-            if (_journalCache?.RootHash != hash)
+            if (preloaded?.RootHash == hash)
+            {
+                // Under the writer lease, check every reference again before trusting the
+                // preloaded index. A changed head always takes the full load path.
+                await RevalidateJournalAsync(preloaded, token, firstWrite: true).ConfigureAwait(false);
+                _journalCache = preloaded;
+            }
+            else if (_journalCache?.RootHash != hash)
                 _journalCache = (await LoadJournalAsync(root, token).ConfigureAwait(false)) with { RootHash = hash };
             return (_journalCache.Manifest, _journalCache.Index, true);
         }

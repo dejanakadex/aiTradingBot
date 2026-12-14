@@ -54,12 +54,25 @@ namespace TradingBot.Infrastructure.Background
             return false;
         }
 
+        private async Task PrepareJournalAsync(CancellationToken token)
+        {
+            if (_store is not ParquetMarketDatasetStore parquet || !_settings.UseManifestJournal) return;
+            try { await parquet.PreloadJournalAsync(token).ConfigureAwait(false); }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Journal preload failed. The first write will reload and validate the manifest.");
+            }
+        }
+
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
             if (!_settings.Enabled) return;
             var batch = new List<QueuedRecord>(_settings.BatchSize);
             long firstBuffered = 0;
             var flushInterval = TimeSpan.FromSeconds(_settings.FlushIntervalSeconds);
+            // Buffer incoming ticks on the normal deadline while the store prepares its index.
+            var preload = PrepareJournalAsync(stoppingToken);
 
             try
             {
@@ -100,6 +113,7 @@ namespace TradingBot.Infrastructure.Background
             }
             finally
             {
+                await preload.ConfigureAwait(false);
                 try
                 {
                     while (_channel.Reader.TryRead(out var record))

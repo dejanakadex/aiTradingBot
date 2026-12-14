@@ -1,5 +1,19 @@
 # N3 — dijagnostika i pouzdanost prikupljanja
 
+## Prvi zapis nakon vikenda 14.12.2026.
+
+**N3 ne prolazi.** Od otvaranja 13.12. u 23:15 do 14.12. u 01:19:36 Zagreb obuhvaćeni su svi izvještaji procesa 13672, uključujući prozor bez događaja i prvi hladni upis. Proces je pokrenut još u subotu, pa ponovno spajanje ne pomiče početak prihvata. TWS je bio nedostupan do 01:10:30, a usporedba L1 i tickova prošla je u 01:10:37. U devet tick izvještaja ima 7.115 događaja, dva s prijavljenom dobi iznad dvije sekunde. Nema prijavljenih dropova, grešaka obrade ili pohrane. Maksimalna obrada od 352,46 ms i najviši minutni p99 reda od 444,82 ms prelaze pragove 250 i 100 ms.
+
+Prvi flush trajao je 55,934 s, do trajnog zapisa prošla je 61,005 s. Događaj 7301 mjeri 53,741 s za učitavanje prethodne generacije, od čega 51,385 s za slijedno čitanje 2.614 delta datoteka. Red s 1.179 stavki ispraznio se do 01:12:41. Dva kasnija prozora bilježe flush od 2,10 i 2,38 s uz 8,01 i 7,69 s do zapisa. Lokalni build, testovi i mjerenje na istom računalu oko 01:14–01:19 ostaju u uzorku. Njihov zaseban utjecaj nije izmjeren.
+
+Provjeren je SHA-256 svih 78 novih delta datoteka i 165 Parqueta do dubine 2.692. Checkpoint je isti kao u petak, do novog nedostaju 1.404 batcha. Zadnji zapis u ResearchCandidateRecords u trenutku izvještaja još je od petka, bez dovršenog sporog SELECT-a u današnjem logu. Aktivni c085d41 još nema indeks za obnovu FX stanja. Potrebna je zasebna potvrda povratka zapisa kandidata. [Mjerenja, dijagnostički uzorak i testovi](evidence/n3-opening-2026-12-14.json).
+
+### Priprema manifesta dok kolektor čeka podatke
+
+Razvojna verzija unaprijed čita postojeći journal pri pokretanju writera. Učitavanje ne stvara datoteke i ne drži međuprocesno zaključavanje za pisanje. Prvi upis pod zaključavanjem ponovno čita head. Za istu generaciju mora proći SHA-256 svih referenci uz najviše 16 istodobnih čitanja (7303, FirstWrite). Za promijenjenu generaciju ili neuspjelu pripremu koristi se puni reader. Puni checkpoint i dalje zasebno provjerava sve reference (7302, Checkpoint). Kad podaci stignu prije dovršetka pripreme, čekanje ostaje vidljivo u mjerenju do trajnog zapisa.
+
+Izolirana varijanta JournalLoadBenchmark sa 254.818 sintetičkih unosa i dubinom 2.614 naizmjenično je mjerila prvi upis iz istog početnog stanja. Bez pripreme trajao je 2.235 i 934 ms. Nakon pripreme od 1.016 i 1.037 ms upis je trajao 347 i 149 ms. Sva četiri izlazna inventara imaju isti hash. Predmemorija OS-a bila je zagrijana. Stvarni hladni start, prvi upis s već spojenim TWS-om te prirodni checkpoint treba izmjeriti nakon zasebne kontrolirane objave. Izmjena nije objavljena na kolektor.
+
 **Aktualno 11.12.2026. u 14:15 Zagreb: N3 NE PROLAZI.** Prikupljanje radi na istom
 PID-u 8360, ali prvi prirodni puni checkpoint uzrokuje **51,12 s flush / 56,13 s
 do zapisa**, pretežno zbog **49,29 s čitanja delta metapodataka**. Dovoljnih 188

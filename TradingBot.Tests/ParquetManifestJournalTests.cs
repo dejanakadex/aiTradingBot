@@ -6,6 +6,7 @@ using Microsoft.Extensions.Options;
 using TradingBot.Application.Configuration;
 using TradingBot.Application.DTOs;
 using TradingBot.Application.Interfaces;
+using TradingBot.Infrastructure.Background;
 using TradingBot.Infrastructure.Services;
 
 namespace TradingBot.Tests;
@@ -327,6 +328,71 @@ public sealed class ParquetManifestJournalTests : IDisposable, IClock
         Assert.Equal(5, reads.Count); // One checkpoint and four deltas, all distinct.
         Assert.Equal(reads.Count, reads.Distinct().Count());
         Assert.Equal(12, (await Store(false).VerifyAsync()).RowCount);
+    }
+
+    [Fact]
+    public async Task HostedWriterPreloadsWithoutPublishingAndRechecksOnlyOnFirstAppend()
+    {
+        var seed = Store(interval: 10);
+        for (var n = 0; n < 4; n++) await seed.WriteBatchAsync(Records(n));
+        var before = File.ReadAllBytes(Head);
+        var store = Store(interval: 10);
+        var reads = new System.Collections.Concurrent.ConcurrentBag<string>();
+        store.JournalValidationReadHook = (path, _) => { reads.Add(path); return Task.CompletedTask; };
+        var settings = Options.Create(new DatasetStorageSettings
+        {
+            RootPath = root, UseManifestJournal = true, ManifestJournalCheckpointBatches = 10, BatchSize = 2
+        });
+        using var writer = new MarketDatasetWriterHostedService(store, settings, NullLogger<MarketDatasetWriterHostedService>.Instance);
+        var committed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        store.PublicationHook = phase => { if (phase == "ManifestPublished") committed.TrySetResult(); };
+        await writer.StartAsync(CancellationToken.None);
+        try
+        {
+            Assert.Equal(before, File.ReadAllBytes(Head));
+            foreach (var record in Records(4)) Assert.True(await writer.EnqueueAsync(record));
+            await committed.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            foreach (var record in Records(5)) Assert.True(await writer.EnqueueAsync(record));
+        }
+        finally { await writer.StopAsync(CancellationToken.None); }
+        Assert.Equal(4, reads.Count);
+        Assert.Equal(4, reads.Distinct().Count());
+        Assert.Equal(12, (await Store(false).VerifyAsync()).RowCount);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task PreloadCannotHideMetadataDamageBeforeFirstWrite(bool missing)
+    {
+        var seed = Store(interval: 10);
+        for (var n = 0; n < 3; n++) await seed.WriteBatchAsync(Records(n));
+        var before = File.ReadAllBytes(Head);
+        var store = Store(interval: 10);
+        await store.PreloadJournalAsync(CancellationToken.None);
+        var tail = JsonNode.Parse(before)!["state"]!["tail"]!["path"]!.GetValue<string>();
+        var path = Path.Combine(root, tail);
+        var original = File.ReadAllBytes(path);
+        if (missing) File.Delete(path); else File.AppendAllText(path, " ");
+        if (missing) await Assert.ThrowsAsync<FileNotFoundException>(() => store.WriteBatchAsync(Records(3)));
+        else await Assert.ThrowsAsync<InvalidDataException>(() => store.WriteBatchAsync(Records(3)));
+        Assert.Equal(before, File.ReadAllBytes(Head));
+        File.WriteAllBytes(path, original);
+        await store.WriteBatchAsync(Records(3));
+        Assert.Equal(8, (await Store(false).VerifyAsync()).RowCount);
+    }
+
+    [Fact]
+    public async Task PreloadYieldsToNewerCommittedHeadFromAnotherWriter()
+    {
+        var other = Store(interval: 10);
+        await other.WriteBatchAsync(Records(0));
+        var store = Store(interval: 10);
+        await store.PreloadJournalAsync(CancellationToken.None);
+        await other.WriteBatchAsync(Records(1));
+        await store.WriteBatchAsync(Records(2));
+        Assert.Equal(6, (await Store(false).VerifyAsync()).RowCount);
+        Assert.Equal(2, (await store.WriteBatchAsync(Records(1))).FilesSkipped);
     }
 
     [Fact]

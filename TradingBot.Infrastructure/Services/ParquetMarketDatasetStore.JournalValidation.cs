@@ -12,7 +12,7 @@ public sealed partial class ParquetMarketDatasetStore
     // Test-only scheduling/fault injection, never set by application configuration.
     internal Func<string, CancellationToken, Task>? JournalValidationReadHook { get; set; }
 
-    private async Task RevalidateJournalAsync(JournalCache cache, CancellationToken token)
+    private async Task RevalidateJournalAsync(JournalCache cache, CancellationToken token, bool firstWrite = false)
     {
         if (cache.Metadata.Count != cache.State.Depth + 1 || cache.Metadata[0] != cache.State.Checkpoint)
             throw new InvalidDataException("Journal cache references do not match its generation.");
@@ -43,10 +43,12 @@ public sealed partial class ParquetMarketDatasetStore
                 if (elapsed > slowestMs) { slowestMs = elapsed; slowestBytes = length; }
         }).ConfigureAwait(false);
         // ForEachAsync joins all readers on failure/cancellation; publication occurs only after success.
-        _logger.LogInformation(new EventId(7302, "DatasetJournalValidation"),
-            "Revalidated dataset journal Files={FileCount} Depth={JournalDepth} MetadataFiles={MetadataFiles} MetadataBytes={MetadataBytes} TotalMs={TotalMs} ReadConcurrencyLimit={ReadConcurrencyLimit} SlowestReadHashMs={SlowestReadHashMs} SlowestReadHashBytes={SlowestReadHashBytes}.",
+        var validationEvent = firstWrite ? new EventId(7303, "DatasetJournalPreloadValidation") : new EventId(7302, "DatasetJournalValidation");
+        _logger.LogInformation(validationEvent,
+            "Revalidated dataset journal Files={FileCount} Depth={JournalDepth} MetadataFiles={MetadataFiles} MetadataBytes={MetadataBytes} TotalMs={TotalMs} ReadConcurrencyLimit={ReadConcurrencyLimit} SlowestReadHashMs={SlowestReadHashMs} SlowestReadHashBytes={SlowestReadHashBytes} Phase={Phase}.",
             cache.Manifest.Files.Count, cache.State.Depth, cache.Metadata.Count, bytes,
-            Stopwatch.GetElapsedTime(total).TotalMilliseconds, JournalValidationConcurrency, slowestMs, slowestBytes);
+            Stopwatch.GetElapsedTime(total).TotalMilliseconds, JournalValidationConcurrency, slowestMs, slowestBytes,
+            firstWrite ? "FirstWrite" : "Checkpoint");
     }
 
     private static async Task<string> HashJournalStreamAsync(FileStream stream, CancellationToken token)

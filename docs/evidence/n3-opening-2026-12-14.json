@@ -1,0 +1,541 @@
+{
+  "checkedUtc": "2026-12-14T00:19:36.036970+00:00",
+  "deployed": "c085d41",
+  "configAndDllMatch": true,
+  "hashes": {
+    "n5-reserved-splits-2026-11-23.json": "5A4CEFD00727F102DCF9EC2D8014A2089B714C2CC8FAC5F3DA1B4DCB9D1CCEA9",
+    "n5-reserved-splits-v2-2026-11-25.json": "C9F25272147AA0CCD24D80B3AD484D7D3DEA426AFB6233519149B19C3D738EFB",
+    "n5-reserved-splits-v3-2026-11-30.json": "A2534837EF271DD2E6AEAECB83CEEF5720C130669DE4224D149774E4323D7625",
+    "n5-reserved-splits-v4-2026-12-03.json": "8EE03F742C541836A759A2529E2AF00D4DC0590D27179BE048401CB0CF3D15B5",
+    "n5-reserved-splits-v5-2026-12-07.json": "9926AC71EB758011BF6626F4A849288FCD013CDC2AD993016B73511920219F1C",
+    "n5-reserved-splits-v6-2026-12-09.json": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6"
+  },
+  "feed": {
+    "state": "Healthy",
+    "updatedUtc": "2026-12-14T00:19:33.9526454Z",
+    "canUsePrices": true
+  },
+  "tick": {
+    "brokerConnected": true,
+    "subscribed": true,
+    "lastEventTimeUtc": "2026-12-14T00:19:33Z",
+    "lastHeartbeatUtc": "2026-12-14T00:19:33.9529512Z"
+  },
+  "dbCounts": {
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "Trades": 0,
+    "NumericalModelRecords": 0,
+    "NumericalModelDecisionRecords": 0
+  },
+  "lastCandidateCreatedUtc": "2026-12-11 21:59:57.0563675",
+  "gapsUtc": [
+    [
+      "2026-12-13 22:15:00",
+      "2026-12-14 00:10:30.297231",
+      "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks.",
+      0
+    ],
+    [
+      "2026-12-14 00:10:30.297231",
+      "2026-12-14 00:10:37.7295485",
+      "FX cross-feed verification warmup; unverified ticks withheld.",
+      0
+    ]
+  ],
+  "depth": 2692,
+  "newDeltas": 78,
+  "verifiedFiles": 165,
+  "rows": {
+    "bid": 3829,
+    "ask": 3829,
+    "bar": 124
+  },
+  "headUpdatedUtc": "2026-12-14T00:19:34.4988415Z",
+  "checkpointUnchanged": true,
+  "loads": [
+    {
+      "Files": "254818",
+      "Depth": "2614",
+      "MetadataFiles": "2615",
+      "MetadataBytes": "134815448",
+      "TotalMs": "53740.7693",
+      "CheckpointReadMs": "215.5222",
+      "DeltaReadMs": "51385.24410000001",
+      "HashMs": "192.0021",
+      "CheckpointJsonMs": "1029.3273",
+      "DeltaJsonMs": "122.55810000000014",
+      "IndexMs": "738.1108"
+    }
+  ],
+  "report": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-13T22:15:00+00:00",
+    "toUtc": "2026-12-14T00:19:36.036970+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 9,
+    "events": 7115,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 2,
+    "worstWindowPipelineP99UpperMs": 3.0448163954141956,
+    "maxPipelineMs": 352.4614,
+    "worstWindowQueueP99UpperMs": 444.8237,
+    "maxQueueMonotonicMs": 444.8237,
+    "maxQualityReadMs": 24.0083,
+    "maxQualitySaveMs": 231.75,
+    "storageWindows": 8,
+    "maxFlushMs": 55933.5153,
+    "maxEnqueueToDurableMs": 61004.8865,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": 3.491428286410673,
+    "maxWorkingSetBytes": 562692096,
+    "storageAttribution": {
+      "scope": "Slowest flush per reporting window only; not all flushes/global percentiles. Phase intervals exclude uninstrumented work.",
+      "sampleCount": 8,
+      "sampledWallSumMs": 67061.0673,
+      "sampledPhaseTotalsMs": {
+        "DatasetWriteGate": 0.0254,
+        "ManifestRead": 53877.7454,
+        "ParquetSerialize": 6197.2878,
+        "ManifestWrite": 1549.5842
+      },
+      "sampledMedianFlushMs": 1646.9209999999998,
+      "sampledManifestSharePercent": 82.65202423940545,
+      "largestFlushes": [
+        {
+          "AtUtc": "2026-12-14T00:11:33.980364Z",
+          "Milliseconds": 55933.5153,
+          "Rows": 115,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0111,
+            "ManifestRead": 53815.8394,
+            "ParquetSerialize": 1604.1703,
+            "ManifestWrite": 96.5733
+          }
+        },
+        {
+          "AtUtc": "2026-12-14T00:17:50.1599644Z",
+          "Milliseconds": 2379.2728,
+          "Rows": 24,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0009,
+            "ManifestRead": 30.3742,
+            "ParquetSerialize": 503.37440000000004,
+            "ManifestWrite": 469.9761
+          }
+        },
+        {
+          "AtUtc": "2026-12-14T00:15:55.9283077Z",
+          "Milliseconds": 2100.2055,
+          "Rows": 76,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0015,
+            "ManifestRead": 0.8177,
+            "ParquetSerialize": 906.9571000000001,
+            "ManifestWrite": 163.3115
+          }
+        },
+        {
+          "AtUtc": "2026-12-14T00:19:05.3567878Z",
+          "Milliseconds": 1672.7604,
+          "Rows": 102,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0014,
+            "ManifestRead": 26.3209,
+            "ParquetSerialize": 1229.5548000000001,
+            "ManifestWrite": 106.9763
+          }
+        },
+        {
+          "AtUtc": "2026-12-14T00:15:07.4225022Z",
+          "Milliseconds": 1621.0816,
+          "Rows": 215,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0022,
+            "ManifestRead": 1.6166,
+            "ParquetSerialize": 965.3465,
+            "ManifestWrite": 133.4013
+          }
+        }
+      ]
+    },
+    "maxSlowDatabaseMilliseconds": 1439.8362,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": false,
+    "minimum60TickWindowsPresent": false,
+    "processIds": [
+      13672
+    ]
+  },
+  "storageLocalTimeQueueFlushMsDurableMs": [
+    [
+      "2026-12-14 01:11:33",
+      1179,
+      55933.5153,
+      61004.8865
+    ],
+    [
+      "2026-12-14 01:12:41",
+      0,
+      1424.4456,
+      56386.3308
+    ],
+    [
+      "2026-12-14 01:13:42",
+      0,
+      1134.2427,
+      6135.4312
+    ],
+    [
+      "2026-12-14 01:14:46",
+      10,
+      795.5434,
+      5874.5958
+    ],
+    [
+      "2026-12-14 01:15:48",
+      30,
+      1621.0816,
+      7330.125
+    ],
+    [
+      "2026-12-14 01:16:51",
+      12,
+      2100.2055,
+      8010.2336
+    ],
+    [
+      "2026-12-14 01:17:55",
+      10,
+      2379.2728,
+      7692.2281
+    ],
+    [
+      "2026-12-14 01:19:05",
+      8,
+      1672.7604,
+      6671.3554
+    ]
+  ],
+  "slowCandidateCommandsMs": [],
+  "snapshot": {
+    "scope": "Derived immutable quote-file subset; original entry hashes preserved. Audit/replay filter range edges. No broker or database access.",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-13T22:15:00Z",
+    "toUtc": "2026-12-14T00:12:00Z",
+    "files": 10,
+    "manifestRows": 1596,
+    "sourceManifestSha256": "3945F732B335B68D4783118A0C75C68E031562D357DF18D46FAEF3387293D118",
+    "snapshotManifestSha256": "194B29840310A84ED263C0CD18937A2DD8F2F00A1C030A9E7DFA3C95A45AD595",
+    "canSendOrders": false
+  },
+  "audit": {
+    "configSha256": "46B588B7B6F13AAEAB35EB6BE2D574B5A527166DC3B50073C46C1DA3230671C9",
+    "planSha256": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6",
+    "review": {
+      "version": "fx-collection-stream-audit-v1",
+      "canSendOrders": false,
+      "n5Complete": false,
+      "canUseAsExecutionDataset": false,
+      "fromUtc": "2026-12-13T22:15:00Z",
+      "toUtc": "2026-12-14T00:12:00Z",
+      "manifestSha256": "194B29840310A84ED263C0CD18937A2DD8F2F00A1C030A9E7DFA3C95A45AD595",
+      "canonicalSha256": "8374948ed8c134714d735d06d858bb00a49c059060c96a31271b7fae60e14b66",
+      "eventCount": 1596,
+      "duplicateEvents": 0,
+      "processedEvents": 1596,
+      "completeHealthyPairs": 798,
+      "rejectedDiagnosticPairs": 0,
+      "rejectedDiagnosticEvents": 0,
+      "diagnosticExamples": [],
+      "diagnosticExamplesTruncated": false,
+      "coverageSuppressedPairs": 0,
+      "coverage": {
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "fromUtc": "2026-12-13T22:15:00Z",
+        "toUtc": "2026-12-14T00:12:00Z",
+        "source": "Operational SQLite TickCoverageGapRecords, Sunday opening through 01:12 Zagreb before N5 v6 training",
+        "interruptions": [
+          {
+            "startUtc": "2026-12-13T22:15:00Z",
+            "endUtc": "2026-12-14T00:10:30.297231Z",
+            "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+          },
+          {
+            "startUtc": "2026-12-14T00:10:30.297231Z",
+            "endUtc": "2026-12-14T00:10:37.7295485Z",
+            "reason": "FX cross-feed verification warmup; unverified ticks withheld."
+          }
+        ]
+      },
+      "callbackSessions": 1,
+      "callbackSessionResets": 0,
+      "usableQuoteMinutes": 2,
+      "firstUsableReceivedUtc": "2026-12-14T00:10:37.7295486Z",
+      "lastUsableReceivedUtc": "2026-12-14T00:11:59.6249983Z",
+      "excludedContentSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "featureSha256": "40D3BB07B18FC66DCA72561085C83049266FD83C495E8D558C9225A6A3370948",
+      "intervals": [
+        {
+          "intervalSeconds": 5,
+          "expectedFinalWindows": 1403,
+          "windowsWithoutQuotes": 1387,
+          "observedWindowsWithoutFinalBar": 0,
+          "missingBarsWithFutureQuotes": 0,
+          "missingBarsWithStaleQuotes": 0,
+          "finalBars": 16,
+          "maximumConsecutiveFeatureBars": 16,
+          "framesWithAtLeast26Bars": 0,
+          "priceFeatureReadyFrames": 0,
+          "longestEmptyRun": 1387,
+          "consecutiveBarHistogram": {
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1,
+            "5": 1,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 1,
+            "11": 1,
+            "12": 1,
+            "13": 1,
+            "14": 1,
+            "15": 1,
+            "16": 1
+          }
+        },
+        {
+          "intervalSeconds": 15,
+          "expectedFinalWindows": 467,
+          "windowsWithoutQuotes": 462,
+          "observedWindowsWithoutFinalBar": 0,
+          "missingBarsWithFutureQuotes": 0,
+          "missingBarsWithStaleQuotes": 0,
+          "finalBars": 5,
+          "maximumConsecutiveFeatureBars": 5,
+          "framesWithAtLeast26Bars": 0,
+          "priceFeatureReadyFrames": 0,
+          "longestEmptyRun": 462,
+          "consecutiveBarHistogram": {
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          }
+        }
+      ],
+      "diagnostics": {
+        "rejectedQuoteEvents": 0,
+        "lateQuotes": 0,
+        "incompleteQuotes": 0,
+        "futureQuoteEvents": 0,
+        "toleratedFutureQuoteEvents": 0,
+        "maximumFutureLeadMilliseconds": 0,
+        "staleQuoteEvents": 0,
+        "resetCount": 0,
+        "windows": {
+          "5": {
+            "completed": 16,
+            "suppressed": 0
+          },
+          "15": {
+            "completed": 5,
+            "suppressed": 0
+          }
+        }
+      },
+      "limitations": [
+        "Quality reconstruction only: no cleaned dataset, execution labels, strategy outcomes or approvals.",
+        "Known rejected diagnostic pairs are retained in source, counted, hashed and reset aggregate state. Healthy orphan/conflicting/malformed pairs still fail.",
+        "Coverage suppresses pairs through the inclusive interruption end; supplied intervals reset warmup, including trailing gaps.",
+        "No input page resets; memory bounded by input batch and at most seven days of bar/window summaries, not constant total memory.",
+        "Only session-open full windows available by cutoff are counted; no fabricated empty bars. Missing quotes do not prove broker loss.",
+        "Source may contain diagnostic rows and is not thereby approved for strict trade replay. The final holdout remains separate."
+      ]
+    }
+  },
+  "review": {
+    "configSha256": "46B588B7B6F13AAEAB35EB6BE2D574B5A527166DC3B50073C46C1DA3230671C9",
+    "planSha256": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6",
+    "review": {
+      "version": "fx-dataset-review-v1",
+      "canSendOrders": false,
+      "n5Complete": false,
+      "fromUtc": "2026-12-13T22:15:00Z",
+      "toUtc": "2026-12-14T00:12:00Z",
+      "manifestSha256": "194B29840310A84ED263C0CD18937A2DD8F2F00A1C030A9E7DFA3C95A45AD595",
+      "canonicalSha256": "8374948ed8c134714d735d06d858bb00a49c059060c96a31271b7fae60e14b66",
+      "eventCount": 1596,
+      "duplicateEvents": 0,
+      "days": [
+        {
+          "dayUtc": "2026-12-14T00:00:00Z",
+          "pairs": 798,
+          "stalePairs": 0,
+          "rulesUnavailablePairs": 440,
+          "gapsOverMaximum": 3,
+          "maximumGapSeconds": 4.7709365,
+          "spreadSumPips": 131.2,
+          "maximumSpreadPips": 0.4,
+          "meanSpreadPips": 0.1644110275689223,
+          "spreadBuckets": [
+            798,
+            0,
+            0,
+            0,
+            0
+          ],
+          "firstQuoteUtc": "2026-12-14T00:10:37.7295486Z",
+          "lastQuoteUtc": "2026-12-14T00:11:59.6249983Z",
+          "observedMinutes": 2,
+          "meanObservedMinuteRangePips": 1.225
+        }
+      ],
+      "plan": {
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "strategyId": "eurusd-patterns",
+        "reservedUtc": "2026-12-09T16:28:54.620072Z",
+        "trainingFromUtc": "2026-12-14T08:00:00Z",
+        "validationFromUtc": "2026-12-16T08:00:00Z",
+        "holdoutFromUtc": "2026-12-17T08:00:00Z",
+        "holdoutToUtc": "2026-12-18T08:00:00Z",
+        "boundaryBufferSeconds": 120
+      },
+      "spreadBucketUpperBoundsPips": [
+        0.5,
+        1,
+        2,
+        5,
+        null
+      ],
+      "limitations": [
+        "Integrity and quote quality only; no labels, strategy returns, training or holdout prices read.",
+        "Observed minutes and quote-weighted spread are not continuous session coverage or feature-ready bars.",
+        "Minute high-low is an observed range proxy, not an unbiased volatility estimate.",
+        "Gaps include closed sessions and planned interruptions; they are not automatically broker data loss.",
+        "Rules availability counts check observation/expiry only, not all execution risk or account conditions.",
+        "Review does not certify N5: multiple representative sessions, rules, exclusions and untouched final data still require acceptance.",
+        "Plan label membership must be applied to actual completed labels in subsequent research; other CLI commands do not enforce this reservation."
+      ]
+    }
+  },
+  "scope": "Sunday opening through observed time. Frozen quote review ends at 01:12 Zagreb, before v6 training. All latency windows retained, including shared-machine tests. No orders or trading approval.",
+  "syntheticFirstWrite": {
+    "version": "manifest-journal-load-benchmark-v2",
+    "createdUtc": "2026-12-14T00:19:15.9543874Z",
+    "checkpointWrites": false,
+    "counts": [
+      252204
+    ],
+    "samples": 4,
+    "depth": 2614,
+    "infrastructureSha256": "BF82870948F5C1E2A59420979B9AB1579C3676ACC26515C225F23BA9F4F4E77E",
+    "scope": "Synthetic metadata; production reader or first append after optional preload. No DB/broker/live dataset.",
+    "limitations": [
+      "Cold store cache, NOT cold OS/disk cache: metadata was just created and OS caches are not purged.",
+      "Runtime shares machine resources; this diagnostic interval is not collector acceptance.",
+      "Nonexistent seed Parquet files: output is not valid research input. No N3 or power-loss claim."
+    ],
+    "results": [
+      {
+        "preload": false,
+        "preparationMs": 0.0008,
+        "appendMs": 2235.3362,
+        "fingerprint": "5CF41A5A0D368DC01A98438B7CC13FA7763892E9941595D35E4F9CB7F71E2343",
+        "timing": {
+          "FileCount": 254818,
+          "JournalDepth": 2614,
+          "MetadataFiles": 2615,
+          "MetadataBytes": 112640050,
+          "TotalMs": 2142.4921,
+          "CheckpointReadMs": 97.6462,
+          "DeltaReadMs": 322.2712999999999,
+          "HashMs": 146.1055999999999,
+          "CheckpointJsonMs": 1073.8653,
+          "DeltaJsonMs": 22.691299999999767,
+          "IndexMs": 463.4059
+        }
+      },
+      {
+        "preload": true,
+        "preparationMs": 1015.7551,
+        "appendMs": 347.4178,
+        "fingerprint": "5CF41A5A0D368DC01A98438B7CC13FA7763892E9941595D35E4F9CB7F71E2343",
+        "timing": {
+          "FileCount": 254818,
+          "JournalDepth": 2614,
+          "MetadataFiles": 2615,
+          "MetadataBytes": 112640050,
+          "TotalMs": 165.5685,
+          "ReadConcurrencyLimit": 16,
+          "SlowestReadHashMs": 162.3419,
+          "SlowestReadHashBytes": 110969874,
+          "Phase": "FirstWrite"
+        }
+      },
+      {
+        "preload": false,
+        "preparationMs": 0.0001,
+        "appendMs": 933.974,
+        "fingerprint": "5CF41A5A0D368DC01A98438B7CC13FA7763892E9941595D35E4F9CB7F71E2343",
+        "timing": {
+          "FileCount": 254818,
+          "JournalDepth": 2614,
+          "MetadataFiles": 2615,
+          "MetadataBytes": 112640050,
+          "TotalMs": 921.6327,
+          "CheckpointReadMs": 36.0382,
+          "DeltaReadMs": 185.2283999999999,
+          "HashMs": 76.82320000000072,
+          "CheckpointJsonMs": 359.0027,
+          "DeltaJsonMs": 14.82749999999982,
+          "IndexMs": 243.7016
+        }
+      },
+      {
+        "preload": true,
+        "preparationMs": 1036.5773,
+        "appendMs": 148.5481,
+        "fingerprint": "5CF41A5A0D368DC01A98438B7CC13FA7763892E9941595D35E4F9CB7F71E2343",
+        "timing": {
+          "FileCount": 254818,
+          "JournalDepth": 2614,
+          "MetadataFiles": 2615,
+          "MetadataBytes": 112640050,
+          "TotalMs": 141.2818,
+          "ReadConcurrencyLimit": 16,
+          "SlowestReadHashMs": 141.1275,
+          "SlowestReadHashBytes": 110969874,
+          "Phase": "FirstWrite"
+        }
+      }
+    ],
+    "canSendOrders": false
+  },
+  "observations": {
+    "preloadDeployed": false,
+    "sqliteIndexDeployed": false,
+    "n5StartUtc": "2026-12-14T08:00:00Z",
+    "testScope": "Release solution 946/946, Strategy 289/289, Python latency report 3/3",
+    "activeProfile": "AnalysisOnly",
+    "benchmark": "Disposable local variant of JournalLoadBenchmark, same synthetic head before each append. Alternating no preload and preload, one initial append, warm OS cache."
+  }
+}
