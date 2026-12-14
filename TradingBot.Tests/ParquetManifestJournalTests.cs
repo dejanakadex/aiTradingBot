@@ -281,6 +281,51 @@ public sealed class ParquetManifestJournalTests : IDisposable, IClock
         }
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task PreparedCheckpointWaitsForEveryHashBeforePublishingOrReleasingWriter(bool failPreparation)
+    {
+        var writer = Store(interval: 2);
+        await writer.WriteBatchAsync(Records(0));
+        await writer.WriteBatchAsync(Records(1));
+        var previousHead = File.ReadAllBytes(Head);
+        var directory = Path.Combine(root, "_manifest-journal");
+        var originalFiles = Directory.GetFiles(directory).Order().ToArray();
+        var tail = JsonNode.Parse(previousHead)!["state"]!["tail"]!["path"]!.GetValue<string>();
+        var path = Path.Combine(root, tail);
+        var original = File.ReadAllBytes(path);
+        var prepared = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        writer.JournalValidationReadHook = (_, token) => release.Task.WaitAsync(token);
+        writer.PublicationHook = phase =>
+        {
+            if (phase != "JournalCheckpointPrepared") return;
+            prepared.SetResult();
+            if (failPreparation) throw new IOException("Injected preparation failure.");
+        };
+        var pending = writer.WriteBatchAsync(Records(2));
+        try
+        {
+            await prepared.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.False(pending.IsCompleted);
+            Assert.Equal(previousHead, File.ReadAllBytes(Head));
+            Assert.Equal(originalFiles, Directory.GetFiles(directory).Order().ToArray());
+            if (!failPreparation) File.AppendAllText(path, " ");
+        }
+        finally { release.TrySetResult(); }
+
+        if (failPreparation) await Assert.ThrowsAsync<IOException>(() => pending);
+        else await Assert.ThrowsAsync<InvalidDataException>(() => pending);
+        Assert.Equal(previousHead, File.ReadAllBytes(Head));
+        Assert.Equal(originalFiles, Directory.GetFiles(directory).Order().ToArray());
+        File.WriteAllBytes(path, original);
+        writer.JournalValidationReadHook = null;
+        writer.PublicationHook = null;
+        await writer.WriteBatchAsync(Records(2));
+        Assert.Equal(6, (await Store(false).VerifyAsync()).RowCount);
+    }
+
     [Fact]
     public async Task ParallelCheckpointCancellationJoinsBoundedReadersBeforeReleasingWriter()
     {

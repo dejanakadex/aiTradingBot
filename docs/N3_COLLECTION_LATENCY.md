@@ -1,5 +1,25 @@
 # N3 — dijagnostika i pouzdanost prikupljanja
 
+## Prvi puni checkpoint na c085d41, 14.12.2026.
+
+**N3 ostaje otvoren.** Na kolektoru 13672 od 13.12. u 23:15 do 14.12. u 09:00 Zagreb zabilježeno je 446.455 događaja u 463 izvještaja. Deset događaja imalo je dob izvora preko dvije sekunde. Nema prijavljenih grešaka obrade i pohrane. Pet prozora prelazi prag pohrane, uključujući prvi hladni upis. Maksimalna obrada 352,46 ms, čekanje 927,53 ms i najviši minutni p99 čekanja 444,82 ms također prelaze pragove. Prekidi do 01:10:37, u 06:02 i u 06:27–06:28 ostaju evidentirani. [Podaci i vremenske granice](evidence/n3-morning-2026-12-14.json).
+
+U 03:34:36 prvi puni checkpoint sa 257.926 datoteka završio je za **2.902 ms** uz maksimum do trajnog zapisa **7.913 ms** u tom prozoru. Oba su iznad granica 2.000 i 7.500 ms. Prethodnih 51.121 ms i sadašnjih 2.902 ms dva su pojedinačna opažanja u različitim uvjetima. Od 2.843 ms pisanja manifesta ponovna provjera 4.096 SHA-256 referenci traje 1.522 ms. Stara verzija ne razdvaja ostalih 1.322 ms. Red se do idućeg izvještaja ispraznio. Usporedba dvaju zamrznutih manifesta i checkpointa potvrdila je očuvanje svih prethodnih unosa s hashovima. Sadržaj Parqueta provjeren je za odabrani uzorak.
+
+SELECT nad ResearchCandidateRecords završio je u 01:22:09 nakon 686,52 s. Prvi novi kandidat zabilježen je 242 ms poslije. Slijed je u skladu s odgođenom obnovom FX stanja, ali zapis starog procesa ne identificira pozivatelja. Optimizaciju indeksa treba potvrditi pri sljedećem pokretanju.
+
+U 09:07 i 09:08 čekanja u redu od 992 i 334 ms preklapaju se s intervalima od 991 i 333 ms između izvještaja latencije i resursa. Istodobno je bilo sporih SQLite operacija. Točno trajanje pojedinog poziva za disk nije izmjereno. Noćni zastoj od 928 ms nema to preklapanje.
+
+U 09:18:22,857–09:18:51,833 zabilježeno je 28,976 s bez potvrđenog pokrića. Zaštita zbog neuspjelog ili zakašnjelog zapisa stanja kvalitete blokirala je obradu jednog događaja. UPDATE nad MarketDataStreamStateRecords trajao je 1.477 ms, faza provjere kvalitete 3.236 ms. Redovni Parquet upis na dubini 3.445 trajao je 13.192 ms, od čega 11.889 ms u fazi ParquetSerialize. Pretplata se automatski obnovila uz novu provjeru L1. Prekid je počeo tijekom pripreme lokalnog sintetičkog benchmarka na istom računalu, prije prvog mjerenog upisa u 09:18:36. Doprinos konkurentnog rada nije izoliran. Sljedeća intenzivna mjerenja na tom računalu planirati izvan rezerviranih dnevnih prozora.
+
+### Razvojna verzija za sljedeću kontroliranu objavu
+
+Za isti provjereni manifest pisac priprema sortirani JSON u memoriji tijekom ponovne provjere svih prethodnih referenci. Čeka završetak čitanja i pri neuspjeloj pripremi. Tek nakon uspješne provjere smije zapisati checkpoint i zamijeniti glavni manifest. Promijenjena generacija i dalje zahtijeva potpuno učitavanje. Događaj 7304 mjeri pripremu, zajedničko trajanje pripreme i provjere te upis nepromjenjive datoteke. Zajedničko trajanje ne treba zbrajati s događajem 7302.
+
+Svaki čitač tickova očitava resurse u pozadini. Dok traje jedno očitanje, iduće se preskače uz upozorenje. Gašenje čeka završetak započetog rada. Testovi obuhvaćaju sporo izvještavanje, oštećenje tijekom provjere i neuspjelu pripremu s ponovnim pokušajem. Izmjene još nisu objavljene. Nakon zasebne objave provjeriti hladni start, prvi upis, prirodni puni checkpoint i dnevne pragove sa svim zastojima.
+
+Mjerenje `dotnet run --project scripts/ManifestWriteBenchmark/ManifestWriteBenchmark.csproj -c Release --no-restore -- --mode journal-checkpoint --counts 250000 --samples 3 --depth 4095` dalo je 1.266, 1.536 i 895 ms. U ranijem izvođenju na c085d41 dobiveno je 1.313, 1.668 i 1.140 ms. Hash inventara podudara se za sva tri odgovarajuća uzorka. Razlika medijana iznosi samo 3,6 %. Testovi su izvedeni različitih dana uz zagrijanu predmemoriju i sintetičke metapodatke na računalu koje dijele s kolektorom. Rezultat ne potvrđuje prolaz N3.
+
 ## Prvi zapis nakon vikenda 14.12.2026.
 
 **N3 ne prolazi.** Od otvaranja 13.12. u 23:15 do 14.12. u 01:19:36 Zagreb obuhvaćeni su svi izvještaji procesa 13672, uključujući prozor bez događaja i prvi hladni upis. Proces je pokrenut još u subotu, pa ponovno spajanje ne pomiče početak prihvata. TWS je bio nedostupan do 01:10:30, a usporedba L1 i tickova prošla je u 01:10:37. U devet tick izvještaja ima 7.115 događaja, dva s prijavljenom dobi iznad dvije sekunde. Nema prijavljenih dropova, grešaka obrade ili pohrane. Maksimalna obrada od 352,46 ms i najviši minutni p99 reda od 444,82 ms prelaze pragove 250 i 100 ms.

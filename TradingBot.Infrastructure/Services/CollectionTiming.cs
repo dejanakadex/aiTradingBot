@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Microsoft.Extensions.Logging;
 
 namespace TradingBot.Infrastructure.Services;
 
@@ -61,13 +62,28 @@ internal sealed class CollectionTiming : IDisposable
     }
 }
 
-internal sealed class CollectionProcessSampler
+internal sealed class CollectionProcessSampler : IAsyncDisposable
 {
+    private Task _pending = Task.CompletedTask;
     private TimeSpan _cpu;
     private long _last = Stopwatch.GetTimestamp(), _allocated = GC.GetTotalAllocatedBytes();
     private readonly int[] _collections = [GC.CollectionCount(0), GC.CollectionCount(1), GC.CollectionCount(2)];
     public CollectionProcessSampler() { using var p = Process.GetCurrentProcess(); _cpu = p.TotalProcessorTime; }
-    public CollectionProcessSnapshot Take()
+    // One sampler per tick reader. Never queue another disk/log scan behind a stalled one.
+    public bool TryReport(Action<CollectionProcessSnapshot> report, ILogger logger)
+    {
+        if (!_pending.IsCompleted) return false;
+        _pending = Task.Run(() =>
+        {
+            try { report(Take()); }
+            catch (Exception ex) { logger.LogWarning(ex, "Collection resource sampling failed."); }
+        });
+        return true;
+    }
+
+    public ValueTask DisposeAsync() => new(_pending);
+
+    private CollectionProcessSnapshot Take()
     {
         using var p = Process.GetCurrentProcess();
         var elapsed = Stopwatch.GetElapsedTime(_last).TotalSeconds; _last = Stopwatch.GetTimestamp();

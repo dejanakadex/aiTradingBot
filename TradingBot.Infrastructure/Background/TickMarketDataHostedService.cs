@@ -99,7 +99,7 @@ public sealed class TickMarketDataHostedService : BackgroundService
         var dropped = 0L;
         var latency = new TickLatencyWindow();
         var latencyReport = Stopwatch.StartNew();
-        var resources = new CollectionProcessSampler();
+        await using var resources = new CollectionProcessSampler();
         var subscriptionGeneration = 0;
         void ReportLatency()
         {
@@ -111,9 +111,15 @@ public sealed class TickMarketDataHostedService : BackgroundService
                 || summary.MaxPipelineMs > 1000 ? LogLevel.Warning : LogLevel.Information;
             _logger.Log(level, "Tick latency Instrument={Instrument} AsOfUtc={AsOfUtc:O} ElapsedSeconds={ElapsedSeconds} Metrics={Metrics}",
                 instrument.InstrumentId, _clock.UtcNow, elapsed, JsonSerializer.Serialize(summary));
-            var resourceSnapshot = resources.Take();
-            _logger.Log(resourceSnapshot.DiskLow || resourceSnapshot.LogsLarge ? LogLevel.Warning : LogLevel.Information, "Collection resources Instrument={Instrument} AsOfUtc={AsOfUtc:O} Connection={Connection} SubscriptionGeneration={Generation} Metrics={Metrics}",
-                instrument.InstrumentId, _clock.UtcNow, _connection.Status, subscriptionGeneration, JsonSerializer.Serialize(resourceSnapshot));
+            var generation = subscriptionGeneration;
+            var connection = _connection.Status;
+            if (!resources.TryReport(snapshot =>
+            {
+                _logger.Log(snapshot.DiskLow || snapshot.LogsLarge ? LogLevel.Warning : LogLevel.Information,
+                    "Collection resources Instrument={Instrument} AsOfUtc={AsOfUtc:O} Connection={Connection} SubscriptionGeneration={Generation} Metrics={Metrics}",
+                    instrument.InstrumentId, _clock.UtcNow, connection, generation, JsonSerializer.Serialize(snapshot));
+            }, _logger))
+                _logger.LogWarning("Previous resource sample is still running for {Instrument}. Skipping this resource sample.", instrument.InstrumentId);
         }
         while (!token.IsCancellationRequested)
         {

@@ -278,22 +278,50 @@ public sealed partial class ParquetMarketDatasetStore
         JournalFile published;
         if (state == null || state.Depth + 1 >= _settings.ManifestJournalCheckpointBatches)
         {
-            // Same generation: rehash EVERY underlying file, then reuse the already structurally
-            // validated inventory. A different head requires the full reader; cache is never evidence alone.
+            // Both operations only read the writer-owned inventory. A different head
+            // requires the full reader before we can even prepare a checkpoint.
+            var validation = Task.CompletedTask;
             if (state != null)
             {
                 var previous = await ReadRootAsync(token) ?? throw new InvalidDataException("Journal head disappeared.");
                 var previousRoot = ParseRoot(previous);
                 if (_journalCache!.RootHash == HashBytes(previous))
                 {
-                    await RevalidateJournalAsync(_journalCache, token).ConfigureAwait(false);
                     manifest = _journalCache.Manifest;
+                    validation = RevalidateJournalAsync(_journalCache, token);
                 }
                 else manifest = (await LoadJournalAsync(previousRoot, token).ConfigureAwait(false)).Manifest;
             }
-            checkpoint = new DatasetManifest { SchemaVersion = _settings.SchemaVersion, DatasetVersion = manifest.DatasetVersion,
-                UpdatedAtUtc = updated, Files = manifest.Files.Concat(entries).OrderBy(x => x.RelativePath, StringComparer.Ordinal).ToList() };
-            var reference = await WriteImmutableJournalAsync(JsonSerializer.SerializeToUtf8Bytes(checkpoint, ManifestJsonOptions), token);
+            byte[] checkpointBytes;
+            var preparationStart = Stopwatch.GetTimestamp();
+            double preparationMs;
+            try
+            {
+                token.ThrowIfCancellationRequested();
+                checkpoint = new DatasetManifest
+                {
+                    SchemaVersion = _settings.SchemaVersion,
+                    DatasetVersion = manifest.DatasetVersion,
+                    UpdatedAtUtc = updated,
+                    Files = manifest.Files.Concat(entries).OrderBy(x => x.RelativePath, StringComparer.Ordinal).ToList()
+                };
+                checkpointBytes = JsonSerializer.SerializeToUtf8Bytes(checkpoint, ManifestJsonOptions);
+                preparationMs = Stopwatch.GetElapsedTime(preparationStart).TotalMilliseconds;
+                PublicationHook?.Invoke("JournalCheckpointPrepared");
+            }
+            finally
+            {
+                // Join all readers even when preparation fails. No checkpoint file or
+                // head can be published before every previous SHA-256 has passed.
+                await validation.ConfigureAwait(false);
+            }
+            token.ThrowIfCancellationRequested();
+            var writeStart = Stopwatch.GetTimestamp();
+            var reference = await WriteImmutableJournalAsync(checkpointBytes, token);
+            _logger.LogInformation(new EventId(7304, "DatasetCheckpointPreparation"),
+                "Dataset checkpoint Files={FileCount} PrepareMs={PrepareMs} PrepareAndValidationMs={CombinedMs} ImmutableWriteMs={WriteMs}",
+                checkpoint.Files.Count, preparationMs, Stopwatch.GetElapsedTime(preparationStart, writeStart).TotalMilliseconds,
+                Stopwatch.GetElapsedTime(writeStart).TotalMilliseconds);
             published = reference;
             PublicationHook?.Invoke("JournalCheckpointPublished");
             next = new JournalState(reference, null, 0, updated);

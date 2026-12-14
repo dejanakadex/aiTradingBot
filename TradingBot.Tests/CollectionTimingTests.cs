@@ -12,6 +12,32 @@ namespace TradingBot.Tests;
 public sealed class CollectionTimingTests
 {
     [Fact]
+    public async Task SlowResourceReportDoesNotBlockReaderOrAccumulateAndIsJoinedAtShutdown()
+    {
+        var sampler = new CollectionProcessSampler();
+        var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var release = new ManualResetEventSlim();
+        var reports = 0;
+        Assert.True(sampler.TryReport(_ =>
+        {
+            started.SetResult();
+            release.Wait(TimeSpan.FromSeconds(10));
+            Interlocked.Increment(ref reports);
+        }, NullLogger.Instance));
+        try
+        {
+            await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            Assert.False(sampler.TryReport(_ => Interlocked.Increment(ref reports), NullLogger.Instance));
+            var shutdown = sampler.DisposeAsync().AsTask();
+            Assert.False(shutdown.IsCompleted);
+            release.Set();
+            await shutdown.WaitAsync(TimeSpan.FromSeconds(5));
+            Assert.Equal(1, reports);
+        }
+        finally { release.Set(); }
+    }
+
+    [Fact]
     public void HistogramCountsEntireWindowAndBoundsQuantilesWithoutHidingLongTails()
     {
         var h = new LatencyHistogram();
