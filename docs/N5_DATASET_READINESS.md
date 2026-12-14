@@ -1,5 +1,15 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
+## Priprema drugog trening dana v6, 14.12.2026. navečer
+
+Nakon provjere [IBKR tablice standardnih veličina](https://gdcdyn.interactivebrokers.com/en/trading/forexOrderSize.php) za EUR (20.000–6.000.000), [read-only proba paper TWS-a](evidence/n5-rules-2026-12-14-evening.json) potvrdila je ugovor 12087792, IDEALPRO, pravilo 3188 i korak 0,00005. Opažanje je dostupno od 14.12. u 23:19:04,563 Zagreb. Vrijedi najdulje do 15.12. u 23:19:04,012, što pokriva drugi trening dan od 09 do 17. Za neprekinutu povijest sljedeće opažanje treba zabilježiti prije tog isteka. Ovo ne potvrđuje marginu, provizije ni izvršenje.
+
+ShadowProbe `--forex-rules-config` pokrenut je samo za ugovor i pravila na paper portu 7497. ModelOps `fx-prepare` s novim dokazom i postojećim simuliranim scenarijem od 100 USD provjerio je novi unos. Lokalna konfiguracija `TestResults/n5-evening-20261214/research-v6-100.json` zadržava svih 17 prethodnih opažanja i dodaje osamnaesto. Svi drugi parametri jednaki su izvornoj konfiguraciji prvog dana. `fx-collection-stream-audit` i `fx-dataset-review` s planom v6 na zamrznutom uzorku 09:00–09:09 (14.12.) daju sadržajno identične rezultate kao prije obnove. Nema retroaktivnog proširenja valjanosti. Svih šest hashova rezervacija je očuvano. [Večernje provjere i prekidi](evidence/n5-v6-evening-2026-12-14.json).
+
+**Feed je nakon pauze povremen.** Prvi potvrđeni tick nakon 23:15 stigao je u 23:18:06. Nakon 60 s bez ticka pretplata je stala u 23:21:50, automatski se obnovila u 23:22:05 i ponovno potvrdila cijene u 23:22:35. U šest minutnih izvještaja od 23:15 do 23:21 zabilježeno je sedam završenih barova od 5 s. Na sedam prethodnih usporedivih radnih dana s dostupnim logovima bilo ih je 9–46. U 62 od 86 očitanja status je Stale i obje strane L1 su mlađe od 5 s. U tim slučajevima prema ForexFeedConsistencyGuard nedostaje dovoljno svjež tick. Uzrok rijetkih tickova nije utvrđen. Provjera SHA-256 za 19 delta i 32 Parquet datoteke nakon pauze do 23:24:11 potvrđuje 17 bid i 17 ask zapisa te 10 bar redaka. Ne popunjavati praznine minutnim barovima.
+
+Prije 09:00 provjeriti prijavu u TWS, nove tickove, L1, napredak Parqueta i SQLitea te stvarne noćne prekide. Konačnu ocjenu drugog dana napraviti nakon 17:00 uz iste kriterije i cijeli dnevni prozor. Večernji prekidi ulaze u kronologiju treninga, izvan dnevnog prozora prihvata.
+
 ## Prihvaćen prvi trening dan v6, 14.12.2026.
 
 **Prikupljanje prolazi** za cijeli rezervirani prozor 09:00–17:00 Europe/Zagreb (08:00–16:00 UTC). [Mjerenja, hashovi i prekidi](evidence/n5-v6-day1-2026-12-14.json) odnose se na EUR/USD iz paper TWS-a u načinu prikupljanja. Izvršavanje naloga, rezultat strategije i odobrenje modela nisu provjeravani. N5 i FX-12 ostaju otvoreni.
