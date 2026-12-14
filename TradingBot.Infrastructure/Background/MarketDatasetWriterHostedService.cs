@@ -19,6 +19,9 @@ namespace TradingBot.Infrastructure.Background
         private readonly Channel<QueuedRecord> _channel;
 
         private sealed record QueuedRecord(MarketDatasetRecord Record, long Enqueued);
+        internal TimeProvider QueueTime { get; init; } = TimeProvider.System;
+        private sealed record DurableBatch(DateTime AtUtc, double Milliseconds, double BeforeWriteMs, double WriteMs, int Rows);
+        private DurableBatch? _oldest;
         private readonly LatencyHistogram _writes = new(), _durableAge = new();
         private readonly Dictionary<string, LatencyHistogram> _phases = new();
         private readonly Stopwatch _report = Stopwatch.StartNew();
@@ -49,7 +52,7 @@ namespace TradingBot.Infrastructure.Background
             if (!_settings.Enabled) return false;
             while (await _channel.Writer.WaitToWriteAsync(cancellationToken).ConfigureAwait(false))
             {
-                if (_channel.Writer.TryWrite(new(record, Stopwatch.GetTimestamp()))) return true;
+                if (_channel.Writer.TryWrite(new(record, QueueTime.GetTimestamp()))) return true;
             }
             return false;
         }
@@ -69,7 +72,7 @@ namespace TradingBot.Infrastructure.Background
         {
             if (!_settings.Enabled) return;
             var batch = new List<QueuedRecord>(_settings.BatchSize);
-            long firstBuffered = 0;
+            long oldestEnqueued = 0;
             var flushInterval = TimeSpan.FromSeconds(_settings.FlushIntervalSeconds);
             // Buffer incoming ticks on the normal deadline while the store prepares its index.
             var preload = PrepareJournalAsync(stoppingToken);
@@ -79,14 +82,15 @@ namespace TradingBot.Infrastructure.Background
                 while (!stoppingToken.IsCancellationRequested)
                 {
                     if (batch.Count == 0 && !await _channel.Reader.WaitToReadAsync(stoppingToken).ConfigureAwait(false)) break;
+                    // A previous write can consume the whole interval. Drain ready rows up to
+                    // the batch bound even then, so catching up does not write one file per row.
                     while (batch.Count < _settings.BatchSize && _channel.Reader.TryRead(out var record))
                     {
-                        if (batch.Count == 0) firstBuffered = Stopwatch.GetTimestamp();
+                        if (batch.Count == 0 || record.Enqueued < oldestEnqueued) oldestEnqueued = record.Enqueued;
                         batch.Add(record);
-                        if (Stopwatch.GetElapsedTime(firstBuffered) >= flushInterval) break;
                     }
                     if (batch.Count == 0) continue;
-                    var remaining = flushInterval - Stopwatch.GetElapsedTime(firstBuffered);
+                    var remaining = flushInterval - QueueTime.GetElapsedTime(oldestEnqueued);
                     if (batch.Count >= _settings.BatchSize || remaining <= TimeSpan.Zero)
                     {
                         // Finish an in-flight file/manifest commit before draining on graceful shutdown.
@@ -144,9 +148,9 @@ namespace TradingBot.Infrastructure.Background
                 "Dataset storage latency AsOfUtc={AsOfUtc:O} Metrics={Metrics}", DateTime.UtcNow,
                 JsonSerializer.Serialize(new { Version = "collection-timing-v2", ProcessId = Environment.ProcessId, ElapsedSeconds = _report.Elapsed.TotalSeconds,
                     WrittenRows = _rows, Failures = _failures, QueueDepth = _channel.Reader.Count,
-                    Flush = _writes.Take(), EnqueueToDurable = _durableAge.Take(),
+                    Flush = _writes.Take(), EnqueueToDurable = _durableAge.Take(), OldestDurableBatch = _oldest,
                     Phases = _phases.ToDictionary(x => x.Key, x => x.Value.Take()), SlowestFlush = _worst }));
-            _report.Restart(); _rows = _failures = 0; _worst = null; _maxWrite = 0;
+            _report.Restart(); _rows = _failures = 0; _worst = null; _oldest = null; _maxWrite = 0;
         }
 
         private async Task FlushAsync(List<QueuedRecord> batch, CancellationToken cancellationToken)
@@ -156,9 +160,20 @@ namespace TradingBot.Infrastructure.Background
             using var timing = new CollectionTiming();
             try
             {
+                var writeStart = QueueTime.GetTimestamp();
                 await _store.WriteBatchAsync(batch.Select(x => x.Record).ToArray(), cancellationToken).ConfigureAwait(false);
-                var completed = Stopwatch.GetTimestamp();
-                foreach (var row in batch) _durableAge.Record(Stopwatch.GetElapsedTime(row.Enqueued, completed).TotalMilliseconds);
+                var completed = QueueTime.GetTimestamp();
+                var oldest = batch[0].Enqueued;
+                foreach (var row in batch)
+                {
+                    oldest = Math.Min(oldest, row.Enqueued);
+                    _durableAge.Record(QueueTime.GetElapsedTime(row.Enqueued, completed).TotalMilliseconds);
+                }
+                // The longest-lived row and the slowest write need not be in the same batch.
+                var age = QueueTime.GetElapsedTime(oldest, completed).TotalMilliseconds;
+                if (_oldest == null || age > _oldest.Milliseconds)
+                    _oldest = new(DateTime.UtcNow, age, QueueTime.GetElapsedTime(oldest, writeStart).TotalMilliseconds,
+                        QueueTime.GetElapsedTime(writeStart, completed).TotalMilliseconds, batch.Count);
                 _rows += batch.Count; failed = false;
             }
             finally

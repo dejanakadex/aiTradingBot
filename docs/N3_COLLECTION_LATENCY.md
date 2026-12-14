@@ -1,5 +1,19 @@
 # N3 — dijagnostika i pouzdanost prikupljanja
 
+## Drugi puni checkpoint 14.12.2026. u 10:18 Zagreb
+
+**N3 ostaje otvoren.** Na c085d41 od 09:00 do 11:00 u 119 tick izvještaja nalazi se 205.147 događaja, jedna greška obrade u jutarnjem prekidu i nula grešaka pohrane. Od prethodne provjere u 09:21 do 11:00 ima 98 izvještaja sa 145.432 događaja bez grešaka i prijavljene dobi izvora preko dvije sekunde. Taj poduzorak služi dijagnostici. Za prihvat se zadržava i jutarnji prekid. [Mjerenja](evidence/n3-second-checkpoint-2026-12-14.json).
+
+U 10:18:30 dovršen je checkpoint sa 266.519 datoteka. Kolektor je provjerio 4.096 referenci za 444,58 ms. Ukupni upis trajao je 2.015,20 ms, uključujući 1.940,61 ms za manifest. Maksimalno vrijeme od ulaska u red do uspješnog zapisa u istom izvještaju je 8.582,63 ms. Prekoračeni su pragovi 2.000 i 7.500 ms. U idućem izvještaju red je prazan, maksimumi su 132,25 i 5.131,94 ms. Prijavljeni maksimumi mogu potjecati iz različitih upisa. U 10:45:42 čekanje ticka od 388 ms preklapa se s 383 ms između izvještaja latencije i resursa. Najviši minutni p99 čekanja od 09:21 je 388 ms uz prag 100 ms. Ranija izmjena očitanja resursa još nije na kolektoru.
+
+### Rok za zapise koji čekaju prethodni upis
+
+MarketDatasetWriterHostedService je dodjeljivao novi puni interval čekanja kad prvi zapis iz kanala prebaci u grupu za pisanje. Time se ranije čekanje iza sporog upisa moglo dodati na svih pet sekundi. U razvojnoj verziji rok se računa od najstarijeg monotonog vremena ulaska u kanal. Po isteku se zajedno šalju već dostupni zapisi do BatchSize. Redoslijed, ograničenje kanala, provjere manifesta i pražnjenje pri gašenju ostaju očuvani. OldestDurableBatch bilježi vrijeme do početka pisanja i trajanje pisanja za istu grupu s najduljim ukupnim čekanjem. Time se može provjeriti koliki je doprinos prethodnog upisa. Iz dosadašnjeg loga taj doprinos nije moguće precizno odrediti.
+
+Release build testnog projekta i ovisnosti prošao je bez grešaka i upozorenja. U memoriji je simulirano 61 s zastoja i dodatnih 10 ms za sljedeći upis. Svih sedam zapisa spremljeno je u dvije grupe bez duplikata ili novog roka za tri zapisa koja su čekala. Prošli su CollectionTimingTests (8/8), HostedWriterPreloadsWithoutPublishingAndRechecksOnlyOnFirstAppend (1/1) i test_collection_latency.py (3/3). Lokalno su korišteni `dotnet test TradingBot.Tests/TradingBot.Tests.csproj -c Release --no-build --filter "FullyQualifiedName~CollectionTimingTests|FullyQualifiedName~HostedWriterPreloadsWithoutPublishingAndRechecksOnlyOnFirstAppend"` u dva odvojena poziva i `python -m unittest discover -s scripts/tests -p test_collection_latency.py`.
+
+Za vrijeme rezerviranog prozora izostavljena su velika mjerenja i puna regresija. Prije objave ponoviti cijeli solution i Strategy provjere izvan dnevnog prikupljanja. Potom je potrebna kontrolirana objava i novo mjerenje na kolektoru. PID i ReadOnlyApi provjereni su preko collector.json, a konfiguracija i DLL preko hashova objave. Izravno očitanje argumenata procesa nije dostupno. Ova provjera nije ponovno pročitala sve datoteke checkpointa.
+
 ## Prvi puni checkpoint na c085d41, 14.12.2026.
 
 **N3 ostaje otvoren.** Na kolektoru 13672 od 13.12. u 23:15 do 14.12. u 09:00 Zagreb zabilježeno je 446.455 događaja u 463 izvještaja. Deset događaja imalo je dob izvora preko dvije sekunde. Nema prijavljenih grešaka obrade i pohrane. Pet prozora prelazi prag pohrane, uključujući prvi hladni upis. Maksimalna obrada 352,46 ms, čekanje 927,53 ms i najviši minutni p99 čekanja 444,82 ms također prelaze pragove. Prekidi do 01:10:37, u 06:02 i u 06:27–06:28 ostaju evidentirani. [Podaci i vremenske granice](evidence/n3-morning-2026-12-14.json).

@@ -1,4 +1,6 @@
 using System.Collections.Concurrent;
+using System.Text.Json;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using TradingBot.Application.Configuration;
@@ -133,6 +135,71 @@ public sealed class CollectionTimingTests
     }
 
     [Fact]
+    public async Task RowsWaitingBehindSlowWriteKeepTheirOriginalDeadlineAndDrainTogether()
+    {
+        var clock = new QueueClock();
+        var log = new StorageLog();
+        var store = new RecordingStore
+        {
+            Release = new(TaskCreationOptions.RunContinuationsAsynchronously),
+            OnSecondWrite = () => clock.Advance(10)
+        };
+        using var writer = new MarketDatasetWriterHostedService(store,
+            Options.Create(new DatasetStorageSettings { BatchSize = 4, QueueCapacity = 10, FlushIntervalSeconds = 60 }),
+            log) { QueueTime = clock };
+        await writer.StartAsync(CancellationToken.None);
+        try
+        {
+            foreach (var id in new[] { "a", "b", "c", "d" })
+                Assert.True(await writer.EnqueueAsync(new() { EventId = id }));
+            await store.FirstFlush.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            Assert.True(await writer.EnqueueAsync(new() { EventId = "e" }));
+            Assert.True(await writer.EnqueueAsync(new() { EventId = "f" }));
+            clock.Advance(61000);
+            Assert.True(await writer.EnqueueAsync(new() { EventId = "g" }));
+            store.Release.SetResult();
+            // A new 60-second timer, or a single-row catch-up, would strand the fresh row.
+            await store.SecondFlush.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        }
+        finally
+        {
+            store.Release.TrySetResult();
+            await writer.StopAsync(CancellationToken.None);
+        }
+        Assert.Equal(2, store.WriteCalls);
+        Assert.Equal(new[] { "a", "b", "c", "d", "e", "f", "g" }, store.Ids.ToArray());
+        using var report = JsonDocument.Parse(log.Metrics!);
+        var root = report.RootElement;
+        Assert.Equal(7, root.GetProperty("EnqueueToDurable").GetProperty("Count").GetInt32());
+        Assert.Equal(61010, root.GetProperty("EnqueueToDurable").GetProperty("MaxMs").GetDouble());
+        var oldest = root.GetProperty("OldestDurableBatch");
+        Assert.Equal(3, oldest.GetProperty("Rows").GetInt32());
+        Assert.Equal(61000, oldest.GetProperty("BeforeWriteMs").GetDouble());
+        Assert.Equal(10, oldest.GetProperty("WriteMs").GetDouble());
+    }
+
+    private sealed class QueueClock : TimeProvider
+    {
+        private long _timestamp;
+        public override long TimestampFrequency => 1000;
+        public override long GetTimestamp() => Interlocked.Read(ref _timestamp);
+        public void Advance(long milliseconds) => Interlocked.Add(ref _timestamp, milliseconds);
+    }
+
+    private sealed class StorageLog : ILogger<MarketDatasetWriterHostedService>
+    {
+        public string? Metrics;
+        public bool IsEnabled(LogLevel logLevel) => true;
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+            Func<TState, Exception?, string> formatter)
+        {
+            if (state is IEnumerable<KeyValuePair<string, object?>> fields)
+                Metrics = fields.FirstOrDefault(x => x.Key == "Metrics").Value as string;
+        }
+    }
+
+    [Fact]
     public async Task GracefulStopFinishesInFlightWriteWithoutCancellationOrRetry()
     {
         var store = new RecordingStore { Release = new(TaskCreationOptions.RunContinuationsAsynchronously) };
@@ -154,6 +221,8 @@ public sealed class CollectionTimingTests
     {
         public readonly ConcurrentQueue<string> Ids = new();
         public readonly TaskCompletionSource FirstFlush = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public readonly TaskCompletionSource SecondFlush = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public Action? OnSecondWrite;
         public TaskCompletionSource? Release;
         public int WriteCalls;
         public async Task<DatasetWriteResult> WriteBatchAsync(IReadOnlyCollection<MarketDatasetRecord> records, CancellationToken cancellationToken = default)
@@ -162,6 +231,11 @@ public sealed class CollectionTimingTests
             FirstFlush.TrySetResult();
             if (Release != null) await Release.Task.WaitAsync(cancellationToken);
             foreach (var row in records) Ids.Enqueue(row.EventId);
+            if (WriteCalls == 2)
+            {
+                OnSecondWrite?.Invoke();
+                SecondFlush.TrySetResult();
+            }
             return new DatasetWriteResult(1, records.Count, 0);
         }
         public Task<DatasetManifest> GetManifestAsync(CancellationToken cancellationToken = default) => throw new NotSupportedException();
