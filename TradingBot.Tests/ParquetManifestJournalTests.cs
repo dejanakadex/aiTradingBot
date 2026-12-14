@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using TradingBot.Application.Configuration;
@@ -358,6 +359,47 @@ public sealed class ParquetManifestJournalTests : IDisposable, IClock
         writer.JournalValidationReadHook = null;
         await writer.WriteBatchAsync(Records(interval));
         Assert.Equal(2 * (interval + 1), (await Store(false).VerifyAsync()).RowCount);
+    }
+
+    [Fact]
+    public async Task ValidationReportsCheckpointAndDeltaCostsWithoutFileNames()
+    {
+        var log = new ValidationLog();
+        var settings = Options.Create(new DatasetStorageSettings
+        {
+            RootPath = root, UseManifestJournal = true, ManifestJournalCheckpointBatches = 3
+        });
+        var writer = new ParquetMarketDatasetStore(settings, this, log);
+        for (var n = 0; n < 3; n++) await writer.WriteBatchAsync(Records(n));
+        var reloaded = new ParquetMarketDatasetStore(settings, this, log);
+        await reloaded.PreloadJournalAsync(CancellationToken.None);
+        await reloaded.WriteBatchAsync(Records(3));
+        Assert.Equal(new[] { 7303, 7302 }, log.Events.Select(x => x.Id).ToArray());
+        foreach (var (_, fields) in log.Events)
+        {
+            Assert.Equal(3, fields["MetadataFiles"]);
+            Assert.Equal(2, fields["JournalDepth"]);
+            Assert.InRange((int)fields["DeltasAtLeast100Ms"]!, 0, 2);
+            double Ms(string name) => Assert.IsType<double>(fields[name]);
+            Assert.InRange(Ms("CheckpointFileMs"), 0, Ms("TotalMs"));
+            Assert.InRange(Ms("SlowestFileOpenMs") + Ms("SlowestFileReadMs") + Ms("SlowestFileHashMs"), 0, Ms("SlowestReadHashMs") + 0.001);
+            Assert.InRange(Ms("DeltaOpenSumMs") + Ms("DeltaReadSumMs") + Ms("DeltaHashSumMs"), 0, Ms("DeltaSumMs") + 0.001);
+            Assert.DoesNotContain("manifest-journal", JsonSerializer.Serialize(fields));
+        }
+        Assert.Equal(8, (await Store(false).VerifyAsync()).RowCount);
+    }
+
+    private sealed class ValidationLog : ILogger<ParquetMarketDatasetStore>
+    {
+        public readonly List<(int Id, Dictionary<string, object?> Fields)> Events = [];
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel logLevel) => true;
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+            Func<TState, Exception?, string> formatter)
+        {
+            if (eventId.Id is 7302 or 7303 && state is IEnumerable<KeyValuePair<string, object?>> fields)
+                Events.Add((eventId.Id, fields.ToDictionary(x => x.Key, x => x.Value)));
+        }
     }
 
     [Fact]

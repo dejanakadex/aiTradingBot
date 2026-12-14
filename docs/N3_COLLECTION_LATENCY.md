@@ -1,5 +1,27 @@
 # N3 — dijagnostika i pouzdanost prikupljanja
 
+## Treći puni checkpoint i dnevni rezultat 14.12.2026.
+
+**N3 ne prolazi.** Od 09:00 do 17:00 Zagreb na c085d41 (PID 13672) ima 476 izvještaja o obradi sa 944.505 događaja, jednom greškom obrade u jutarnjem prekidu i 458 izvještaja pohrane bez prijavljene greške upisa. Raspon je određen vremenom izvještaja. Za N5 se zasebno provjeravaju pojedinačne kotacije u točnom prozoru. Pet prozora prelazi pragove pohrane. Najviši minutni p99 čekanja doseže 523 ms, maksimum čekanja 1.001 ms, a obrada 3.237 ms. Četrdeset i četiri događaja imala su dob izvora preko dvije sekunde već na primitku. Sekundna preciznost vremena izvora i moguća kašnjenja prije callbacka ograničavaju tumačenje.
+
+| Puni checkpoint po zagrebačkom vremenu | 4.096 provjera SHA-256 | Upis | Najdulje do zapisa u izvještaju |
+| --- | ---: | ---: | ---: |
+| 03:34, prije dnevnog prozora | 1.522 ms | 2.902 ms | 7.913 ms |
+| 10:18 | 445 ms | 2.015 ms | 8.583 ms |
+| 16:36 | 23.034 ms | 24.732 ms | 29.747 ms |
+
+U 16:36:51 objavljen je checkpoint s 275.089 datoteka. Od ukupnih 24.657 ms za manifest čak 23.034 ms otpada na ponovnu provjeru metapodataka. Najsporije otvaranje, čitanje i provjera jedne datoteke zajedno su trajali 1.882 ms za 1.255 bajtova. Sljedeći upis na dubini 1 završio je nakon 126 ms. Do izvještaja u 16:36:56 red je bio prazan. Nije zabilježen novi prekid feeda. P99 čekanja tickova u tom razdoblju dosegnuo je 167 ms, iznad 100 ms. U 12:42 ranije je zabilježen i zaseban upis od 2.297 ms, od čega 2.165 ms u fazi ParquetSerialize koja uključuje sinkronizaciju na disk.
+
+U vremenu trećeg checkpointa nema preklapanja s prijavljenim sporim SQLite commitom. Od 16:35 do 16:38 Windows nije vratio događaje iz pregledanih dnevnika System, Application, Defender Operational, Storage-Storport Operational i Ntfs Operational. Nema mjerenja niskorazinskog čekanja diska iz tog trenutka. Uzrok se ne može pouzdano pripisati hardveru, antivirusu, SQLiteu ili samom SHA-256 izračunu.
+
+### Razvojna dijagnostika
+
+Događaji 7302 i 7303 sada bilježe UTC vrijeme, tri dijela vremena najsporije datoteke (otvaranje i dohvat duljine, čitanje, SHA-256), trajanje provjere checkpoint datoteke, zbrojeve za delte i broj delta od barem 100 ms. Mjerenje čitanja uključuje nastavak asinkronog rada. Zbrojevi paralelnih čitača mogu biti veći od ukupnog trajanja. Izvan izmjerenih faza ostaju i troškovi poput iznajmljivanja međuspremnika. Isti čitači prolaze sve datoteke s istim ograničenjem 16 i istom obveznom provjerom svakog hasha prije objave.
+
+Analizator čita UTC događaje i zasebno prikazuje pet grupa s najduljim čekanjem do zapisa iz OldestDurableBatch. Stara izdanja nemaju ta polja. Za njih su vremena checkpointa u [dnevnom izvještaju](evidence/n3-day-2026-12-14.json) uparena s lokalnim vremenom objave iz dnevnika. Nove dijagnostičke podatke treba prikupiti nakon kontrolirane objave i usporediti hladni start i prirodne checkpointe. Postojeće preklapanje pripreme s validacijom samo po sebi ne može ukloniti čekanje provjere od 23 sekunde.
+
+Nakon 17:00 uzastopno su izvršeni ModelOps pregled, Release build i `dotnet test TradingBot.sln -c Release --no-build --no-restore -m:1` (951/951), zatim `pwsh -NoProfile -File ./scripts/verify-review-checks.ps1 -Scope Strategy -SkipBuild` (292/292). `python -m unittest discover -s scripts/tests -p test_collection_latency.py` prolazi 4/4. Do 17:13 na istom računalu nije bilo novog evidentiranog prekida. Nakon 17:00 izmjereno je do 2.292 ms upisa i 7.717 ms do zapisa. Lokalni rad mogao je utjecati na te vrijednosti. Nije bilo restarta, objave ni promjene produkcijskih postavki.
+
 ## Drugi puni checkpoint 14.12.2026. u 10:18 Zagreb
 
 **N3 ostaje otvoren.** Na c085d41 od 09:00 do 11:00 u 119 tick izvještaja nalazi se 205.147 događaja, jedna greška obrade u jutarnjem prekidu i nula grešaka pohrane. Od prethodne provjere u 09:21 do 11:00 ima 98 izvještaja sa 145.432 događaja bez grešaka i prijavljene dobi izvora preko dvije sekunde. Taj poduzorak služi dijagnostici. Za prihvat se zadržava i jutarnji prekid. [Mjerenja](evidence/n3-second-checkpoint-2026-12-14.json).

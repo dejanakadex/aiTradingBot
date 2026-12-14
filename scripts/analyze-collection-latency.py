@@ -16,11 +16,12 @@ def utc(value):
 
 def analyze(paths, start, end, instrument="FX-CASH-EUR-USD-IDEALPRO"):
     ticks, storage, resources, slow_sql = [], [], [], []
+    validations = []
     seen = set()
     for path in paths:
         with path.open(encoding="utf-8-sig") as stream:
             for line in stream:
-                if not any(x in line for x in ("Tick latency ", "Dataset storage latency ", "Collection resources ", "Slow database command ", "Slow database transaction ")):
+                if not any(x in line for x in ("Tick latency ", "Dataset storage latency ", "Collection resources ", "Slow database command ", "Slow database transaction ", "Revalidated dataset journal ")):
                     continue
                 if ("Tick latency " in line or "Collection resources " in line) and f"Instrument={instrument} " not in line:
                     continue
@@ -31,6 +32,20 @@ def analyze(paths, start, end, instrument="FX-CASH-EUR-USD-IDEALPRO"):
                 if line in seen:
                     continue
                 seen.add(line)
+                if "Revalidated dataset journal " in line:
+                    # Older logs have no UTC stamp. Do not infer it from the machine's local time.
+                    fields = dict(re.findall(r"\b(\w+)=(\S+)", line))
+                    if fields.get("Phase") in ("FirstWrite", "Checkpoint"):
+                        sample = {"atUtc": stamp[1], "phase": fields["Phase"]}
+                        for key in ("Files", "Depth", "MetadataFiles", "MetadataBytes", "TotalMs",
+                                    "ReadConcurrencyLimit", "SlowestReadHashMs", "SlowestReadHashBytes",
+                                    "SlowestFileOpenMs", "SlowestFileReadMs", "SlowestFileHashMs",
+                                    "CheckpointFileMs", "DeltaSumMs", "DeltaOpenSumMs", "DeltaReadSumMs",
+                                    "DeltaHashSumMs", "DeltasAtLeast100Ms"):
+                            if key in fields:
+                                sample[key] = float(fields[key]) if key.endswith("Ms") and key != "DeltasAtLeast100Ms" else int(fields[key])
+                        validations.append(sample)
+                    continue
                 if "Slow database command " in line or "Slow database transaction " in line:
                     slow_sql.append(line.split("Slow database ", 1)[1].strip())
                     continue
@@ -76,6 +91,7 @@ def analyze(paths, start, end, instrument="FX-CASH-EUR-USD-IDEALPRO"):
     # These are the slowest flushes of reporting windows, NOT all writes or a global p99.
     # Sum phases from the same observation; adding separate histogram maxima invents a flush.
     sampled = [x["metrics"]["SlowestFlush"] for x in storage if x["metrics"].get("SlowestFlush")]
+    oldest = [x["metrics"]["OldestDurableBatch"] for x in storage if x["metrics"].get("OldestDurableBatch")]
     sampled_wall = sum(x["Milliseconds"] for x in sampled)
     phase_totals = {phase: sum(x.get("Phases", {}).get(phase, 0) for x in sampled)
                     for phase in ("DatasetWriteGate", "ManifestRead", "ParquetSerialize", "ManifestWrite")}
@@ -88,6 +104,9 @@ def analyze(paths, start, end, instrument="FX-CASH-EUR-USD-IDEALPRO"):
         "sampledManifestSharePercent": ((phase_totals["ManifestRead"] + phase_totals["ManifestWrite"])
                                         / sampled_wall * 100) if sampled_wall else None,
         "largestFlushes": sorted(sampled, key=lambda x: x["Milliseconds"], reverse=True)[:5],
+        "oldestDurableBatches": sorted(oldest, key=lambda x: x["Milliseconds"], reverse=True)[:5],
+        "journalValidations": validations,
+        "validationScope": "UTC-stamped reports only. Delta sums are overlapping worker times, not elapsed time.",
     }
     sql_ms = [float(m[1]) for line in slow_sql if (m := re.search(r"\bMilliseconds=([\d.]+)", line))]
     report["maxSlowDatabaseMilliseconds"] = max(sql_ms, default=None)

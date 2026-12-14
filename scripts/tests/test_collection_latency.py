@@ -35,6 +35,29 @@ class CollectionReportTests(unittest.TestCase):
         self.assertFalse(result["localLatencyThresholdsMet"])  # No storage evidence.
         self.assertFalse(result["minimum60TickWindowsPresent"])
 
+    def test_journal_times_and_durable_batches_remain_independent_of_flush_maxima(self):
+        stamp = "2026-11-20T12:05:00Z"
+        oldest = {"Milliseconds": 8000, "BeforeWriteMs": 7900, "WriteMs": 100, "Rows": 10}
+        metrics = {"Failures": 0, "OldestDurableBatch": oldest, "Flush": {"MaxMs": 1700}}
+        validation = ("Revalidated dataset journal Files=20 Depth=8 Phase=Checkpoint TotalMs=540.2 "
+                      "DeltaReadSumMs=1800.9 DeltasAtLeast100Ms=4 SlowestFileHashMs=2.3")
+        lines = [validation, validation + " AsOfUtc=" + stamp, validation + " AsOfUtc=2026-11-20T13:00:00Z",
+                 f"Dataset storage latency AsOfUtc={stamp} Metrics=" + json.dumps(metrics)]
+        with tempfile.TemporaryDirectory() as folder:
+            path = pathlib.Path(folder) / "log.txt"
+            path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            result = latency.analyze([path, path], latency.utc("2026-11-20T12:00:00Z"), latency.utc("2026-11-20T13:00:00Z"))
+        detail = result["storageAttribution"]
+        self.assertEqual([oldest], detail["oldestDurableBatches"])
+        self.assertEqual(1, len(detail["journalValidations"]))
+        validation = detail["journalValidations"][0]
+        self.assertEqual(540.2, validation["TotalMs"])
+        self.assertEqual(1800.9, validation["DeltaReadSumMs"])
+        self.assertEqual(4, validation["DeltasAtLeast100Ms"])
+        self.assertEqual(1700, result["maxFlushMs"])
+        self.assertIsNone(result["maxEnqueueToDurableMs"])
+        self.assertFalse(result["localLatencyThresholdsMet"])
+
     def test_storage_attribution_uses_paired_observations_not_histogram_maxima(self):
         lines = []
         for minute, wall, read, write in [(1, 100, 10, 20), (2, 200, 80, 60)]:

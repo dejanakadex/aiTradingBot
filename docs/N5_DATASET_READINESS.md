@@ -1,5 +1,30 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
+## Prihvaćen prvi trening dan v6, 14.12.2026.
+
+**Prikupljanje prolazi** za cijeli rezervirani prozor 09:00–17:00 Europe/Zagreb (08:00–16:00 UTC). [Mjerenja, hashovi i prekidi](evidence/n5-v6-day1-2026-12-14.json) odnose se na EUR/USD iz paper TWS-a u načinu prikupljanja. Izvršavanje naloga, rezultat strategije i odobrenje modela nisu provjeravani. N5 i FX-12 ostaju otvoreni.
+
+| Unaprijed zadani kriterij | Izmjereno |
+| --- | ---: |
+| Najmanje 360 minuta s upotrebljivim kotacijama | 480 |
+| Najmanje 95 % zdravih finalnih 5 s barova | 5.742 / 5.759 (99,70 %) |
+| Parovi bez tada dostupnih pravila | 0 / 472.006 |
+| Sljedivost izvora, prekida i izuzeća | potvrđena |
+
+ModelOps je u 10.408 datoteka provjerio 944.200 redaka. Nakon primjene vremenskih granica ostalo je 944.012 događaja bez duplikata. U 09:18 tri uzastopne faze prekida od 28,976 s ostaju u pokrivenosti. Jedan par potisnut je zbog prekida. Od 263 razmaka dulja od tri sekunde najdulji je 28,976 s. Razmaci sami po sebi ne utvrđuju uzrok. Prijavljena su dva callback razdoblja i jedna promjena sesije. Prosječan spread po kotaciji bio je 0,140 pipa, najveći 0,4 pipa.
+
+Zabilježena su 22 zastarjela para. Svih 44 događaja ostaju u podacima, a agregator ih je odbio pri izračunu. Od 17 nedostajućih barova od 5 s, za 12 nema kotacija, za pet su kotacije opažene bez finalnog bara, od kojih četiri prozora sadrže zastarjele kotacije. Zabilježeno je 5.417 prozora s najmanje 26 uzastopnih barova od 5 s. Za 15 s postoji 1.913 / 1.919 finalnih barova i 1.763 prozora s najmanje 26 barova. Brojači iz minutnih izvještaja imaju drukčije granice. Odluka koristi samo prozore koji su do 17:00 mogli biti finalizirani.
+
+### Postupak i kontinuitet
+
+Korišten je Release ModelOps s commita `054d067`, prije nove dijagnostike N3. Lokalni izlaz je `TestResults/n5-v6-day1-20261214`, konfiguracija `TestResults/n5-opening-20261214/research-v6-100.json`, a [rezervacija v6](evidence/n5-reserved-splits-v6-2026-12-09.json) ostala je ista. Za ponavljanje koristiti [ModelOps naredbe](CODEX_REVIEWS.md) s novim odredištima i istim UTC granicama:
+
+1. `fx-snapshot` nad izvornikom za `FX-CASH-EUR-USD-IDEALPRO` u `quotes`. Iz SQLite tablice TickCoverageGapRecords pročitane su sve faze koje presijecaju prozor uz očuvanu preciznost UTC vremena.
+2. `fx-collection-stream-audit` nad `quotes` s `--coverage coverage.json`, zatim `fx-derive` u `quotes-derived` s istom evidencijom. Nema dijagnostičkih redaka označenih za izdvajanje. Evidencija izuzeća je prazna, a hashovi izvora, izvedenih podataka, prekida i izuzeća provjereni su.
+3. `fx-dataset-review` i ponovljeni `fx-collection-stream-audit` nad `quotes-derived` s ugrađenom evidencijom prekida. Kanonski hashovi, feature hash, finalni barovi i prozori s najmanje 26 barova podudaraju se. Isti se brojevi ne mogu koristiti kao dokaz profitabilnosti ili potpunog live/replay pariteta.
+
+Pravila opažena u 01:11:15 vrijede do 15.12. u 01:11:08 Zagreb. Za kontinuitet treba novo opažanje prije isteka. Drugi trening dan je 15.12. od 09:00 do 17:00. Validacija i holdout ostaju netaknuti. [N3 i dalje ne prolazi](N3_COLLECTION_LATENCY.md).
+
 U 11:00:58, odmah nakon dvosatnog presjeka, izvještaj bilježi dva odbijena zastarjela događaja te po jedan potisnut bar od 5 i 15 s. Najstariji događaj imao je prijavljenu dob 2,266 s već pri primitku, prije čekanja u redu od 6,1 ms. Vremenska oznaka izvora ima sekundnu rezoluciju. Tada su se na istom računalu izvodile lokalne provjere. Uzrok kašnjenja prije primitka nije utvrđen. Izuzimanja uključiti u dnevni audit.
 
 **14.12.2026. oko 11:00 Zagreb.** Za prvi dan v6 120 minutnih izvještaja od 09:00:58 do 10:59:58 prijavljuje 1.432 dovršena bara od 5 s i 478 od 15 s. Promjene brojača počinju prethodnim izvještajem u 08:59:58. U 09:18 prijavljeno je šest barova od 5 s, a u 10:22 i 10:34 po jedanaest. Posljednji izvještaj sadrži niz od 302 uzastopna bara od 5 s. Nakon prekida u 09:18 nema novog evidentiranog prekida do 11:02. [Operativna procjena](evidence/n3-second-checkpoint-2026-12-14.json) od oko 99,4 % služi praćenju. Prihvat nakon 17:00 zahtijeva zaseban ModelOps audit točnog prozora, s prekidima i pravilima v6. Rezervacije su nepromijenjene.
