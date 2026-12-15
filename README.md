@@ -11,6 +11,8 @@ The local end-to-end suite drives onboarding through protected exit with SQLite 
 
 ## Review and development plan
 
+- [EUR/USD handoff and planned pause after 18 December 2026](docs/FX_PAUSE_2026-12.md) — current evidence, remaining N5 v6 checks, local files to preserve and the next development priority.
+
 Ongoing work uses one branch: `trading-bot-v2`.
 
 - [Codex review skills and offline checks](docs/CODEX_REVIEWS.md) — invoke `$strategy-validation`

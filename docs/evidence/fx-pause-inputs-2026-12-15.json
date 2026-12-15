@@ -1,0 +1,143 @@
+{
+  "scope": "Local, immutable inputs and results checked on 2026-12-15 before day two closed. Inventory only. Preserve the entire quote directories separately. Parquet payloads, active runtime and future sessions are outside this checksum list.",
+  "sourceCommit": "89c421112e5419e3eff67a1a5e251e1a8c7178d5",
+  "n5PlanSha256": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6",
+  "checks": [
+    "N5 first daylight session cross-check",
+    "N6 report + signal and label digests verified against committed evidence",
+    "Exact repeat of stored signal, label and trade results except run IDs",
+    "SQLite quick_check and foreign_key_check on four offline databases"
+  ],
+  "files": [
+    {
+      "path": "TestResults/n5-opening-20261214/research-v6-100.json",
+      "bytes": 47507,
+      "sha256": "46B588B7B6F13AAEAB35EB6BE2D574B5A527166DC3B50073C46C1DA3230671C9"
+    },
+    {
+      "path": "TestResults/n5-evening-20261214/research-v6-100.json",
+      "bytes": 49492,
+      "sha256": "C3213C7B8E149A279B7ED6C833FA0504FA9658F7DCF2B9274DDF0010289CDDD1"
+    },
+    {
+      "path": "TestResults/n5-morning-20261214/coverage.json",
+      "bytes": 247,
+      "sha256": "1F9037B12E7038577B26DF7D3F02C3D0665AFC5DCBCD509AB85C74AC4C50989A"
+    },
+    {
+      "path": "TestResults/n5-morning-20261214/quotes/_manifest.json",
+      "bytes": 126069,
+      "sha256": "B2EAB56128F94BAEA40CA7F5D41959CC1A8FE21A74EB67662661BE1FDB4736A4"
+    },
+    {
+      "path": "TestResults/n5-morning-20261214/audit.json",
+      "bytes": 6753,
+      "sha256": "758CDB0A17994710EB11659A6167074EB7AB77EFC362686F1AAA8136F251B0A2"
+    },
+    {
+      "path": "TestResults/n5-morning-20261214/review.json",
+      "bytes": 2633,
+      "sha256": "0446BE085D3BB3665D36060A0B0413CC99853C462D3CD21DDFA4017B8EDEBF6D"
+    },
+    {
+      "path": "TestResults/n5-v6-day1-20261214/audit.json",
+      "bytes": 26103,
+      "sha256": "8D0EB60445A44637395A0E7F31BE718E967542071D0D9B34A856217B0DDA4A5D"
+    },
+    {
+      "path": "TestResults/n5-v6-day1-20261214/coverage.json",
+      "bytes": 898,
+      "sha256": "CDE043A0DEA20D6AC10CC4F61CF9D9D192C3AFA8D3E54143B935DC3F4AE22F56"
+    },
+    {
+      "path": "TestResults/n5-v6-day1-20261214/derivation.json",
+      "bytes": 2325,
+      "sha256": "365A9ECED50A350AD3AA9C500271625CE492B6374865142EDAE43B0C32F3A5B7"
+    },
+    {
+      "path": "TestResults/n5-v6-day1-20261214/derived-audit.json",
+      "bytes": 26200,
+      "sha256": "37895BE0979A3F437711AAE8BB416044874479BFD1900C698F386C746636395B"
+    },
+    {
+      "path": "TestResults/n5-v6-day1-20261214/review.json",
+      "bytes": 2670,
+      "sha256": "FB11636536D5C83D1924E3CBC9AFE94BC1F28144813025790628303A174A0D93"
+    },
+    {
+      "path": "TestResults/n5-v6-day1-20261214/snapshot.json",
+      "bytes": 539,
+      "sha256": "A468A401CD85B1007D54EAD76312D80C1890AE4FD48CCFA02E121E8F0E59E62B"
+    },
+    {
+      "path": "TestResults/n5-v6-day1-20261214/quotes/_manifest.json",
+      "bytes": 6549113,
+      "sha256": "1AE069DAB1E89FD811C23285E4089B4170237FE09CA6ACCBD655E76CAB82DC6A"
+    },
+    {
+      "path": "TestResults/n5-v6-day1-20261214/quotes-derived/_manifest.json",
+      "bytes": 291862,
+      "sha256": "49DF8F15028BCA44C0F75798F6A513840B4508A7975E61F6898A8CD1A88EEA72"
+    },
+    {
+      "path": "TestResults/n5-v6-day1-20261214/quotes-derived/exclusions.jsonl",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "TestResults/n5-v6-day1-20261214/quotes-derived/coverage.json",
+      "bytes": 995,
+      "sha256": "F5FFF045E22051747257D3A749369F8CF1F5C0A7C599F542AF6454C6E9D187CB"
+    },
+    {
+      "path": "TestResults/n5-v6-day1-20261214/quotes-derived/derivation.json",
+      "bytes": 2049,
+      "sha256": "093A6C202BA65EFEB172521F6ADAD5453135CCEE63BC06213537CDA5C3110F8B"
+    },
+    {
+      "path": "TestResults/n6-20261215/usd500-1/research.db",
+      "bytes": 13058048,
+      "sha256": "DB48873C1F834F6D79DE1F2C0544FBB4C8A80DC1F88333A5713F6991D8F06369"
+    },
+    {
+      "path": "TestResults/n6-20261215/usd500-1/report.json",
+      "bytes": 3733,
+      "sha256": "F89CA2D2E2706A8F6C485736814C6265CA1BB1993815A9E85673953E4FEB5B35"
+    },
+    {
+      "path": "TestResults/n6-20261215/usd500-2/research.db",
+      "bytes": 13058048,
+      "sha256": "1A88857FFAB8EB441071F8AF8A2DC6546B6CAA56772AAABF03033D675123BD8C"
+    },
+    {
+      "path": "TestResults/n6-20261215/usd500-2/report.json",
+      "bytes": 3733,
+      "sha256": "40D208487B3350F39846A85E7362ABF16A46EFE1459C6AB2ADDC44366DF01D4E"
+    },
+    {
+      "path": "TestResults/n6-20261215/control-1/research.db",
+      "bytes": 13070336,
+      "sha256": "E8CDF684346F0C4ED593FB87AA68F15E5A67B8BCBD48119B3F27DD6154FE9611"
+    },
+    {
+      "path": "TestResults/n6-20261215/control-1/report.json",
+      "bytes": 3757,
+      "sha256": "CE12F8C99D3633491F8CA392C7C42E2823FD7D8DE1096C1FE187CE48D6B0C235"
+    },
+    {
+      "path": "TestResults/n6-20261215/control-2/research.db",
+      "bytes": 13070336,
+      "sha256": "8EF064EC3B236536329852FEC629FEA91BBE3094782C7A33C26148B51A436795"
+    },
+    {
+      "path": "TestResults/n6-20261215/control-2/report.json",
+      "bytes": 3757,
+      "sha256": "83AB4AB9D15AA552E25C12EF0FF9DD8BC94AE7B7578EC85912B257569545D8D2"
+    },
+    {
+      "path": "TestResults/review-checks/b6cd0a4484a248d18b07093462313d97/summary.json",
+      "bytes": 3686,
+      "sha256": "7314D36EF3726830608925066651A55A290CA5008A50BD5B39588B953A7506AD"
+    }
+  ]
+}

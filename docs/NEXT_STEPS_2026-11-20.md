@@ -1,5 +1,7 @@
 # Pregled dovršenosti i redoslijed nastavka
 
+**Aktualna odluka 15.12.2026.** [Završiti tekući FX krug i pripremiti pauzu](FX_PAUSE_2026-12.md). Poslije presjeka 18.12. sljedeći razvojni prioritet je kripto u postojećem botu. Preostale FX provjere i raniji plan N7–N12 sačuvani su za povratak. Stavka o odgodi kripta niže u izvornom planu više ne određuje redoslijed.
+
 **15.12.2026. — prioritet je funkcionalnost.** [N3 ostaje tehnički dug](N3_COLLECTION_LATENCY.md). Na provjerenim podacima omogućiti nastavak N5 i offline provjere N6–N7. Odvojeno iskazati ispravnu obradu, opravdano odbijanje po riziku, izvedivost naloga i ekonomsku prednost. Niti jedan tehnički test ne odobrava model ili brokerske naloge.
 
 **N5 v5, prvi trening dan 8.12.2026.: PRIHVAĆEN za kriterije prikupljanja.** Cijeli fiksni prozor **09–17 Zagreb** ima **480 uporabljivih quote minuta, 5.732/5.759 zdravih 5s barova (99,53%) i 5.557 zagrijanih frameova**. Provjereno je 502.412 potpunih parova; sva pravila dostupna. Četiri kraća prekida čuvaju se kroz 14 coverage faza. Izvedeni skup eksplicitno izuzima jedan odbijeni dijagnostički zapis, uz isti feature hash/barove i obvezno vezane prekide; izvor ostaje nepromijenjen. **N5 ostaje otvoren:** slijede drugi trening dan, validacija/holdout i stvarne labele. N3 durable max 16,66 s i SQLite commit max 2,03 s ostaju otvoreni. Nema naloga/modela ili promjene runtimea. Pravila vrijede do 9.12. u 10:16 Zagreb. [Detalji](N5_DATASET_READINESS.md#prvi-prihvaćeni-trening-dan-v5--8122026), [dokaz](evidence/n5-day-session-2026-12-08.json).
