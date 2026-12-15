@@ -1,5 +1,7 @@
 # Implementation status
 
+**15.12.2026. u 23:59 Zagreb.** [Oporavak EUR/USD](evidence/n5-v6-postlogin-2026-12-15.json) potvrđen nakon ponovne prijave u paper TWS. ModelOps je na zasebnom večernjem uzorku potvrdio 919 parova i istovjetan kanonski hash. Opaženo je povremeno zastarijevanje kotacija. Prekid od 11 min 8 s ostaje u pokrivenosti treninga. Dnevni prozor validacije počinje 16.12. u 09:00. Nema promjene kolektora, pravila, rezervacija, modela ni naloga.
+
 **15.12.2026. u 18:06 Zagreb.** [N5 v6, drugi trening dan](N5_DATASET_READINESS.md) prolazi kriterije prikupljanja. 480 minuta, 5.728/5.759 zdravih barova (99,46 %), svih 371.705 parova s pravilima, isti hash značajki na dva ulaza. N3 ostaje dug. [Priprema validacije](evidence/n5-v6-validation-prep-2026-12-15.json) vrijedi za dnevni prozor 16.12. 09–17. Sljedeća obnova prije 18:01 po Zagrebu. Aktivni kolektor ostaje Healthy na c085d41, bez restarta, promjene rezervacija, modela ili naloga.
 
 ModelOps i dnevna provjera prošli na stvarnim kotacijama iz paper TWS-a. `pwsh -NoProfile -File ./scripts/verify-review-checks.ps1 -Scope Strategy -SkipBuild` na provjerenom Release buildu prolazi 295/295, `python -m unittest discover -s scripts/tests -p test_n5_session.py` prolazi 2/2. Nije provedena puna regresija, evaluacija modela ili provjera izvršenja. N5 ostaje otvoren.

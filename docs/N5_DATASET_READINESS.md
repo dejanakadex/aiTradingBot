@@ -1,5 +1,13 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
+## Oporavak nakon večernje prijave, 15.12.2026.
+
+Isti kolektor (c085d41, PID 13672) ponovno se pretplatio na EUR/USD nakon prijave u paper TWS. Nepokriveni interval započeo je u 23:44:56,145 Zagreb, veza se vratila oko 23:55:52, a usporedba s L1 potvrdila je cijene u 23:56:04,163. Ukupno 11 min 8 s. Sva tri dijela prekida ostaju u SQLiteu i u [večernjem izvještaju](evidence/n5-v6-postlogin-2026-12-15.json). U 23:59:24 lokalni API je Healthy i upisi napreduju. Nadzor je u pojedinim ranijim provjerama zabilježio Stale zbog razmaka između osvježenja. Takve cijene nisu odobrene za uporabu.
+
+Provjeren je zaseban prozor 23:15–23:58 Zagreb prije i poslije ponovne prijave. Release ModelOps `fx-snapshot`, `fx-collection-stream-audit` s prekidima iz SQLitea te `fx-dataset-review` nad istim skupom iz `TestResults/n5-v6-postlogin-20261215` daju isti kanonski hash. U 260 datoteka ima 919 parova, bez duplikata ili nedostupnih pravila. Tri para potisnuta su zbog prekida. Kotacije su upotrebljive u 29 minuta, uz 154/515 finalnih barova od 5 s i najviše devet uzastopnih barova. Ovaj prozor pripada noćnom dijelu treninga. Rezultati dnevnih prozora ostaju isti.
+
+Korišteni su `TestResults/n5-validation-prep-20261215/research-v6-100.json` i izvorni plan v6 za 22:15–22:58 UTC. Potvrđena je podudarnost konfiguracije, 19. opažanja i svih šest rezervacija. Dnevna validacija je 16.12. 09–17 Zagreb. Obnova pravila i dalje je predviđena oko 17:00, prije isteka u 18:01:07.
+
 ## Drugi trening dan v6 i priprema validacije, 15.12.2026. navečer
 
 **Oba dnevna trening prozora prolaze kriterije prikupljanja.** [Dokaz za 15.12.](evidence/n5-v6-day2-2026-12-15.json) obuhvaća cijelih 09:00–17:00 Zagreb. N5 ostaje otvoren. Ova provjera ne trenira model, ne procjenjuje prinos i ne čita završni skup.
