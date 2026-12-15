@@ -1,5 +1,7 @@
 # Pregled dovršenosti i redoslijed nastavka
 
+**15.12.2026. — prioritet je funkcionalnost.** [N3 ostaje tehnički dug](N3_COLLECTION_LATENCY.md). Na provjerenim podacima omogućiti nastavak N5 i offline provjere N6–N7. Odvojeno iskazati ispravnu obradu, opravdano odbijanje po riziku, izvedivost naloga i ekonomsku prednost. Niti jedan tehnički test ne odobrava model ili brokerske naloge.
+
 **N5 v5, prvi trening dan 8.12.2026.: PRIHVAĆEN za kriterije prikupljanja.** Cijeli fiksni prozor **09–17 Zagreb** ima **480 uporabljivih quote minuta, 5.732/5.759 zdravih 5s barova (99,53%) i 5.557 zagrijanih frameova**. Provjereno je 502.412 potpunih parova; sva pravila dostupna. Četiri kraća prekida čuvaju se kroz 14 coverage faza. Izvedeni skup eksplicitno izuzima jedan odbijeni dijagnostički zapis, uz isti feature hash/barove i obvezno vezane prekide; izvor ostaje nepromijenjen. **N5 ostaje otvoren:** slijede drugi trening dan, validacija/holdout i stvarne labele. N3 durable max 16,66 s i SQLite commit max 2,03 s ostaju otvoreni. Nema naloga/modela ili promjene runtimea. Pravila vrijede do 9.12. u 10:16 Zagreb. [Detalji](N5_DATASET_READINESS.md#prvi-prihvaćeni-trening-dan-v5--8122026), [dokaz](evidence/n5-day-session-2026-12-08.json).
 
 **N5 v5 jutarnja provjera, 8.12.2026.:** kolektor radi bez restarta. Fiksni početak **09:00–10:15 Zagreb** ima **78.401 potpuni par, 891/899 zdravih 5s barova (99,11%) i 841 zagrijani frame**. Jedan zakašnjeli dijagnostički zapis i kratki prekid oko 09:58 ostaju u dokazima. Noćni audit ima 254.932 potpuna para i 6.531/7.019 barova (93,05%); noć ne zamjenjuje dnevni prihvat. Pravila obnovljena prije isteka do **9.12. u 10:16 Zagreb**, bez promjene povijesti ili rezervacije v5. Nema naloga/modela. N3 durable max 10,96 s noću / 9,73 s ujutro ostaje otvoren. **Cijeli dnevni prihvat tek nakon 17:00; N5 i FX-12 nisu završeni.** [Detalji](N5_DATASET_READINESS.md#noćni-audit-i-početak-v5--8122026), [dokaz](evidence/n5-morning-2026-12-08.json).
@@ -97,7 +99,7 @@ Odabrati ograničeno streaming procesiranje s nastavkom stanja ili verzionirani 
 
 ### N3 — Izmjeriti i ukloniti preostale zastoje prikupljanja
 
-Status: **završeno za AnalysisOnly EUR/USD prikupljanje**, 23.11.2026. [Prihvatna sesija i paritet](N3_COLLECTION_LATENCY.md#prihvatna-sesija-i-paritet--23112026) prolaze kriterije N3. Fizički SQL zastoji ostaju opaženi u pozadini; paper/live per-event put i puni signal/model/order paritet provjeravaju se u N4 i prije brokerskog testa, bez tvrdnje da je SSD popravljen.
+Status 15.12.2026. — **otvoren tehnički dug**. [Raniji prihvat 23.11.](N3_COLLECTION_LATENCY.md#prihvatna-sesija-i-paritet--23112026) nije potvrda novije verzije. Periodične provjere i kriteriji ostaju u [dnevniku N3](N3_COLLECTION_LATENCY.md).
 
 Dodati trajanja pojedinih faza obrade: queue, quality provjera/baza, pohrana i agregati. Mjeriti raspodjelu p50/p95/p99 i maksimum te ih povezati s TWS prekidima i opterećenjem procesa. Popravljati potvrđeni uzrok. Provjeriti reconnect, restart, sinkronizaciju sata i nadzor diska/logova; zadržati granice kvalitete i postojeće podatke.
 

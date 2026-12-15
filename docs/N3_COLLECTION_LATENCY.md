@@ -1,5 +1,11 @@
 # N3 — dijagnostika i pouzdanost prikupljanja
 
+## Odluka 15.12.2026. — otvoreni tehnički dug
+
+N3 više ne odgađa offline N5–N7 na zasebno provjerenim ulazima. Prihvat od 23.11. odnosi se na tadašnju verziju i opterećenje. Novija mjerenja padaju na postojećim pragovima. Dug ponovno pregledati pri završetku N5 kruga, nakon promjene pohrane ili novog incidenta i prije dopuštanja paper naloga. Usporediti dnevnu sesiju i puni prirodni checkpoint, uključujući prekide, red tickova, obradu, trajnost upisa i paritet značajki. Ne ublažavati kriterije.
+
+Prvo izmjeriti već razvijenu dijagnostiku izvan aktivne rezervacije. Na izoliranom skupu ispitati manje manifeste po instrumentu i danu te pripremu checkpointa izvan redovitog upisa. Zadržati provjeru cijelog lanca, atomsku objavu, oporavak i kompatibilnost ranijih skupova. Mjeriti i obične upise, SQLite i čekanje tickova odvojeno. Redis nije uveden. Točan uzrok povremenog čekanja na datoteke još nije utvrđen.
+
 ## Noć 15.12.2026. i početak drugog trening dana N5 v6
 
 **N3 ostaje otvoren.** [Noćna mjerenja](evidence/n3-night-2026-12-15.json) za 00:00–09:00 Zagreb obuhvaćaju 532 izvještaja o obradi sa 398.637 događaja i 513 izvještaja o pohrani. Nema prijavljenih grešaka obrade ili pohrane. Dob izvora pri primitku prešla je dvije sekunde u 78 događaja. Isti kolektor c085d41 još nema zasebna mjerenja otvaranja datoteka, čitanja i izračuna SHA-256.
