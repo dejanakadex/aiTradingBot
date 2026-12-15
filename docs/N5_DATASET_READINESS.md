@@ -1,5 +1,32 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
+## Drugi trening dan v6 i priprema validacije, 15.12.2026. navečer
+
+**Oba dnevna trening prozora prolaze kriterije prikupljanja.** [Dokaz za 15.12.](evidence/n5-v6-day2-2026-12-15.json) obuhvaća cijelih 09:00–17:00 Zagreb. N5 ostaje otvoren. Ova provjera ne trenira model, ne procjenjuje prinos i ne čita završni skup.
+
+| Kriterij | 14.12. | 15.12. |
+| --- | ---: | ---: |
+| Najmanje 360 upotrebljivih minuta | 480 | 480 |
+| Najmanje 95 % zdravih finalnih barova od 5 s | 5.742/5.759 (99,70 %) | 5.728/5.759 (99,46 %) |
+| Parovi bez tada dostupnih pravila | 0/472.006 | 0/371.705 |
+| Isti hash značajki na izvornom i izvedenom ulazu | da | da |
+
+ModelOps je izdvojio 10.352 datoteke sa 743.726 redaka. Nakon primjene vremenskih granica ostalo je 743.410 događaja bez duplikata. Sva tri zapisa prekida iz SQLitea ostaju u dokazima. Zastarjela L1 referenca, nepoznata pokrivenost i ponovna provjera feeda čine jedan prekid od 13:58:41,362 do 13:59:00,981 Zagreb (19,619 s). Jedan je par potisnut zbog prekida. Ukupno 333 razmaka preko tri sekunde ne znače 333 prekida veze.
+
+Agregator je odbio 76 zastarjelih događaja (38 parova). Ostali su u izvornom i izvedenom skupu. Nije bilo dijagnostičkih parova za izuzimanje. Od 31 nedostajućeg bara od 5 s, u 14 prozora nije bilo kotacije, a u 17 nije bilo finalnog bara unatoč kotacijama. Od tih 17 prozora 15 je sadržavalo zastarjele kotacije. Najmanje 26 uzastopnih barova imalo je 5.197 prozora od 5 s i 1.610 prozora od 15 s. Rezultat za 15 s je 1.903/1.919 barova. Prosječan spread bio je 0,133 pipa, najveći 0,8.
+
+### Ponovljivost i pravila za 16.12.
+
+Release ModelOps iz checkouta `e320a8b` odgovara provjerenom binarnom izdanju N6. Za drugi dan korištena je prethodna konfiguracija s 18 opažanja. Lokalni izlaz je `TestResults/n5-v6-day2-20261215`. Postupak prvog dana ponovljen je za 15.12. 08:00–16:00 UTC uz izvorni `fx-collection-stream-audit` u blokovima od 4.096 i ponovljeni na izvedenom skupu u blokovima od 2.048. `fx-derive` i `fx-dataset-review` potvrdili su integritet, vremenske granice i pravila. Za završnu provjeru postojećih izvještaja koristiti novi izlaz.
+
+```powershell
+python scripts/check_n5_session.py --folder TestResults/n5-v6-day2-20261215 --config TestResults/n5-evening-20261214/research-v6-100.json --plan docs/evidence/n5-reserved-splits-v6-2026-12-09.json --output TestResults/day2-check-new.json
+```
+
+Nakon pregleda [IBKR tablice veličina za EUR](https://gdcdyn.interactivebrokers.com/en/trading/forexOrderSize.php) proveden je [read-only upit na paper TWS](evidence/n5-rules-2026-12-15-evening.json) za ugovor 12087792, IDEALPRO, pravilo 3188 i korak 0,00005. Opažanje je dostupno od 15.12. u 18:01:08,217 Zagreb i vrijedi najdulje do 16.12. u **18:01:07,283** prema roku od 24 sata od pregleda. Nije primijenjeno na ranije odluke.
+
+**Validacija 16.12. 09–17 Zagreb** ima pokrivenost pravilima. Koristiti [pripremljenu konfiguraciju](evidence/n5-v6-validation-prep-2026-12-15.json) iz `TestResults/n5-validation-prep-20261215/research-v6-100.json`. To je osnovni profil provjere kvalitete. Iznos u nazivu ne mijenja zaseban scenarij izvedivosti od 500 simuliranih USD. Dodano je samo 19. opažanje, ostali parametri i šest rezervacija ostaju isti. Provjera `fx-prepare` i ponavljanje oba pregleda na 30.008 događaja s početka treninga daju iste rezultate kao prije obnove. Nova pravila ne pokrivaju cijelu noć do 17.12. u 09:00. Za kontinuitet obnoviti ih 16.12. oko 17:00, prije dulje obrade dnevnog skupa.
+
 ## N5 v6 — provjera izvještaja 15.12.2026.
 
 Rezervacija završava **18.12. u 09:00 Zagreb**. Prvi trening dan prolazi. Drugi dnevni prozor završava 15.12. u 17:00, validacijski je 16.12., a završni odvojeni dan 17.12. N5 ostaje otvoren do provjere svih sesija, povijesti pravila, prekida, zamrznutog kontinuiranog ulaza i stvarnih vremenskih granica labela. Sam prolazak datuma nije prihvat. Izbor strategije i modela mora prethoditi otkrivanju završnih ishoda.

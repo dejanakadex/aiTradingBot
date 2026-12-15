@@ -1,5 +1,9 @@
 # Implementation status
 
+**15.12.2026. u 18:06 Zagreb.** [N5 v6, drugi trening dan](N5_DATASET_READINESS.md) prolazi kriterije prikupljanja. 480 minuta, 5.728/5.759 zdravih barova (99,46 %), svih 371.705 parova s pravilima, isti hash značajki na dva ulaza. N3 ostaje dug. [Priprema validacije](evidence/n5-v6-validation-prep-2026-12-15.json) vrijedi za dnevni prozor 16.12. 09–17. Sljedeća obnova prije 18:01 po Zagrebu. Aktivni kolektor ostaje Healthy na c085d41, bez restarta, promjene rezervacija, modela ili naloga.
+
+ModelOps i dnevna provjera prošli na stvarnim kotacijama iz paper TWS-a. `pwsh -NoProfile -File ./scripts/verify-review-checks.ps1 -Scope Strategy -SkipBuild` na provjerenom Release buildu prolazi 295/295, `python -m unittest discover -s scripts/tests -p test_n5_session.py` prolazi 2/2. Nije provedena puna regresija, evaluacija modela ili provjera izvršenja. N5 ostaje otvoren.
+
 **15.12.2026. — [priprema FX pauze nakon N5 v6](FX_PAUSE_2026-12.md).** Dovršiti dostupne provjere do 18.12. u 09:00 Zagreb i tada zabilježiti završno stanje. Ne otvarati automatski novi krug. Kripto je sljedeći prioritet nakon pauze. U 12:06 kolektor radi bez promjena. Ponovno provjeren prvi dan N5, podudarnost spremljenih N6 rezultata i integritet četiri izolirane baze. [Popis 26 lokalnih datoteka](evidence/fx-pause-inputs-2026-12-15.json) služi provjeri nakon prijenosa. Nema novog replaya, treninga ili brokerskih naloga.
 
 **15.12.2026. — [N6, prva funkcionalna provjera](N6_FEASIBILITY.md).** ModelOps `fx-feasibility` s postojećim simulatorom provjerava samo trening. U dva ponavljanja po scenariju svih devet signala odbijeno je s 500 simuliranih USD. Kontrola s 50.000 simuliranih USD zatvorila je četiri pozicije timerom, pet je preskočeno zbog preklapanja. Neto −39,31 USD na devet minuta. Ovaj rezultat nije evaluacija strategije. Nema brokerskih naloga ili treninga. [Dokaz](evidence/n6-training-feasibility-2026-12-15.json).

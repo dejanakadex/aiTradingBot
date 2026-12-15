@@ -1,0 +1,50 @@
+{
+  "Passed": true,
+  "CanSendOrders": false,
+  "InstrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+  "Snapshot": {
+    "Contract": {
+      "Status": "Confirmed",
+      "ContractId": 12087792,
+      "PrimaryExchange": null,
+      "ErrorCode": null,
+      "MatchCount": 1,
+      "Metadata": {
+        "Contract": {
+          "Symbol": "EUR",
+          "SecurityType": "CASH",
+          "Exchange": "IDEALPRO",
+          "Currency": "USD"
+        },
+        "LocalSymbol": "EUR.USD",
+        "ValidExchanges": "IDEALPRO",
+        "MinimumTick": 0.00005,
+        "MinimumSize": 0.01,
+        "SizeIncrement": 0.01,
+        "SuggestedSizeIncrement": 0.01,
+        "MarketRuleIds": "3188",
+        "TimeZoneId": "US/Eastern",
+        "TradingHours": "20261214:1715-20261215:1700;20261215:1715-20261216:1700;20261216:1715-20261217:1700;20261217:1715-20261218:1700;20261219:CLOSED;20261220:1715-20261221:1700",
+        "LiquidHours": "20261214:1715-20261215:1700;20261215:1715-20261216:1700;20261216:1715-20261217:1700;20261217:1715-20261218:1700;20261219:CLOSED;20261220:1715-20261221:1700"
+      }
+    },
+    "ObservedUtc": "2026-12-15T17:01:08.2171939Z",
+    "Rules": {
+      "ContractId": 12087792,
+      "VerifiedAtUtc": "2026-12-15T17:01:07.28298Z",
+      "EvidenceSource": "IBKR standard EUR order size table, EUR row reviewed 2026-12-15 https://gdcdyn.interactivebrokers.com/en/trading/forexOrderSize.php. Minimum 20000 maximum 6000000. No margin, execution or odd-lot confirmation.",
+      "MinimumBaseUnits": 20000,
+      "MaximumBaseUnits": 6000000,
+      "BaseUnitIncrement": 0.01,
+      "MarketRuleId": 3188,
+      "PriceBands": [
+        {
+          "LowEdge": 0,
+          "Increment": 0.00005
+        }
+      ]
+    }
+  },
+  "Failure": null,
+  "Scope": "Contract and market-rule observations plus independently reviewed size limits; no order, account, margin, fill or odd-lot execution proof."
+}
