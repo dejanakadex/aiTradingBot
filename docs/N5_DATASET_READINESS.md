@@ -1,5 +1,18 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
+## N5 v6 — provjera izvještaja 15.12.2026.
+
+Rezervacija završava **18.12. u 09:00 Zagreb**. Prvi trening dan prolazi. Drugi dnevni prozor završava 15.12. u 17:00, validacijski je 16.12., a završni odvojeni dan 17.12. N5 ostaje otvoren do provjere svih sesija, povijesti pravila, prekida, zamrznutog kontinuiranog ulaza i stvarnih vremenskih granica labela. Sam prolazak datuma nije prihvat. Izbor strategije i modela mora prethoditi otkrivanju završnih ishoda.
+
+```powershell
+python scripts/check_n5_session.py --folder TestResults/n5-v6-day1-20261214 --config TestResults/n5-opening-20261214/research-v6-100.json --plan docs/evidence/n5-reserved-splits-v6-2026-12-09.json --output TestResults/day1-check-new.json
+python -m unittest discover -s scripts/tests -p test_n5_session.py
+```
+
+Alat uspoređuje postojeće ModelOps izvještaje `audit.json`, `derived-audit.json`, `derivation.json`, `review.json`, `coverage.json` te manifeste i evidenciju izuzeća iz `quotes` i `quotes-derived`. Zahtijeva konfiguraciju korištenu za izradu izvještaja, ne naknadno proširenu povijest. Radi samo na punim zimskim dnevnim prozorima treninga i validacije. Ne čita kotacije, ne ponavlja fizičku provjeru svakog Parqueta i ne otvara završni skup. Izlaz 3 traži pregled pragova ili razlike značajki. Neispravni ulazi i postojeći izlaz prekidaju naredbu. Prolaz nije odobrenje N5. Na prvom danu ponovno potvrđeno 480 minuta, 5.742/5.759 barova, 472.006 parova s pravilima i iste značajke. Oba testa prolaze.
+
+Otvoreno ostaje vezivanje cijelog replaya, vremenske evaluacije i treninga uz istu rezervaciju. Minimumi od 100/30/50 primjera ne smiju se nadomjestiti brojem svijeća. Odbijanje zbog veličine naloga nije dovršena profitna labela. Odvojeno evidentirati funkcionalni test i ekonomsku izvedivost.
+
 ## Priprema drugog trening dana v6, 14.12.2026. navečer
 
 Nakon provjere [IBKR tablice standardnih veličina](https://gdcdyn.interactivebrokers.com/en/trading/forexOrderSize.php) za EUR (20.000–6.000.000), [read-only proba paper TWS-a](evidence/n5-rules-2026-12-14-evening.json) potvrdila je ugovor 12087792, IDEALPRO, pravilo 3188 i korak 0,00005. Opažanje je dostupno od 14.12. u 23:19:04,563 Zagreb. Vrijedi najdulje do 15.12. u 23:19:04,012, što pokriva drugi trening dan od 09 do 17. Za neprekinutu povijest sljedeće opažanje treba zabilježiti prije tog isteka. Ovo ne potvrđuje marginu, provizije ni izvršenje.

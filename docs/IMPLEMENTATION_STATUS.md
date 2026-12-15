@@ -1,5 +1,7 @@
 # Implementation status
 
+**15.12.2026. — [N5 v6](N5_DATASET_READINESS.md).** Dodana provjera konzistentnosti dnevnih izvještaja prije završnog skupa. Dva testa prolaze. Prvi dan ponovno potvrđen na postojećim izvještajima. Drugi dan u tijeku. Validacija i završni uzorak još nisu dostupni. Fiksni kraj 18.12. u 09:00 Zagreb. Nema promjene rezervacija, prikupljanja ili modela.
+
 **15.12.2026. — promjena prioriteta.** [N3 je evidentiran kao tehnički dug](N3_COLLECTION_LATENCY.md). Offline istraživanje nastavlja se uz očuvane pragove, provjeru kvalitete i zaseban prihvat prije paper izvršenja. Odluka ne mijenja aktivni kolektor.
 
 **15.12.2026. u 09:12 Zagreb.** [Noćni N3 i otvaranje drugog trening dana N5 v6](N3_COLLECTION_LATENCY.md) provjereni su čitanjem logova, lokalnog API-ja, SQLitea i uzorka Parqueta. EUR/USD je Healthy. Svih pet prekida nakon ponoći završilo je prije 09:00. N3 ostaje otvoren zbog punih checkpointa od 24,36 i 18,94 s. Za dnevni prihvat N5 treba provjeriti cijeli prozor nakon 17:00. Pravila vrijede do 23:19:04. Potvrđena je podudarnost svih šest rezervacija i istraživačke konfiguracije. Bez objave, restarta, promjena modela ili naloga. [Mjerenja](evidence/n3-night-2026-12-15.json).
