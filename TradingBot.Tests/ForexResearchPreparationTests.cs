@@ -54,6 +54,7 @@ public sealed class ForexResearchPreparationTests
 
     [Theory]
     [InlineData(100)]
+    [InlineData(500)]
     [InlineData(50000)]
     public async Task PreparedConfigurationRunsExistingOfflineContractAndReplayWithoutOrders(int capital)
     {
@@ -75,8 +76,87 @@ public sealed class ForexResearchPreparationTests
         Assert.NotEmpty(await verify.CandidateLabelRecords.ToArrayAsync());
         Assert.Equal(0, await verify.OrderRecords.CountAsync());
         Assert.Equal(0, await verify.NumericalModelRecords.CountAsync());
-        if (capital == 100)
+        if (capital <= 500)
             Assert.Contains(await verify.CandidateLabelRecords.Select(x => x.ReasonsJson).ToArrayAsync(), x => x.Contains("RiskRejected"));
+    }
+
+    [Fact]
+    public void ScenarioScalesOnlyStandardCapitalAndPreservesHistoricalObservations()
+    {
+        using var f = new ForexResearchFixture();
+        var source = JsonNode.Parse(ForexResearchPreparation.Prepare(Source(f), Rules(f), 100).Config)!;
+        var rules = source["ForexResearch"]!["Profiles"]![0]!["HistoricalRules"]!.AsArray();
+        var second = rules[0]!.DeepClone();
+        second["ObservedUtc"] = ForexResearchFixture.Start.AddHours(1);
+        rules.Add(second);
+        var scaled = JsonNode.Parse(ForexResearchPreparation.WithEquity(JsonSerializer.SerializeToUtf8Bytes(source), 500))!;
+        Assert.True(JsonNode.DeepEquals(rules, scaled["ForexResearch"]!["Profiles"]![0]!["HistoricalRules"]));
+        Assert.Equal(500, scaled["ForexResearch"]!["Profiles"]![0]!["StartingEquityUsd"]!.GetValue<decimal>());
+        Assert.Equal(500, scaled["ForexRisk"]!["Profiles"]![0]!["MaximumCurrencyExposureUsd"]!.GetValue<decimal>());
+        Assert.Equal(5, scaled["RiskSettings"]!["MaximumRiskPerTrade"]!.GetValue<decimal>());
+        Assert.Equal(15, scaled["RiskSettings"]!["MaximumDailyLoss"]!.GetValue<decimal>());
+        source["RiskSettings"]!["MaximumLeverage"] = 2;
+        Assert.Throws<ArgumentException>(() => ForexResearchPreparation.WithEquity(JsonSerializer.SerializeToUtf8Bytes(source), 500));
+    }
+
+    [Fact]
+    public async Task TrainingFeasibilityIsIsolatedAndRejectsFuturePartitionsAndMixedManifests()
+    {
+        using var f = new ForexResearchFixture();
+        var start = ForexResearchFixture.Start;
+        var end = start.AddSeconds(192);
+        var plan = new TradingBot.Infrastructure.Services.ForexDatasetPlan("EURUSD", "patterns",
+            start.AddDays(-1), start, start.AddDays(2), start.AddDays(3), start.AddDays(4), 120);
+        var output = f.ConfigPath + ".scenario";
+        await File.WriteAllTextAsync(f.ConfigPath, ForexResearchPreparation.Prepare(Source(f), Rules(f), 100).Config);
+        await File.WriteAllTextAsync(f.ConfigPath + ".plan", JsonSerializer.Serialize(plan));
+        await File.WriteAllTextAsync(f.ConfigPath + ".coverage", JsonSerializer.Serialize(
+            new TradingBot.Application.DTOs.ForexReplayCoverageEvidence("EURUSD", start, end, "fixture", [])));
+        await f.Dataset.WriteBatchAsync(ForexResearchFixture.Records());
+        string[] Args(DateTime to) => ["fx-feasibility", "--config", f.ConfigPath, "--plan", f.ConfigPath + ".plan",
+            "--from", start.ToString("O"), "--to", to.ToString("O"), "--coverage", f.ConfigPath + ".coverage",
+            "--dataset", f.DatasetPath, "--output-dir", output, "--equity-usd", "500"];
+        Assert.Equal(1, await ModelOpsProgram.RunAsync(Args(plan.HoldoutFromUtc)));
+        Assert.Equal(1, await ModelOpsProgram.RunAsync([.. Args(end), "--db", f.DatabasePath]));
+        Assert.False(Directory.Exists(output));
+        Assert.Equal(0, await ModelOpsProgram.RunAsync(Args(end)));
+        var report = JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(output, "report.json")))!;
+        Assert.True(report["totalLabels"]!.GetValue<int>() > 0);
+        Assert.Equal(0, report["eligibleTrainingLabels"]!.GetValue<int>());
+        Assert.Equal(0, report["filledTradeCount"]!.GetValue<int>());
+        Assert.False(report["canSendOrders"]!.GetValue<bool>());
+        Assert.Equal(1, await ModelOpsProgram.RunAsync(Args(end)));
+        await using var verify = f.CreateDbContext();
+        Assert.False(await verify.ReplayRunRecords.AnyAsync());
+        Assert.False(await verify.OrderRecords.AnyAsync());
+        var continuation = ForexResearchFixture.Records();
+        foreach (var row in continuation)
+        {
+            row.EventTimeUtc = row.EventTimeUtc.AddSeconds(190);
+            row.ReceivedTimeUtc = row.ReceivedTimeUtc.AddSeconds(190);
+            row.EventId = row.EventId.Replace("fx10:", "fx10:continuation-");
+        }
+        await f.Dataset.WriteBatchAsync(continuation);
+        end = start.AddSeconds(380);
+        await File.WriteAllTextAsync(f.ConfigPath + ".coverage", JsonSerializer.Serialize(
+            new TradingBot.Application.DTOs.ForexReplayCoverageEvidence("EURUSD", start, end, "fixture", [])));
+        output += ".control";
+        var control = Args(end);
+        control[^1] = "50000";
+        Assert.Equal(0, await ModelOpsProgram.RunAsync(control));
+        var controlReport = JsonNode.Parse(await File.ReadAllTextAsync(Path.Combine(output, "report.json")))!;
+        Assert.True(controlReport["closedTradeCount"]!.GetValue<int>() > 0);
+        Assert.True(controlReport["eligibleAcceptedLabels"]!.GetValue<int>() > 0);
+        var future = ForexResearchFixture.Records();
+        foreach (var row in future)
+        {
+            row.EventTimeUtc = row.EventTimeUtc.AddDays(2);
+            row.ReceivedTimeUtc = row.ReceivedTimeUtc.AddDays(2);
+        }
+        await f.Dataset.WriteBatchAsync(future);
+        output += ".mixed";
+        Assert.Equal(1, await ModelOpsProgram.RunAsync(Args(end)));
+        Assert.False(Directory.Exists(output));
     }
 
     [Fact]

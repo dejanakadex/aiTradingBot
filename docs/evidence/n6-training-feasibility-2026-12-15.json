@@ -1,0 +1,214 @@
+{
+  "scope": "N6 functional replay of the first nine minutes of v6 training only. No broker connection, no model evaluation, no holdout, no funding recommendation.",
+  "baseCommit": "d76d8ef",
+  "modelOpsDllSha256": "EA67BC1DA6BA691E74C1F8951BB00661B5A9623DB0002A2A4D05B7417BA975BF",
+  "coverageSha256": "1F9037B12E7038577B26DF7D3F02C3D0665AFC5DCBCD509AB85C74AC4C50989A",
+  "checks": "Two isolated runs per capital, exact same report except replayRunId, byte-identical ResultsJson and equal signal and label rows. Zero tolerance. Same signal rows across capitals.",
+  "scenarios": [
+    {
+      "report": {
+        "version": "fx-training-feasibility-v1",
+        "canSendOrders": false,
+        "n5Complete": false,
+        "modelApproved": false,
+        "scope": "Technical simulation on training data. Trade counts include warmup boundary signals. Eligible labels are counted separately.",
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "strategyId": "eurusd-patterns",
+        "fromUtc": "2026-12-14T08:00:00Z",
+        "toExclusiveUtc": "2026-12-14T08:09:00Z",
+        "replayCutoffUtc": "2026-12-14T08:08:59.9999999Z",
+        "planSha256": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6",
+        "sourceConfigSha256": "C3213C7B8E149A279B7ED6C833FA0504FA9658F7DCF2B9274DDF0010289CDDD1",
+        "scenarioConfigSha256": "5BFEE3AC82200EF166C30455334EFA9D905505172E202483A474F223ECD7A635",
+        "startingEquityUsd": 500,
+        "maximumPositionValue": 500,
+        "maximumRiskPerTrade": 5.0,
+        "maximumDailyLoss": 15.0,
+        "maximumLeverage": 1,
+        "intervalSeconds": 5,
+        "holdingSeconds": 60,
+        "latencyMilliseconds": 500,
+        "fillAssumptionSource": "Hypothetical capacity capped at 20,000 EUR per callback; NOT observed executable liquidity or an actual fill.",
+        "costs": {
+          "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+          "strategyId": "eurusd-patterns",
+          "pipSize": 0.0001,
+          "maximumCurrencyExposureUsd": 500,
+          "maximumSpreadBps": 2,
+          "maximumSnapshotAgeSeconds": 2,
+          "maximumRulesAgeHours": 24,
+          "commissionPerOrderBps": 0.2,
+          "minimumCommissionPerOrderUsd": 2,
+          "entryCommissionOrders": 1,
+          "exitCommissionOrders": 1,
+          "commissionScheduleSource": "https://www.interactivebrokers.com/en/pricing/commissions-spot-currencies.php",
+          "slippagePerSidePips": 0.2,
+          "safetyBufferBps": 0.5,
+          "minimumNetEdgeBps": 1
+        },
+        "feature": "features-fx-midpoint-v1+config-6ab44bd7bc2ea22b73279a015eb6e7300698c3a7264931614de6733bf50f0420+basis-FX.QuoteMidpoint.fx-midpoint-bars-v1+a928c3647812252ca1aac8e01773c94961fb85627a1b5c47f4789801540eed76.5s",
+        "pattern": "patterns-fx-midpoint-v1+config-2a47b0f4df62b97a546e50aeb4301f41dc22d5722de00350bdc984ca74f0dbed+signals-fx-shadow-v1+config-37c77330b3004b7fda2d38afdef80b06456ad68e66f52f0fdb0bf98977e69635",
+        "label": "labels-fx-execution-v3+config-74174677af14b4450ac693a4f4163540f82ed32290e74ca14790866e0b642bb1",
+        "observations": 18,
+        "replayRunId": "350fc03d-1ed9-4855-beb2-96ab2d5a9d0d",
+        "inputSha256": "80137d1ff53ce5ed82c3aa6a2a11377ec01df64a065ad616798a413149d5b273",
+        "requestSha256": "5730466adf5664b7ad3012ea0ed3bb456b7a32a1b8faadd57699a07012dc6881",
+        "outputSha256": "de41e32645ed8421ae783bed45160cce792754853598a62b236d78834356d2ae",
+        "forexDataset": {
+          "version": "fx-stream-replay-v1",
+          "manifestSha256": "B2EAB56128F94BAEA40CA7F5D41959CC1A8FE21A74EB67662661BE1FDB4736A4",
+          "inputSha256": "80137d1ff53ce5ed82c3aa6a2a11377ec01df64a065ad616798a413149d5b273",
+          "uniqueEvents": 30008,
+          "duplicateEvents": 0,
+          "processingBatchSize": 4096,
+          "maximumYieldedBatchEvents": 4096,
+          "maximumParquetRowGroupRows": 65536,
+          "rebuiltFromRunId": null,
+          "recoveryMode": "ContinuousStream"
+        },
+        "tradesSha256": "6FD578E8DF4AC67B19A630A999533DC0EB9631413746130A2C87114E493DC3E7",
+        "signalCount": 9,
+        "filledTradeCount": 0,
+        "closedTradeCount": 0,
+        "unresolvedFills": 0,
+        "closedNetUsd": null,
+        "outcomes": [
+          {
+            "status": "Incomplete",
+            "exitReason": "RiskRejected: Risk, costs, buying power or exposure leaves less than broker minimum base units.",
+            "count": 9
+          }
+        ],
+        "totalLabels": 40,
+        "completeLabels": 0,
+        "eligibleTrainingLabels": 0,
+        "eligibleAcceptedLabels": 0,
+        "minimumTrainingSamples": 100,
+        "minimumCountMet": false
+      },
+      "repeatRunId": "8ad9ff84-3ae9-472d-89ca-753309100166",
+      "signalRowsSha256": "42DBD2E1D074A617E098496F8171C8F9E2056803F63C08CD264B981B6ED85DD9",
+      "labelRowsSha256": "8E2F96BB7004E11015864A14E09E926CFEA0339C012002FBBA93C4893FED9412",
+      "databaseCounts": {
+        "OrderRecords": 0,
+        "ExecutionRecords": 0,
+        "Trades": 0,
+        "NumericalModelRecords": 0,
+        "NumericalModelDecisionRecords": 0
+      },
+      "minimumBaseUnits": 20000,
+      "minAndMaxNotionalUsdAtDecisionAsk": [
+        21537.4,
+        21546.8
+      ],
+      "usedRuleObservations": [
+        "2026-12-14T00:11:15.0606854Z"
+      ]
+    },
+    {
+      "report": {
+        "version": "fx-training-feasibility-v1",
+        "canSendOrders": false,
+        "n5Complete": false,
+        "modelApproved": false,
+        "scope": "Technical simulation on training data. Trade counts include warmup boundary signals. Eligible labels are counted separately.",
+        "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+        "strategyId": "eurusd-patterns",
+        "fromUtc": "2026-12-14T08:00:00Z",
+        "toExclusiveUtc": "2026-12-14T08:09:00Z",
+        "replayCutoffUtc": "2026-12-14T08:08:59.9999999Z",
+        "planSha256": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6",
+        "sourceConfigSha256": "C3213C7B8E149A279B7ED6C833FA0504FA9658F7DCF2B9274DDF0010289CDDD1",
+        "scenarioConfigSha256": "C15B8FF17B5308896142B7D54F3AC5A4FAB787440829DF40790ECEEEEB53AD62",
+        "startingEquityUsd": 50000,
+        "maximumPositionValue": 25000,
+        "maximumRiskPerTrade": 100,
+        "maximumDailyLoss": 300,
+        "maximumLeverage": 1,
+        "intervalSeconds": 5,
+        "holdingSeconds": 60,
+        "latencyMilliseconds": 500,
+        "fillAssumptionSource": "Hypothetical capacity capped at 20,000 EUR per callback; NOT observed executable liquidity or an actual fill.",
+        "costs": {
+          "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+          "strategyId": "eurusd-patterns",
+          "pipSize": 0.0001,
+          "maximumCurrencyExposureUsd": 25000,
+          "maximumSpreadBps": 2,
+          "maximumSnapshotAgeSeconds": 2,
+          "maximumRulesAgeHours": 24,
+          "commissionPerOrderBps": 0.2,
+          "minimumCommissionPerOrderUsd": 2,
+          "entryCommissionOrders": 1,
+          "exitCommissionOrders": 1,
+          "commissionScheduleSource": "https://www.interactivebrokers.com/en/pricing/commissions-spot-currencies.php",
+          "slippagePerSidePips": 0.2,
+          "safetyBufferBps": 0.5,
+          "minimumNetEdgeBps": 1
+        },
+        "feature": "features-fx-midpoint-v1+config-6ab44bd7bc2ea22b73279a015eb6e7300698c3a7264931614de6733bf50f0420+basis-FX.QuoteMidpoint.fx-midpoint-bars-v1+a928c3647812252ca1aac8e01773c94961fb85627a1b5c47f4789801540eed76.5s",
+        "pattern": "patterns-fx-midpoint-v1+config-2a47b0f4df62b97a546e50aeb4301f41dc22d5722de00350bdc984ca74f0dbed+signals-fx-shadow-v1+config-37c77330b3004b7fda2d38afdef80b06456ad68e66f52f0fdb0bf98977e69635",
+        "label": "labels-fx-execution-v3+config-5713358dbb74e015cdac2ea962baa649893ebaa46c26c93364a3ce85c44b1974",
+        "observations": 18,
+        "replayRunId": "bab93595-afc8-4100-a2bc-12b1116ac8e0",
+        "inputSha256": "80137d1ff53ce5ed82c3aa6a2a11377ec01df64a065ad616798a413149d5b273",
+        "requestSha256": "c5dc4bf0032751dfb3bfc176b40fb157456b88e3b14a34347e7ee7d66762144a",
+        "outputSha256": "3e169c8144fa0cb9d3213c249f0d4f55ce38430d8c3638e60163272e92c79b8c",
+        "forexDataset": {
+          "version": "fx-stream-replay-v1",
+          "manifestSha256": "B2EAB56128F94BAEA40CA7F5D41959CC1A8FE21A74EB67662661BE1FDB4736A4",
+          "inputSha256": "80137d1ff53ce5ed82c3aa6a2a11377ec01df64a065ad616798a413149d5b273",
+          "uniqueEvents": 30008,
+          "duplicateEvents": 0,
+          "processingBatchSize": 4096,
+          "maximumYieldedBatchEvents": 4096,
+          "maximumParquetRowGroupRows": 65536,
+          "rebuiltFromRunId": null,
+          "recoveryMode": "ContinuousStream"
+        },
+        "tradesSha256": "3297328FAF46A0DA15FD3DAC3DEEE9FEC06C1625282DFA011466BBC71C7994B0",
+        "signalCount": 9,
+        "filledTradeCount": 4,
+        "closedTradeCount": 4,
+        "unresolvedFills": 0,
+        "closedNetUsd": -39.30905,
+        "outcomes": [
+          {
+            "status": "Closed",
+            "exitReason": "Timer",
+            "count": 4
+          },
+          {
+            "status": "Skipped",
+            "exitReason": "OverlappingPosition",
+            "count": 5
+          }
+        ],
+        "totalLabels": 40,
+        "completeLabels": 24,
+        "eligibleTrainingLabels": 24,
+        "eligibleAcceptedLabels": 8,
+        "minimumTrainingSamples": 100,
+        "minimumCountMet": false
+      },
+      "repeatRunId": "5691a549-09e4-460e-a9da-f36a39203b6d",
+      "signalRowsSha256": "42DBD2E1D074A617E098496F8171C8F9E2056803F63C08CD264B981B6ED85DD9",
+      "labelRowsSha256": "4F06A4F094580C90A1178C95E15A35D552261CCECF66F7814095ABB7AC41492B",
+      "databaseCounts": {
+        "OrderRecords": 0,
+        "ExecutionRecords": 0,
+        "Trades": 0,
+        "NumericalModelRecords": 0,
+        "NumericalModelDecisionRecords": 0
+      },
+      "minimumBaseUnits": 20000,
+      "minAndMaxNotionalUsdAtDecisionAsk": [
+        21537.4,
+        21546.8
+      ],
+      "usedRuleObservations": [
+        "2026-12-14T00:11:15.0606854Z"
+      ]
+    }
+  ]
+}

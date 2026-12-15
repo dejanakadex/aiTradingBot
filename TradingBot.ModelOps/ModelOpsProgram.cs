@@ -14,7 +14,7 @@ using TradingBot.Persistence;
 
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("TradingBot.Tests")]
 
-internal static class ModelOpsProgram
+internal static partial class ModelOpsProgram
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web) { WriteIndented = true };
 
@@ -97,7 +97,8 @@ internal static class ModelOpsProgram
                 Print(prepared.Report);
                 return 0;
             }
-            var suppliedDbPath = Required(options, "db");
+            var scenario = command == "fx-feasibility" ? await TrainingScenarioAsync(options) : null;
+            var suppliedDbPath = scenario?.Database ?? Required(options, "db");
             if (!Path.IsPathFullyQualified(suppliedDbPath)) throw new ArgumentException("--db must be an absolute path.");
             var dbPath = Path.GetFullPath(suppliedDbPath);
             if (command == "fx-paper-preflight")
@@ -114,12 +115,14 @@ internal static class ModelOpsProgram
                 }
                 return report.OfflinePrerequisitesPassed ? 0 : 3;
             }
-            if (!File.Exists(dbPath)) throw new ArgumentException($"Database does not exist: {dbPath}");
+            if (scenario == null && !File.Exists(dbPath)) throw new ArgumentException($"Database does not exist: {dbPath}");
             var configPath = options.TryGetValue("config", out var configured)
                 ? Path.GetFullPath(configured)
                 : Path.GetFullPath(Path.Combine("TradingBot.Web", "appsettings.json"));
             if (!File.Exists(configPath)) throw new ArgumentException($"Configuration does not exist: {configPath}");
-            var configuration = new ConfigurationBuilder().AddJsonFile(configPath).AddEnvironmentVariables().Build();
+            var configuration = scenario == null
+                ? new ConfigurationBuilder().AddJsonFile(configPath).AddEnvironmentVariables().Build()
+                : new ConfigurationBuilder().AddJsonStream(new MemoryStream(scenario.Config)).Build();
             var evaluationSettings = configuration.GetSection("ResearchEvaluation").Get<ResearchEvaluationSettings>() ?? new();
             var modelSettings = configuration.GetSection("NumericalModel").Get<NumericalModelSettings>() ?? new();
             var labelSettings = configuration.GetSection("CandidateLabeling").Get<CandidateLabelingSettings>() ?? new();
@@ -137,7 +140,7 @@ internal static class ModelOpsProgram
                 .Concat(labelSettings.GetValidationErrors()).Concat(featureSettings.GetValidationErrors()).ToArray();
             if (errors.Length != 0) throw new InvalidOperationException(string.Join(" ", errors));
 
-            var write = command is "migrate" or "evaluate" or "train" or "approve" or "reject" or "rollback" or "fx-replay";
+            var write = scenario != null || command is "migrate" or "evaluate" or "train" or "approve" or "reject" or "rollback" or "fx-replay";
             var connection = new SqliteConnectionStringBuilder
             {
                 DataSource = dbPath,
@@ -161,7 +164,7 @@ internal static class ModelOpsProgram
             services.AddSingleton<IOptions<ForexPatternSettings>>(Options.Create(forexPatterns));
             services.AddSingleton<IOptions<ShortAggregateSettings>>(Options.Create(aggregates));
             services.AddSingleton<ForexResearchContract>();
-            if (command == "fx-replay")
+            if (command is "fx-replay" or "fx-feasibility")
             {
                 var datasetPath = Required(options, "dataset");
                 if (!Path.IsPathFullyQualified(datasetPath) || !Directory.Exists(datasetPath)) throw new ArgumentException("--dataset must name an existing absolute Parquet dataset directory.");
@@ -179,6 +182,8 @@ internal static class ModelOpsProgram
             services.AddSingleton<INumericalModelService, NumericalModelService>();
             using var provider = services.BuildServiceProvider();
             var factory = provider.GetRequiredService<IDbContextFactory<TradingBotDbContext>>();
+            if (scenario != null)
+                return await RunTrainingScenarioAsync(scenario, provider, factory, evaluationSettings);
             await using (var db = await factory.CreateDbContextAsync())
             {
                 if (command == "migrate")
@@ -365,12 +370,13 @@ internal static class ModelOpsProgram
 
     private static void PrintUsage() => Console.WriteLine("""
         Local model operations. Run from the repository root; no Web host, broker or trading worker is started.
-        Commands require --db ABSOLUTE_SQLITE_PATH except fx-collection-audit; optional --config APPSETTINGS_JSON overrides TradingBot.Web/appsettings.json.
+        Database commands require --db ABSOLUTE_SQLITE_PATH. fx-feasibility creates its own isolated database.
 
         migrate
         fx-replay --dataset ABSOLUTE_PARQUET_DIRECTORY --instrument-id ID --strategy-id ID --from UTC --to UTC [--coverage ABSOLUTE_FROZEN_JSON] [--batch-size 4096] [--resume-run-id INCOMPLETE_RUN_ID]
         fx-replay-status (last 20 FX attempts; recovery rebuilds identical frozen input in a new attempt, preserving the incomplete attempt)
         fx-prepare --config COLLECTION_JSON [--rules RULES_REPORT] --equity-usd DECIMAL --output NEW_ABSOLUTE_CONFIG
+        fx-feasibility --config PREPARED_JSON --equity-usd DECIMAL --dataset FROZEN_TRAINING_DIR --plan RESERVED_JSON --coverage FROZEN_JSON --from UTC --to UTC --output-dir NEW_ABSOLUTE_DIR
         fx-snapshot --dataset ABSOLUTE_DIR --output-dir NEW_ABSOLUTE_DIR --instrument-id ID --from UTC --to UTC
         fx-dataset-review --dataset FROZEN_ABSOLUTE_DIR --config JSON --plan RESERVED_SPLITS_JSON --from UTC --to UTC --output NEW_ABSOLUTE_JSON
         fx-collection-stream-audit --dataset FROZEN_ABSOLUTE_DIR --config JSON --plan RESERVED_SPLITS_JSON --from UTC --to UTC --output NEW_ABSOLUTE_JSON [--coverage JSON] [--batch-size 4096]

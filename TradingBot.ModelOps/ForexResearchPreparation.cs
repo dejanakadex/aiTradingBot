@@ -12,9 +12,40 @@ internal static class ForexResearchPreparation
 {
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
 
-    public static (string Config, object Report) Prepare(string sourceJson, string? rulesJson, decimal equityUsd)
+    private static RiskSettings Budget(decimal equityUsd)
     {
         if (equityUsd is <= 0 or > 1_000_000) throw new ArgumentException("Explicit simulated equity must be in (0, 1,000,000] USD.");
+        var cap = Math.Min(equityUsd, 25000m);
+        return new RiskSettings
+        {
+            MaximumPositionValue = cap, MaximumGrossExposure = cap, MaximumNetExposure = cap,
+            MaximumInstrumentExposure = cap, MaximumStrategyExposure = cap, MaximumCorrelationGroupExposure = cap,
+            MaximumRiskPerTrade = Math.Min(equityUsd * .01m, 100m), MaximumDailyLoss = Math.Min(equityUsd * .03m, 300m),
+            MaximumLeverage = 1, MaximumOpenPositions = 1
+        };
+    }
+
+    // Preserve all observations and strategy parameters. Never silently replace bespoke risk limits.
+    public static byte[] WithEquity(byte[] prepared, decimal equityUsd)
+    {
+        var root = JsonNode.Parse(prepared)?.AsObject() ?? throw new ArgumentException("Prepared FX config required.");
+        var profile = root["ForexResearch"]?["Profiles"]?.AsArray().Single()?.AsObject();
+        var costs = root["ForexRisk"]?["Profiles"]?.AsArray().Single()?.AsObject();
+        var previous = Budget(profile?["StartingEquityUsd"]?.GetValue<decimal>() ?? 0);
+        if (costs == null || profile == null || profile["HistoricalRules"]?.AsArray().Count is not > 0
+            || costs["MaximumCurrencyExposureUsd"]?.GetValue<decimal>() != previous.MaximumPositionValue
+            || !JsonNode.DeepEquals(root["RiskSettings"], JsonSerializer.SerializeToNode(previous)))
+            throw new ArgumentException("Expected a single fx-prepare scenario with standard budget limits and historical rules.");
+        var risk = Budget(equityUsd);
+        profile["StartingEquityUsd"] = equityUsd;
+        costs["MaximumCurrencyExposureUsd"] = risk.MaximumPositionValue;
+        root["RiskSettings"] = JsonSerializer.SerializeToNode(risk);
+        return JsonSerializer.SerializeToUtf8Bytes(root, Json);
+    }
+
+    public static (string Config, object Report) Prepare(string sourceJson, string? rulesJson, decimal equityUsd)
+    {
+        var risk = Budget(equityUsd);
         using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(sourceJson));
         var source = new ConfigurationBuilder().AddJsonStream(stream).Build();
         var trading = source.GetSection("TradingSettings").Get<TradingSettings>() ?? throw new ArgumentException("TradingSettings required.");
@@ -57,14 +88,7 @@ internal static class ForexResearchPreparation
         if (patterns.Validate().Count != 0 || signals.Validate(trading, aggregates, patterns).Count != 0)
             throw new ArgumentException("Invalid feature/pattern/signal source configuration.");
         var signal = signals.Profiles.Single(x => x.Selection.InstrumentId == instrumentId && x.Selection.StrategyId == strategyId);
-        var notionalCap = Math.Min(equityUsd, 25000m);
-        var risk = new RiskSettings
-        {
-            MaximumPositionValue = notionalCap, MaximumGrossExposure = notionalCap, MaximumNetExposure = notionalCap,
-            MaximumInstrumentExposure = notionalCap, MaximumStrategyExposure = notionalCap, MaximumCorrelationGroupExposure = notionalCap,
-            MaximumRiskPerTrade = Math.Min(equityUsd * .01m, 100m), MaximumDailyLoss = Math.Min(equityUsd * .03m, 300m),
-            MaximumLeverage = 1, MaximumOpenPositions = 1
-        };
+        var notionalCap = risk.MaximumPositionValue;
         var costs = new ForexRiskSettings { Profiles = [new()
         {
             InstrumentId = instrumentId, StrategyId = strategyId, MaximumCurrencyExposureUsd = notionalCap,

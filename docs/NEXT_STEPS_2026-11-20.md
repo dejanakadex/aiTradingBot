@@ -123,6 +123,8 @@ Prikupiti više dnevnih sesija i različitih uvjeta spreada/volatilnosti. Sačuv
 
 ### N6 — Provjeriti ekonomsku izvedivost postojećih strategija
 
+**15.12.2026. — [tehnička provjera i daljnji rad](N6_FEASIBILITY.md).** Aktualni scenarij ima 500 simuliranih USD. Zadržati i raniju referencu 100 USD. Standardni EUR/USD profil odbio je svih devet signala sa 500 USD. Provjeren je put simulacije s odvojenim tehničkim kapitalom. Ovo je djelomični N6. Za kasniji pokus zabilježena je zadnja dovršena petominutna svijeća kao mogući filtar.
+
 Prvo usporediti postojeći baseline s unaprijed ograničenim varijantama horizonta i izlaza, uz stvarne instrumentne minimume, realistične troškove, spread, kašnjenje i slippage. Rezultate za korisnikov budžet 100 USD odvojiti od virtualnog tehničkog kapitala. Prikazati broj odbijenih/nepotpunih slučajeva, neto očekivanje po tradeu, drawdown, izloženost, odnos prosječnog dobitka/gubitka i osjetljivost na troškove. Ne optimizirati samo postotak pobjeda.
 
 **Završetak:** reproducibilan zaključak prihvati/odbaci za svaki unaprijed zapisan kandidat, s procjenom nesigurnosti i rezultatima na drugim vremenskim razdobljima. Ako konfiguracija nije izvediva sa 100 USD ili nema neto prednosti, to je rezultat istraživanja, ne razlog za popuštanje riska ili obećanje profita.

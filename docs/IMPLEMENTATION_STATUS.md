@@ -1,5 +1,9 @@
 # Implementation status
 
+**15.12.2026. — [N6, prva funkcionalna provjera](N6_FEASIBILITY.md).** ModelOps `fx-feasibility` s postojećim simulatorom provjerava samo trening. U dva ponavljanja po scenariju svih devet signala odbijeno je s 500 simuliranih USD. Kontrola s 50.000 simuliranih USD zatvorila je četiri pozicije timerom, pet je preskočeno zbog preklapanja. Neto −39,31 USD na devet minuta. Ovaj rezultat nije evaluacija strategije. Nema brokerskih naloga ili treninga. [Dokaz](evidence/n6-training-feasibility-2026-12-15.json).
+
+Release build testnog projekta s ovisnostima prošao je bez grešaka i upozorenja. 14/14 ciljanih testova i 295/295 u `pwsh -NoProfile -File ./scripts/verify-review-checks.ps1 -Scope Strategy -SkipBuild` na tom buildu. Lokalni izvještaj `TestResults/review-checks/b6cd0a4484a248d18b07093462313d97/summary.json`. Puna regresija i stvarni paper ciklus nisu provedeni. U 12:00 kolektor je Healthy, 180 jutarnjih izvještaja ima 2.145 barova od 5 s i nema novog evidentiranog prekida. To je privremena provjera. N5 i N6 ostaju otvoreni.
+
 **15.12.2026. — [N5 v6](N5_DATASET_READINESS.md).** Dodana provjera konzistentnosti dnevnih izvještaja prije završnog skupa. Dva testa prolaze. Prvi dan ponovno potvrđen na postojećim izvještajima. Drugi dan u tijeku. Validacija i završni uzorak još nisu dostupni. Fiksni kraj 18.12. u 09:00 Zagreb. Nema promjene rezervacija, prikupljanja ili modela.
 
 **15.12.2026. — promjena prioriteta.** [N3 je evidentiran kao tehnički dug](N3_COLLECTION_LATENCY.md). Offline istraživanje nastavlja se uz očuvane pragove, provjeru kvalitete i zaseban prihvat prije paper izvršenja. Odluka ne mijenja aktivni kolektor.
