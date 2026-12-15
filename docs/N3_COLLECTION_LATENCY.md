@@ -1,5 +1,20 @@
 # N3 — dijagnostika i pouzdanost prikupljanja
 
+## Noć 15.12.2026. i početak drugog trening dana N5 v6
+
+**N3 ostaje otvoren.** [Noćna mjerenja](evidence/n3-night-2026-12-15.json) za 00:00–09:00 Zagreb obuhvaćaju 532 izvještaja o obradi sa 398.637 događaja i 513 izvještaja o pohrani. Nema prijavljenih grešaka obrade ili pohrane. Dob izvora pri primitku prešla je dvije sekunde u 78 događaja. Isti kolektor c085d41 još nema zasebna mjerenja otvaranja datoteka, čitanja i izračuna SHA-256.
+
+| Objava checkpointa (Zagreb) | Ponovna provjera 4.096 datoteka | Upis | Najdulje do zapisa u izvještaju |
+| --- | ---: | ---: | ---: |
+| 00:14:05 | 22.707 ms | 24.359 ms | 29.363 ms |
+| 07:20:03 | 17.250 ms | 18.940 ms | 23.943 ms |
+
+Oba upisa prelaze prag od 2.000 ms. U oba izvještaja prekoračen je i prag od 7.500 ms do zapisa, a red pohrane pri izvještavanju bio je prazan. U prozoru koji završava u 07:20:01 gornja procjena p99 i maksimalno čekanje tickova dosegnuli su 609 ms. Vremensko preklapanje s drugom provjerom ne dokazuje uzrok čekanja. U dnevnom prozoru u 09:09:24 zasebno je zabilježen SQLite SELECT nad InstrumentRolloutEvaluationRecords od 3.884 ms.
+
+U SQLiteu je 15 uzastopnih faza grupirano u pet prekida pokrivenosti ukupnog trajanja 152,74 s. Tri su počela sa zastarjelom L1 referencom, jedan s cijenom −1 i jedan prekidom veze. Zadnji oporavak završio je u 06:28:11,569. Prekidi ostaju u povijesti. Do 09:12 nema novog prekida. Prvih 12 minutnih FX izvještaja bilježi 144 dovršena bara od 5 s i 48 od 15 s bez odbijanja. Brojanje po izvještajima može uključiti bar na početnoj granici. Konačna provjera cijelog dana zahtijeva zamrznuti uzorak poslije 17:00.
+
+Za ponavljanje agregata pokrenuti `scripts/analyze-collection-latency.py` s `--log` za trading-2026-12-15.log, `--from 2026-12-14T23:00:00Z --to 2026-12-15T08:00:00Z` i novom putanjom za `--output`. Jutarnji presjek koristi 08:00–08:12 UTC. Zapisi o provjeri na c085d41 upareni su po lokalnom vremenu s objavom, a objava s krajem upisa unutar 100 ms. Uzorkovanje deset zadnjih delta i 20 Parquet datoteka u 09:12 potvrdilo je SHA-256 i po 1.203 retka bida i aska. To je ograničena provjera integriteta.
+
 ## Treći puni checkpoint i dnevni rezultat 14.12.2026.
 
 **N3 ne prolazi.** Od 09:00 do 17:00 Zagreb na c085d41 (PID 13672) ima 476 izvještaja o obradi sa 944.505 događaja, jednom greškom obrade u jutarnjem prekidu i 458 izvještaja pohrane bez prijavljene greške upisa. Raspon je određen vremenom izvještaja. Za N5 se zasebno provjeravaju pojedinačne kotacije u točnom prozoru. Pet prozora prelazi pragove pohrane. Najviši minutni p99 čekanja doseže 523 ms, maksimum čekanja 1.001 ms, a obrada 3.237 ms. Četrdeset i četiri događaja imala su dob izvora preko dvije sekunde već na primitku. Sekundna preciznost vremena izvora i moguća kašnjenja prije callbacka ograničavaju tumačenje.

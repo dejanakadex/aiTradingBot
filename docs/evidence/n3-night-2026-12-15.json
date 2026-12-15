@@ -1,0 +1,260 @@
+{
+  "checkedUtc": "2026-12-15T08:12:08.072339+00:00",
+  "scope": "Actual collector telemetry by report timestamp. Local times Zagreb UTC+1. Checkpoint publication matched to flush completion within 100 ms. Durable maxima cover the reporting window. First 12 FX reports can include a bar ending at the opening boundary. No N5 acceptance, order or model evaluation.",
+  "collectorRelease": "c085d41",
+  "runtimeConfigAndInfrastructureMatchRollout": true,
+  "reservationsUnchanged": true,
+  "researchConfigSha256": "C3213C7B8E149A279B7ED6C833FA0504FA9658F7DCF2B9274DDF0010289CDDD1",
+  "log": "trading-2026-12-15.log",
+  "analyzer": "scripts/analyze-collection-latency.py",
+  "night": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-14T23:00:00+00:00",
+    "toUtc": "2026-12-15T08:00:00+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 532,
+    "events": 398637,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 78,
+    "worstWindowPipelineP99UpperMs": 2.2876156239024756,
+    "maxPipelineMs": 47.3351,
+    "worstWindowQueueP99UpperMs": 608.9506,
+    "maxQueueMonotonicMs": 608.9506,
+    "maxQualityReadMs": null,
+    "maxQualitySaveMs": null,
+    "storageWindows": 513,
+    "maxFlushMs": 24358.5437,
+    "maxEnqueueToDurableMs": 29363.0183,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": 0.6932793297137047,
+    "maxWorkingSetBytes": 975675392,
+    "maxSlowDatabaseMilliseconds": 1866.096,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": false,
+    "minimum60TickWindowsPresent": true,
+    "processIds": [
+      13672
+    ]
+  },
+  "checkpoints": [
+    {
+      "local": "2026-12-15 00:14:03.7067",
+      "metrics": {
+        "Files": 283661,
+        "Depth": 4095,
+        "MetadataFiles": 4096,
+        "MetadataBytes": 150309026,
+        "TotalMs": 22706.5627,
+        "ReadConcurrencyLimit": 16,
+        "SlowestReadHashMs": 1357.721,
+        "SlowestReadHashBytes": 144978168
+      },
+      "publishedLocal": "2026-12-15 00:14:05.2830",
+      "files": 283663,
+      "root": "790E8BCA442C319BF2C4ED6C5670DF8A3EB9B67E760E7A58341C41F349F2276A",
+      "storageReport": {
+        "local": "2026-12-15 00:14:28.0356",
+        "queueDepth": 0,
+        "slowest": {
+          "AtUtc": "2026-12-14T23:14:05.2842142Z",
+          "Milliseconds": 24358.5437,
+          "Rows": 62,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0012,
+            "ManifestRead": 0.9434,
+            "ParquetSerialize": 25.572499999999998,
+            "ManifestWrite": 24285.0572
+          }
+        },
+        "oldestMs": 29363.0183
+      }
+    },
+    {
+      "local": "2026-12-15 07:20:01.7877",
+      "metrics": {
+        "Files": 292260,
+        "Depth": 4095,
+        "MetadataFiles": 4096,
+        "MetadataBytes": 154837821,
+        "TotalMs": 17249.8151,
+        "ReadConcurrencyLimit": 16,
+        "SlowestReadHashMs": 1324.6501,
+        "SlowestReadHashBytes": 149495345
+      },
+      "publishedLocal": "2026-12-15 07:20:03.3953",
+      "files": 292262,
+      "root": "86AD323698D1DF6F7C174DD07F51F41732B677279BD584F5E868463153956CBB",
+      "storageReport": {
+        "local": "2026-12-15 07:20:08.5537",
+        "queueDepth": 0,
+        "slowest": {
+          "AtUtc": "2026-12-15T06:20:03.3969567Z",
+          "Milliseconds": 18940.1684,
+          "Rows": 162,
+          "Failed": false,
+          "Phases": {
+            "DatasetWriteGate": 0.0008,
+            "ManifestRead": 0.9029,
+            "ParquetSerialize": 26.3073,
+            "ManifestWrite": 18861.3472
+          }
+        },
+        "oldestMs": 23943.3807
+      }
+    }
+  ],
+  "peakQueueWindow": {
+    "reportedZagreb": "2026-12-15 07:20:01.2599",
+    "metrics": {
+      "Events": 1866,
+      "QueueMonotonic": {
+        "Count": 1866,
+        "P50UpperMs": 1.2912993816766538,
+        "P95UpperMs": 103.53578016395475,
+        "P99UpperMs": 608.9506,
+        "MaxMs": 608.9506
+      },
+      "MaxPipelineMs": 2.7081,
+      "FailedProcessing": 0,
+      "ReceiveAgeOverTwoSeconds": 0
+    }
+  },
+  "sqliteGroupedCoverageGapsSinceMidnight": [
+    {
+      "startUtc": "2026-12-15 01:48:36.8783112",
+      "endUtc": "2026-12-15 01:49:05.4104965",
+      "firstReason": "FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld. Bid age=8.511s, ask age=8.310s, type=1.",
+      "records": 3,
+      "reportedDrops": 0
+    },
+    {
+      "startUtc": "2026-12-15 03:23:40.0771478",
+      "endUtc": "2026-12-15 03:24:23.2819488",
+      "firstReason": "FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld. Bid age=9.577s, ask age=9.577s, type=1.",
+      "records": 3,
+      "reportedDrops": 0
+    },
+    {
+      "startUtc": "2026-12-15 05:06:35.9805274",
+      "endUtc": "2026-12-15 05:06:54.1580542",
+      "firstReason": "FX L1 field 1 invalid price -1.",
+      "records": 3,
+      "reportedDrops": 0
+    },
+    {
+      "startUtc": "2026-12-15 05:10:06.1361427",
+      "endUtc": "2026-12-15 05:10:33.9651581",
+      "firstReason": "FX L1 reference missing, crossed, stale or not confirmed real-time; tick prices withheld. Bid age=8.920s, ask age=8.920s, type=1.",
+      "records": 3,
+      "reportedDrops": 0
+    },
+    {
+      "startUtc": "2026-12-15 05:27:36.5744153",
+      "endUtc": "2026-12-15 05:28:11.5692226",
+      "firstReason": "FX consistency requires new reference data after disconnect.",
+      "records": 3,
+      "reportedDrops": 0
+    }
+  ],
+  "first12Minutes": {
+    "version": "n3-report-v1",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-15T08:00:00+00:00",
+    "toUtc": "2026-12-15T08:12:00+00:00",
+    "scope": "Offline log report; window quantiles are approximate upper bounds, not global percentiles. Does not approve N3 or trading.",
+    "tickWindows": 11,
+    "events": 28570,
+    "failedProcessing": 0,
+    "negativeQueueClockDeltas": 0,
+    "sourceAgeOverTwoSeconds": 0,
+    "worstWindowPipelineP99UpperMs": 0.41144777789250997,
+    "maxPipelineMs": 74.601,
+    "worstWindowQueueP99UpperMs": 73.6329,
+    "maxQueueMonotonicMs": 104.7087,
+    "maxQualityReadMs": null,
+    "maxQualitySaveMs": null,
+    "storageWindows": 12,
+    "maxFlushMs": 1794.7252,
+    "maxEnqueueToDurableMs": 6808.5385,
+    "storageFailures": 0,
+    "maxProcessCpuPercent": 0.8831304625103613,
+    "maxWorkingSetBytes": 196530176,
+    "maxSlowDatabaseMilliseconds": 3884.0114,
+    "thresholdsMs": {
+      "worstWindowPipelineP99UpperMs": 50,
+      "maxPipelineMs": 250,
+      "worstWindowQueueP99UpperMs": 100,
+      "maxQueueMonotonicMs": 500,
+      "maxFlushMs": 2000,
+      "maxEnqueueToDurableMs": 7500
+    },
+    "localLatencyThresholdsMet": true,
+    "minimum60TickWindowsPresent": false,
+    "processIds": [
+      13672
+    ]
+  },
+  "fxReports": {
+    "fromLocal": "09:00:59",
+    "toLocal": "09:11:59",
+    "count": 12,
+    "fiveSecCompleted": 144,
+    "fiveSecSuppressed": 0,
+    "fifteenSecCompleted": 48,
+    "totals": {
+      "RejectedEventsDelta": 0,
+      "FutureEventsDelta": 0,
+      "StaleEventsDelta": 0,
+      "OtherRejectedEventsDelta": 0,
+      "LatePairsDelta": 0,
+      "IncompletePairsDelta": 0,
+      "ResetsDelta": 0,
+      "ToleratedFutureEventsDelta": 0
+    }
+  },
+  "feed": {
+    "state": "Healthy",
+    "updatedUtc": "2026-12-15T08:12:07.5370094Z",
+    "canUsePrices": true,
+    "acceptedPairs": 107736,
+    "withheldPairs": 4,
+    "referenceBidAgeSeconds": 0.0074496,
+    "referenceAskAgeSeconds": 0.2053875,
+    "marketDataType": 1
+  },
+  "collection": {
+    "brokerConnected": true,
+    "subscribed": true,
+    "lastEventTimeUtc": "2026-12-15T08:12:07Z",
+    "lastHeartbeatUtc": "2026-12-15T08:12:08.0714417Z"
+  },
+  "dbCounts": {
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "Trades": 0,
+    "NumericalModelRecords": 0,
+    "NumericalModelDecisionRecords": 0
+  },
+  "sampledTail": {
+    "headTimeUtc": "2026-12-15T08:12:03.8297196Z",
+    "tailSha256": "16279762AAA2F21CB5738CAD95270E09AE25793955C90557799BA9B4023F33DB",
+    "checkedDeltas": 10,
+    "checkedParquetFiles": 20,
+    "rows": {
+      "bid": 1203,
+      "ask": 1203
+    },
+    "earliestQuoteUtc": "2026-12-15T08:11:08Z",
+    "latestQuoteUtc": "2026-12-15T08:12:03Z"
+  }
+}
