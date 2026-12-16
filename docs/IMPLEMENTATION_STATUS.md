@@ -1,5 +1,7 @@
 # Implementation status
 
+**17.12.2026. — A3.** [ModelOps](../TradingBot.ModelOps/AGENTS.md) razdvaja provjeru podataka i operacije pisanja, čuva rezervaciju i zabranjuje ugađanje na završnom uzorku. CLI je učitao korijenske i lokalne upute. Potvrđeno je osam poveznica i dvije različite slobodne apsolutne putanje pod novim privremenim direktorijem. Nije izvršen replay nad stvarnim podacima.
+
 **17.12.2026. — A2.** [Infrastructure](../TradingBot.Infrastructure/AGENTS.md) pokriva prekid TWS-a, provjeru FX para, oporavak knjige i neizvjestan ishod naloga. Učitane su korijenske i lokalne upute, provjereno 9 poveznica i postojeći testni primjeri. Kripto scenariji su kriteriji za buduće testove.
 
 **17.12.2026. — A1.** [Korijenske upute](../AGENTS.md) razdvajaju plan, promjenu koda, javne podatke i vanjski demo/paper. Potvrđena su četiri opsega, 12 lokalnih poveznica i učitavanje cijele datoteke iz korijena kroz Codex CLI. Provjera dokumentacije bez pokretanja aplikacije.
