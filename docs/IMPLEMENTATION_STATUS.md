@@ -1,5 +1,7 @@
 # Implementation status
 
+**16.12.2026. navečer — priprema za kripto.** Predloženi su [A1–A5 za projektne upute](AGENTS_PLAN.md) i [K1–K13 za spot](CRYPTO_PLAN.md). [Istraživanje burzi](CRYPTO_EXCHANGES_2026-12-16.md) uključuje javne REST i WebSocket podatke, provjeru Binance ZIP-a i čitanje javnih demo podataka. Prednost Binanceu za povijest i razvoj, uvjetna alternativa OKX EEA za demo. Nema potvrde pristupa privatnom API-ju ni isplativosti sa 100 USD. Aktivni AGENTS.md, implementacija, FX prikupljanje, rezervacije i dozvole za naloge nisu mijenjani.
+
 **16.12.2026. u 09:31 Zagreb.** [Prikupljanje EUR/USD ponovno radi](N5_DATASET_READINESS.md) nakon ponovnog pokretanja paper TWS-a. Kolektor je sam obnovio pretplatu. Potvrđena je podudarnost tickova s L1 unutar tolerancije i nastavak upisa u Parquet i SQLite. N5 v6 ostaje bez prolaza zbog jutarnjeg prekida.
 
 **16.12.2026. u 09:28 Zagreb.** [Validacija N5 v6](N5_DATASET_READINESS.md) ne može proći dnevni kriterij. Prihvatljivi tickovi nedostaju od 06:02, a u fiksnom dnevnom prozoru preostaje najviše 94,13 % zdravih barova. TWS i kolektor rade, zaštita odbija neispravne cijene. [Dokaz](evidence/n5-v6-validation-gap-2026-12-16.json) čuva izvorne razloge prekida. Nema promjene rezervacije, završnog skupa ili načina rada.
