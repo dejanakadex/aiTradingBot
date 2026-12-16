@@ -11,7 +11,12 @@ The local end-to-end suite drives onboarding through protected exit with SQLite 
 
 ## Review and development plan
 
-- [Proposed project instruction updates](docs/AGENTS_PLAN.md) precede the [spot crypto plan](docs/CRYPTO_PLAN.md). The [exchange comparison and public data checks](docs/CRYPTO_EXCHANGES_2026-12-16.md) assume a simulated USD 100 budget. No crypto trading adapter is enabled.
+- [Project guidance and verification](docs/AGENTS_PLAN.md) cover the [root](AGENTS.md),
+  [Infrastructure](TradingBot.Infrastructure/AGENTS.md) and [ModelOps](TradingBot.ModelOps/AGENTS.md).
+  Check all three starting directories with `./scripts/verify-agent-guidance.ps1`
+  using PowerShell 7 and Codex CLI with `debug prompt-input` support.
+- The [spot crypto plan](docs/CRYPTO_PLAN.md) and [exchange comparison](docs/CRYPTO_EXCHANGES_2026-12-16.md)
+  assume a simulated USD 100 budget. No crypto trading adapter is enabled.
 
 - [EUR/USD handoff and planned pause after 18 December 2026](docs/FX_PAUSE_2026-12.md) — current evidence, remaining N5 v6 checks, local files to preserve and the next development priority.
 

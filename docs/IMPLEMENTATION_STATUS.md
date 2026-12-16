@@ -1,5 +1,7 @@
 # Implementation status
 
+**17.12.2026. — A5.** [Provjera razvojnih uputa](AGENTS_PLAN.md) potvrđuje očekivani sadržaj i redoslijed iz korijena, Infrastructure i ModelOps (Codex CLI 0.177.1). Provjereno je 108 lokalnih poveznica u devet datoteka. `dotnet test TradingBot.sln -c Release --no-build --no-restore` uz TRX nakon Release builda iz A4 prošao je 954/954, bez preskakanja (`TestResults/a5-full-01a28126-c002-727c-9936-90ad7039978b/full.trx`). Završene su A1–A5. Skripta provjerava ulaz u nove sesije, bez pokretanja modela ili trgovanja. K1 ostaje poslije završnog FX presjeka.
+
 **17.12.2026. — A4.** Oba postupka pregleda povezana su sa [zajedničkim spot primjerom](CODEX_REVIEWS.md#spot-review-example). Provjeren decimalni obračun parcijalnog izvršenja i naknade. Prošireni `./scripts/verify-review-checks.ps1 -Scope All` na izmjenama iznad `7cbb2d5` potvrdio je službeni IBKR DLL i 526/526 testova iz 45 klasa, bez preskakanja. Release build bez upozorenja i pogrešaka. Lokalni TRX u `TestResults/review-checks/0b051bc09d6a4a01808acec25ddff948`. Testovi skripte 5/5. Dokaz vrijedi za postojeće offline putove, bez spot adaptera.
 
 **17.12.2026. — A3.** [ModelOps](../TradingBot.ModelOps/AGENTS.md) razdvaja provjeru podataka i operacije pisanja, čuva rezervaciju i zabranjuje ugađanje na završnom uzorku. CLI je učitao korijenske i lokalne upute. Potvrđeno je osam poveznica i dvije različite slobodne apsolutne putanje pod novim privremenim direktorijem. Nije izvršen replay nad stvarnim podacima.

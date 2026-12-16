@@ -85,9 +85,9 @@ $ops = 'TradingBot.ModelOps/bin/Release/net10.0/TradingBot.ModelOps.dll'
 dotnet $ops --help
 ```
 
-The CLI usage introduction currently understates the DB-free commands; dispatch
-in `TradingBot.ModelOps/ModelOpsProgram.cs` is authoritative. The following
-commands do not need `--db`:
+Check [ModelOps instructions](../TradingBot.ModelOps/AGENTS.md) and
+[CLI dispatch](../TradingBot.ModelOps/ModelOpsProgram.cs) for the effects of each
+command. These FX inspections do not need `--db`:
 
 ```text
 fx-snapshot --dataset ABSOLUTE_SOURCE --output-dir NEW_ABSOLUTE_SNAPSHOT --instrument-id ID --from UTC --to UTC

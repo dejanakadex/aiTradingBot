@@ -12,8 +12,8 @@
 3. All paths and commands below start at the repository root. Read the relevant
    local guides before working on their areas, even when starting at the root.
    When starting in a subdirectory, use the same checks. Read both for mixed work.
-   - Adapters, collection, risk and execution → `TradingBot.Infrastructure/AGENTS.md` when present.
-   - Research, datasets, replay and model operations → `TradingBot.ModelOps/AGENTS.md` when present.
+   - Adapters, collection, risk and execution → [Infrastructure](TradingBot.Infrastructure/AGENTS.md).
+   - Research, datasets, replay and model operations → [ModelOps](TradingBot.ModelOps/AGENTS.md).
    - For the planned spot extension consult [K plan](docs/CRYPTO_PLAN.md).
 4. Report the exact checks, failures, unverified assumptions and evidence level.
    Update relevant documentation and status. Review the diff, stage only the
@@ -32,6 +32,8 @@ Use [the review procedure](docs/CODEX_REVIEWS.md) and existing tests.
 - Data, features, labels, strategies, replay and backtests → [$strategy-validation](.agents/skills/strategy-validation/SKILL.md) and `./scripts/verify-review-checks.ps1 -Scope Strategy`.
 - Orders, fills, exits, reconnect and reconciliation → [$order-execution-review](.agents/skills/order-execution-review/SKILL.md) and `./scripts/verify-review-checks.ps1 -Scope Orders`.
 - Work spanning both → use both guides and run `./scripts/verify-review-checks.ps1 -Scope All` once.
+  Treat a tick source change affecting data quality and reconnect as combined work.
+  Include TWS unavailable, unverified input and stock/FX regression cases.
 
 ## Shared boundaries
 

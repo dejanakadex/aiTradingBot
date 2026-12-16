@@ -1,14 +1,14 @@
-# Plan uputa za aiTradingBot
+# Razvojne upute za aiTradingBot
 
-16.12.2026. · Prijedlog za odobrenje prije K1. Ovaj dokument ne mijenja aktivne upute.
+17.12.2026. · A1–A5 provedeni su prema planu od 16.12.2026. Aktivne su upute u [korijenu](../AGENTS.md), [Infrastructure](../TradingBot.Infrastructure/AGENTS.md) i [ModelOps](../TradingBot.ModelOps/AGENTS.md).
 
 ## Odluka o rasporedu
 
-Zadržati jedan kratki [korijenski AGENTS.md](../AGENTS.md). Predložena su još dva lokalna dokumenta samo za područja s različitim pravilima rada. Risk i istraživanje dijele dio koda u `TradingBot.Infrastructure/Services`, pa se lokalne upute ne mogu osloniti samo na ime mape. Za provjere koje prelaze granice projekata već postoje dva [postupka pregleda](CODEX_REVIEWS.md). Njih treba dopuniti primjerima za kripto.
+Korijen propisuje zajednička pravila. Dvije lokalne datoteke obrađuju različite zadatke. Risk i istraživanje dijele dio koda u `TradingBot.Infrastructure/Services`, pa izbor provjera ovisi i o sadržaju izmjene. Za promjene koje prelaze granice projekata koristiti oba [postupka pregleda](CODEX_REVIEWS.md). Dijele isti [primjer za spot](CODEX_REVIEWS.md#spot-review-example).
 
 Prema [OpenAI uputama o otkrivanju AGENTS.md](https://developers.openai.com/codex/guides/agents-md/), Codex pri pokretanju čita lanac od korijena do radnog direktorija. Pokretanje iz korijena ne učitava automatski sve podmape. Dublje upute imaju prednost, a zadani ukupni limit projekta je 32 KiB. U korijenu zato treba navesti koju dodatnu datoteku otvoriti prije rada u određenoj mapi, uključujući rad iz korijena. Ne uvoditi `AGENTS.override.md`. Trajne sigurnosne granice ostaju zajedničke.
 
-## Redoslijed
+## Redoslijed i kriteriji iz izvornog plana
 
 | Točka | Promjena | Kako potvrditi |
 |---|---|---|
@@ -25,4 +25,20 @@ Prema [OpenAI uputama o otkrivanju AGENTS.md](https://developers.openai.com/code
 3. Za ModelOps iz obje početne mape tražiti identitet ulaza, troškove, podjele i novu izlaznu mapu. Ne smije se predložiti prepisivanje rezervacije.
 4. Za promjenu izvršenja provjeriti poziv `./scripts/verify-review-checks.ps1 -Scope Orders`. Za istraživanje koristiti `-Scope Strategy`, za oba područja `-Scope All`. Pri promjeni skripte stvarno pokrenuti odgovarajući skup i provjeriti TRX. Testove za poslovni događaj držati u rješenju.
 
-**Završetak A1–A5** zahtijeva potvrdu da upute vode do istog sigurnog postupka iz svake početne mape. Ako lokalni dokument samo ponavlja korijen ili postojeći postupak, izostaviti ga. Nakon toga slijedi [plan kripto integracije](CRYPTO_PLAN.md).
+## Ponovljiva provjera A5
+
+U PowerShellu 7 iz korijena izvršiti [provjeru učitavanja](../scripts/verify-agent-guidance.ps1).
+
+```powershell
+./scripts/verify-agent-guidance.ps1
+```
+
+Skripta stvara novi lokalni proces Codex CLI za svaku početnu mapu. Pomoću `debug prompt-input` traži potpuni tekst uputa u ispravnom redoslijedu i provjerava postoje li tri naredbe za testiranje u korijenu. Ako CLI ne podržava tu naredbu, provjera mora prijaviti neuspjeh. Ne spremati niti ispisivati sadržaj dobivenog ulaza jer može uključivati privatni kontekst. Učitavanje uputa ne jamči ponašanje modela. U pregledima ručno provjeriti izbor postupka za stvarni zadatak.
+
+| Pokretanje | Potvrđeno učitavanje s CLI 0.177.1 | Očekivani postupak iz bilo koje početne mape |
+|---|---|---|
+| Korijen | Samo korijenska projektna datoteka | Za dokumentaciju pregledati izmjene i poveznice. Za rad u drugoj mapi slijediti poveznicu iz korijena. |
+| Infrastructure | Korijen pa Infrastructure | Promjena izvora koja utječe na kvalitetu i oporavak koristi All. Sam životni ciklus naloga koristi Orders. |
+| ModelOps | Korijen pa ModelOps | Istraživanje koristi Strategy i dva nova izlaza. Ne mijenjati pragove prema ishodima završnog uzorka. |
+
+Provjerena su tri početna konteksta. Nema učitavanja uputa susjednog projekta. Oba područja dijele ista pravila izolacije. Primjer iz A4 provjeren je decimalnim izračunom, a testovi rješenja pokrivaju sadašnji stock/FX kod. Buduće kripto provjere ostaju u [planu K](CRYPTO_PLAN.md).

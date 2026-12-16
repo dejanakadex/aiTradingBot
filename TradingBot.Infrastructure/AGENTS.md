@@ -34,8 +34,8 @@ disconnect of the running collector.
 
 Use [the execution review](../.agents/skills/order-execution-review/SKILL.md) for
 recovery and orders. For features, replay or dataset changes also read the
-[research review](../.agents/skills/strategy-validation/SKILL.md) and the ModelOps
-guide when present. Check [N4](../docs/N4_TRADE_LIFECYCLE.md) for the existing flow.
+[research review](../.agents/skills/strategy-validation/SKILL.md) and the
+[ModelOps guide](../TradingBot.ModelOps/AGENTS.md). Check [N4](../docs/N4_TRADE_LIFECYCLE.md) for the existing flow.
 
 Anchor regressions in TickMarketDataTests, MarketDataSubscriptionHostedServiceTests,
 ForexFeedConsistencyTests, StockCompatibilityBaselineTests, PaperFlowEndToEndTests

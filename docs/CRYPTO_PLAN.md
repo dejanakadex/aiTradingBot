@@ -1,6 +1,6 @@
 # Plan K — spot kripto u postojećem aiTradingBotu
 
-16.12.2026. · Prijedlog. Implementacija nije započeta. Prije K1 dovršiti [A1–A5 za razvojne upute](AGENTS_PLAN.md) i dogovoreni [završni presjek FX-a](FX_PAUSE_2026-12.md). Jutarnji prekid 16.12. isključio je prolaz N5 v6. Ne otvarati njegov završni uzorak radi ugađanja kripto strategija.
+17.12.2026. · [Razvojne upute A1–A5](AGENTS_PLAN.md) su uvedene. Implementacija kripta nije započeta. K1 slijedi nakon dogovorenog [završnog presjeka FX-a](FX_PAUSE_2026-12.md). Jutarnji prekid 16.12. isključio je prolaz N5 v6. Ne otvarati njegov završni uzorak radi ugađanja kripto strategija.
 
 **Prvi cilj** je reproducibilan put od javnog BTC/USDC događaja preko signala, rizika i simuliranog izvršenja do zatvorene pozicije i usklađenog salda. Ulaganje 100 USD je simulirani početni kapital. Samo spot, kupnja pa prodaja posjedovanog iznosa, bez poluge. Stvarni nalozi, short, margin i izvedenice izvan su plana. Negativan rezultat i ispravno odbijanje neisplativog signala valjani su ishodi testa.
 
