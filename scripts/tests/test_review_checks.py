@@ -73,6 +73,13 @@ catch { Write-Output $_.Exception.Message; exit 1 }
             classes[scope] = set(report["testClasses"])
         self.assertEqual(classes["All"], classes["Strategy"] | classes["Orders"])
         self.assertNotEqual(classes["Strategy"], classes["Orders"])
+        shared = {"TradingBot.Tests." + name for name in (
+            "TickMarketDataTests", "MarketDataSubscriptionHostedServiceTests",
+            "ForexFeedConsistencyTests", "StockCompatibilityBaselineTests",
+        )}
+        self.assertTrue(shared <= classes["Strategy"] & classes["Orders"])
+        self.assertIn("TradingBot.Tests.ShortAggregateTests", classes["Strategy"])
+        self.assertIn("TradingBot.Tests.ForexInstrumentConfigurationTests", classes["Strategy"])
 
     def test_no_trx_is_not_success(self):
         run, report = self.run_case("no-trx")

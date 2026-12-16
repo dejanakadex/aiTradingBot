@@ -45,6 +45,35 @@ limits and cancellation. The fast empty-queue probe does not change label
 semantics or optimize the existing nonempty candidate query. See the
 [N3 query investigation](N3_COLLECTION_LATENCY.md#prazan-red-labela--11122026).
 
+## Spot review example
+
+Use the same hypothetical fixture for both skills. It is an acceptance example
+for [K6–K12](CRYPTO_PLAN.md), not a market quote or an implemented spot test.
+From the repository root run `./scripts/verify-review-checks.ps1 -Scope All`
+for a combined review. Strategy and Orders both cover TickMarketDataTests,
+MarketDataSubscriptionHostedServiceTests, ForexFeedConsistencyTests and
+StockCompatibilityBaselineTests. Strategy also checks ShortAggregateTests and
+ForexInstrumentConfigurationTests. Those suites protect existing behavior.
+
+1. At 12:00:00.100 UTC the last verified ask received at .090 is 44,000 USDC.
+   A better ask has source time .080 but arrives at .120. The decision can
+   use only the former. Model execution separately at order arrival, subject
+   to book continuity and depth. Do not backdate the later quote.
+2. A 0.00100 BTC buy partially fills 0.00060 BTC at 44,000. The exchange
+   charges 0.10% in BTC. Quote spent is 26.40 USDC. The fee is 0.00000060 BTC
+   and the net increase is 0.00059940 BTC. With a 0.00001 BTC step, at most
+   0.00059 BTC can be sold if free and otherwise eligible. Preserve the
+   0.00000940 BTC remainder. Check sale minimums and locked amounts separately.
+3. Simulate restart before the cancellation of the remaining 0.00040 BTC
+   is confirmed. Replaying the same execution ID must leave one fill and one
+   fee. Preserve the pending reservation, original first-fill deadline and
+   existing protection. Inspect open orders and balances before placing any
+   additional protection. A later fill requires recalculating the net position.
+
+Verify the arithmetic and identify missing business tests in the review report.
+When spot support lands, put its fixtures in TradingBot.Tests and add their
+actual class names to the runner. Never implement a second simulator here.
+
 ## Existing real-data workflow (separate from the runner)
 
 Read `docs/N5_DATASET_READINESS.md` and the current reserved split JSON before

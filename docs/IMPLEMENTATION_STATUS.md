@@ -1,5 +1,7 @@
 # Implementation status
 
+**17.12.2026. — A4.** Oba postupka pregleda povezana su sa [zajedničkim spot primjerom](CODEX_REVIEWS.md#spot-review-example). Provjeren decimalni obračun parcijalnog izvršenja i naknade. Prošireni `./scripts/verify-review-checks.ps1 -Scope All` na izmjenama iznad `7cbb2d5` potvrdio je službeni IBKR DLL i 526/526 testova iz 45 klasa, bez preskakanja. Release build bez upozorenja i pogrešaka. Lokalni TRX u `TestResults/review-checks/0b051bc09d6a4a01808acec25ddff948`. Testovi skripte 5/5. Dokaz vrijedi za postojeće offline putove, bez spot adaptera.
+
 **17.12.2026. — A3.** [ModelOps](../TradingBot.ModelOps/AGENTS.md) razdvaja provjeru podataka i operacije pisanja, čuva rezervaciju i zabranjuje ugađanje na završnom uzorku. CLI je učitao korijenske i lokalne upute. Potvrđeno je osam poveznica i dvije različite slobodne apsolutne putanje pod novim privremenim direktorijem. Nije izvršen replay nad stvarnim podacima.
 
 **17.12.2026. — A2.** [Infrastructure](../TradingBot.Infrastructure/AGENTS.md) pokriva prekid TWS-a, provjeru FX para, oporavak knjige i neizvjestan ishod naloga. Učitane su korijenske i lokalne upute, provjereno 9 poveznica i postojeći testni primjeri. Kripto scenariji su kriteriji za buduće testove.

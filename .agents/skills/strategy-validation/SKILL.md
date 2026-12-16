@@ -50,11 +50,35 @@ commands and the distinction between DB-free inspection and research DB writes.
   input in isolated research DBs; compare canonical signals, fills, exits and hashes,
   not random run IDs or generated timestamps. State the tested numerical tolerance.
 
+## Spot research extension
+
+Read [ModelOps guidance](../../../TradingBot.ModelOps/AGENTS.md). For combined
+data and execution work also use the order review and run the All scope once.
+Apply the [shared spot example](../../../docs/CODEX_REVIEWS.md#spot-review-example)
+to the research path. These are review criteria for proposed spot work.
+
+- Pin venue, market, settlement asset, environment and protocol version. Keep
+  transaction archives separate from quotes, depth and account executions.
+  Verify timestamp units, book generation, snapshot/delta continuity and the
+  actual time known to the strategy. Do not silently use the next quote to
+  repair a missing interval. Distinguish zero-volume bars from missing input.
+- Match order size to available depth after simulated latency. Reject an
+  unverified book. A touched limit alone cannot establish queue priority.
+  Avoid double charging spread when filling at bid/ask. Stress maker/taker
+  rates, conversion, fee asset, minimum notional, step rounding and unsold dust.
+- Use a separate frozen spot plan. Compare live/replay closed bars and features
+  across UTC midnight and weekends. Flag missing receipt-time evidence, stale
+  fee schedules or a venue change before claiming executable results.
+  Spot profitability cannot be inferred from stock/FX fixtures.
+
 ## Existing checks
 
-Run `./scripts/verify-review-checks.ps1 -Scope Strategy`. The script is the maintained
+For strategy-only checks run `./scripts/verify-review-checks.ps1 -Scope Strategy`. The script is the maintained
 selection of test classes. Important behavioral anchors include:
 
+- `ShortAggregateTests.LiveAndReplayReceiveOrderProduceIdenticalAsOfAggregates`,
+  `TickMarketDataTests`, `MarketDataSubscriptionHostedServiceTests`,
+  `ForexInstrumentConfigurationTests` and `ForexFeedConsistencyTests` for current feeds,
 - `ReplayTradeSimulatorTests.LaterSignalCannotUseQuotesSeenWhileFinishingEarlierTrade`
   and `SignalsUseAvailabilityOrderAndQuotesAsOfTheirDecisionTime`;
 - `ResearchEvaluationCalculatorTests.LabelsCrossingFoldOrHoldoutBoundaryArePurged`

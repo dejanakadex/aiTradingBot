@@ -46,11 +46,34 @@ for offline checks; preserve active collector configuration and research reserva
 Verify the concrete class/file name with `rg` if the repository has moved it;
 report missing implementation rather than inventing a safety guarantee.
 
+## Spot execution extension
+
+Read [Infrastructure guidance](../../../TradingBot.Infrastructure/AGENTS.md).
+For combined work use the strategy review too and run the All scope once.
+Trace the [shared spot example](../../../docs/CODEX_REVIEWS.md#spot-review-example)
+through the proposed order path and report unimplemented checks explicitly.
+
+- Match venue, environment, account and symbol to the persisted intent.
+  Verify demo-only routing and required flags before submission. A missing
+  flag or timeout must never trigger a production retry. Distinguish exchange
+  resets from confirmed liquidation or cancellation.
+- Reconstruct net inventory from unique fills and actual commissions per asset.
+  Compare free, held and reserved amounts. Check whether a late base-asset
+  commission changes the sellable quantity. Round down, recheck minimum value
+  and carry dust as inventory. Do not borrow, double reserve or oversell.
+- Simulate a disconnect between a partial fill and its acknowledgement. On
+  restart reconcile history, open orders, locks, balances and existing protection
+  before resuming. Verify venue-specific OCO behavior, user-stream expiry, timer
+  races and protection gaps. If coverage cannot be established, block further
+  entries and surface the unresolved exposure. Never assume IBKR bracket rules.
+
 ## Existing checks
 
-Run `./scripts/verify-review-checks.ps1 -Scope Orders`. Read the relevant production
+For execution-only checks run `./scripts/verify-review-checks.ps1 -Scope Orders`. Read the relevant production
 paths and assertions; the script selects the existing suites, including:
 
+- `TickMarketDataTests`, `MarketDataSubscriptionHostedServiceTests` and
+  `ForexFeedConsistencyTests` for current subscription and feed failures,
 - `OrderManagerTests` (duplicate/concurrent submit, partial fills, late fees,
   cancellation confirmation and rejected bracket children);
 - `PaperFlowEndToEndTests.DisconnectAfterBrokerAcceptance_RestartCannotDuplicateEntry`

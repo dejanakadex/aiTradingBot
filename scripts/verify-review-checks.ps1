@@ -12,6 +12,8 @@ New-Item -ItemType Directory -Path $runRoot -Force | Out-Null
 
 # Existing tests only. No Web host, broker, operational DB or dataset input.
 $strategy = @(
+    'TickMarketDataTests', 'MarketDataSubscriptionHostedServiceTests', 'ShortAggregateTests',
+    'ForexInstrumentConfigurationTests', 'ForexFeedConsistencyTests',
     'ParquetMarketDatasetStoreTests', 'ParquetManifestJournalTests', 'CanonicalMarketDataTests', 'MarketSnapshotServiceTests',
     'FeatureEngineTests', 'ForexFeatureTests', 'ForexClockSkewTests', 'ForexDatasetSnapshotTests',
     'ForexDatasetReviewTests', 'ForexDatasetDerivationTests', 'ForexCollectionStreamAuditTests',
@@ -21,6 +23,7 @@ $strategy = @(
     'ResearchEvaluationServiceTests', 'NumericalModelServiceTests', 'StockCompatibilityBaselineTests', 'ForexWatermarkIndexTests'
 )
 $orders = @(
+    'TickMarketDataTests', 'MarketDataSubscriptionHostedServiceTests',
     'OrderManagerTests', 'FakeIbkrOrderLifecycleTests', 'IbkrForexLifecycleAdapterTests',
     'IbkrConnectionServiceTests', 'BrokerStateReconciliationTests', 'TradingExecutionGuardTests',
     'ExitManagementServiceTests', 'ExitManagementHostedServiceTests', 'CompletedTradeAnalysisTests',
