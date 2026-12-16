@@ -1,5 +1,7 @@
 # Implementation status
 
+**16.12.2026. u 09:31 Zagreb.** [Prikupljanje EUR/USD ponovno radi](N5_DATASET_READINESS.md) nakon ponovnog pokretanja paper TWS-a. Kolektor je sam obnovio pretplatu. Potvrđena je podudarnost tickova s L1 unutar tolerancije i nastavak upisa u Parquet i SQLite. N5 v6 ostaje bez prolaza zbog jutarnjeg prekida.
+
 **16.12.2026. u 09:28 Zagreb.** [Validacija N5 v6](N5_DATASET_READINESS.md) ne može proći dnevni kriterij. Prihvatljivi tickovi nedostaju od 06:02, a u fiksnom dnevnom prozoru preostaje najviše 94,13 % zdravih barova. TWS i kolektor rade, zaštita odbija neispravne cijene. [Dokaz](evidence/n5-v6-validation-gap-2026-12-16.json) čuva izvorne razloge prekida. Nema promjene rezervacije, završnog skupa ili načina rada.
 
 **15.12.2026. u 23:59 Zagreb.** [Oporavak EUR/USD](evidence/n5-v6-postlogin-2026-12-15.json) potvrđen nakon ponovne prijave u paper TWS. ModelOps je na zasebnom večernjem uzorku potvrdio 919 parova i istovjetan kanonski hash. Opaženo je povremeno zastarijevanje kotacija. Prekid od 11 min 8 s ostaje u pokrivenosti treninga. Dnevni prozor validacije počinje 16.12. u 09:00. Nema promjene kolektora, pravila, rezervacija, modela ni naloga.

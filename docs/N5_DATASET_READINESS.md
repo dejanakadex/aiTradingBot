@@ -1,5 +1,11 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
+## Oporavak prikupljanja 16.12.2026. u 09:31 Zagreb
+
+Novi paper TWS pokrenut je u 09:30:11. Isti kolektor (PID 13672) automatski je obnovio pretplatu. Log bilježi WarmingUp u 09:31:28,241 i Healthy u 09:31:30,475 nakon provjere L1. U SQLiteu 411 povezanih zapisa pokriva jedan prekid od 06:02:19,500 do 09:31:30,476 (3 h 29 min 11 s). U 09:31:49 API je prihvatio 427 parova. Provjera SHA-256 osam novih Parquet datoteka prema manifestu potvrdila je 427 bid i 427 ask redaka. Novi istraživački zapisi vidljivi su u SQLiteu. Nema naloga ni izvršenja.
+
+Oporavak nakon ponovnog pokretanja TWS-a ostavlja uzrok pogrešnih cijena otvorenim. Izgubljeni interval ostaje u evidenciji. Odluka o dnevnoj validaciji v6 ostaje ista.
+
 ## N5 v6, prekid na početku validacije 16.12.2026.
 
 **Dnevna validacija ne može dosegnuti 95 %.** Od 09:00 do 09:28:11 Zagreb 56 uzastopnih zapisa u SQLiteu pokriva jedan neprekinuti gubitak tickova. [Dokaz i granica pokrivenosti](evidence/n5-v6-validation-gap-2026-12-16.json) obuhvaćaju 338 cijelih izgubljenih intervala od 5 s. Čak i uz savršen nastavak do 17:00 ostaje najviše 5.421/5.759 (94,13 %), a funkcija `thresholds` u `scripts/check_n5_session.py` zahtijeva 5.472. To je gornja granica. Vrijeme presjeka nije vrijeme oporavka.
