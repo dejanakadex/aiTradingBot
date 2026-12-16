@@ -1,31 +1,50 @@
 # aiTradingBot development and reviews
 
-- Check branch, HEAD and local changes first; preserve unrelated work. Shared branch
-  is `trading-bot-v2`; do not reset or force-push it. Read README.md and the latest
-  entries in docs/V2_PLAN.md, docs/IMPLEMENTATION_STATUS.md and docs/PROJECT_REVIEW.md.
-- Extend the existing .NET 10 / Blazor / EF Core SQLite / Parquet / ML.NET engine.
-  Use global.json and the pinned official IBKR dependency in third_party/ibkr.
-  Preserve multi-instrument stock and FX behavior. Do not substitute a new simulator.
-- Use [strategy-validation](.agents/skills/strategy-validation/SKILL.md) for strategy,
-  data/feature/label, replay or backtest validation; invoke as `$strategy-validation`.
-  Use [order-execution-review](.agents/skills/order-execution-review/SKILL.md) for
-  execution, fills, exits or reconnect/reconciliation reviews; invoke as
-  `$order-execution-review`. Cross-cutting changes can need both.
-- Repeatable offline checks: `./scripts/verify-review-checks.ps1 -Scope All`
-  (or Strategy / Orders). See [procedure and limitations](docs/CODEX_REVIEWS.md).
-  CI still runs the full solution tests. Report exact scope and test results.
-- Reviews do not authorize broker calls or orders. Do not restart/publish over the
-  active collector, alter its DB/settings, change trading mode/model approvals, or
-  mutate reserved research data as a side effect of review/development tooling.
-  For authorized research use new isolated outputs and the existing ModelOps engine.
-- Read docs/N5_DATASET_READINESS.md before research work. Preserve predeclared splits,
-  untouched holdout, source timestamps, coverage gaps and rule-observation history.
-  Never relax acceptance criteria after observing results to obtain a pass.
-- Distinguish implemented, locally simulated, shadow-observed and actual IBKR paper
-  evidence. Tests/builds do not establish profit or live/paper execution readiness.
-  Keep live trading disabled; short execution requires its own authorized scope.
-- Use the OpenAI Docs MCP for OpenAI/Codex API or configuration questions when
-  available; otherwise use official OpenAI documentation and report the limitation.
-  Its project configuration is .codex/config.toml. Never store credentials there.
-- Update relevant docs/status with completed changes, checks and limitations; make
-  a clear commit for the authorized point. Keep runtime data and secrets out of Git.
+## Work on one approved point at a time
+
+1. Check branch, HEAD and local changes first. Preserve other work. The shared
+   branch is `trading-bot-v2`. Never reset or force-push it. Check both worktrees
+   before integrating a detached commit. Use a clean fast-forward only.
+2. Read [README](README.md) and the latest entries in [plan](docs/V2_PLAN.md),
+   [status](docs/IMPLEMENTATION_STATUS.md) and [review](docs/PROJECT_REVIEW.md).
+   Follow the approved point's acceptance criteria. Check implementation before
+   treating an old plan, example or status entry as current behavior.
+3. All paths and commands below start at the repository root. Read the relevant
+   local guides before working on their areas, even when starting at the root.
+   When starting in a subdirectory, use the same checks. Read both for mixed work.
+   - Adapters, collection, risk and execution → `TradingBot.Infrastructure/AGENTS.md` when present.
+   - Research, datasets, replay and model operations → `TradingBot.ModelOps/AGENTS.md` when present.
+   - For the planned spot extension consult [K plan](docs/CRYPTO_PLAN.md).
+4. Report the exact checks, failures, unverified assumptions and evidence level.
+   Update relevant documentation and status. Review the diff, stage only the
+   point's files and make a clear commit. Keep runtime data and secrets out of Git.
+
+## Choose the scope
+
+| Task | Procedure |
+|---|---|
+| Planning or documentation | Check source paths, links, examples and `git diff --check`. No application startup. |
+| Code or test changes | Use [global.json](global.json), .NET 10 and the pinned official DLL in `third_party/ibkr`. Run relevant offline tests and stock/FX regressions. CI runs the full solution. No broker connection required. |
+| Requested public data research | Use permitted public read-only sources. Record venue, environment, UTC window, units, gaps and provenance. No credentials, account access or orders. |
+| External demo or IBKR paper | Requires its own approved scope. Verify account environment and permitted actions before connecting. A read-only check never authorizes orders. Follow the relevant protocol, including [FX paper](docs/FX12_PAPER_PROTOCOL.md) for FX. |
+
+Use [the review procedure](docs/CODEX_REVIEWS.md) and existing tests.
+- Data, features, labels, strategies, replay and backtests → [$strategy-validation](.agents/skills/strategy-validation/SKILL.md) and `./scripts/verify-review-checks.ps1 -Scope Strategy`.
+- Orders, fills, exits, reconnect and reconciliation → [$order-execution-review](.agents/skills/order-execution-review/SKILL.md) and `./scripts/verify-review-checks.ps1 -Scope Orders`.
+- Work spanning both → use both guides and run `./scripts/verify-review-checks.ps1 -Scope All` once.
+
+## Shared boundaries
+
+- Extend Blazor, EF Core SQLite, Parquet, ML.NET and the existing simulator.
+  Preserve multi-instrument stock and FX behavior, arbitration, risk and lifecycle.
+- Reviews and development tooling must not restart or publish over the active
+  collector, change its DB/settings, trading mode or model approvals, or mutate
+  reserved data. Keep live disabled. Short execution requires separate authorization.
+- Read [N5](docs/N5_DATASET_READINESS.md) before research. Use isolated new outputs
+  and existing ModelOps. Preserve source times, coverage gaps, rule observations,
+  predeclared splits and untouched holdout. Never relax criteria after seeing results.
+- Separate implemented, simulated, public data, shadow, external demo and actual
+  IBKR paper evidence. Tests alone cannot establish profit or trading readiness.
+- For OpenAI/Codex API or configuration questions use OpenAI Docs MCP when available.
+  Otherwise use official OpenAI documentation and report the limitation.
+  Keep [.codex/config.toml](.codex/config.toml) free of credentials.
