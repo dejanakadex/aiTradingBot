@@ -1,5 +1,13 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
+## N5 v6, prekid na početku validacije 16.12.2026.
+
+**Dnevna validacija ne može dosegnuti 95 %.** Od 09:00 do 09:28:11 Zagreb 56 uzastopnih zapisa u SQLiteu pokriva jedan neprekinuti gubitak tickova. [Dokaz i granica pokrivenosti](evidence/n5-v6-validation-gap-2026-12-16.json) obuhvaćaju 338 cijelih izgubljenih intervala od 5 s. Čak i uz savršen nastavak do 17:00 ostaje najviše 5.421/5.759 (94,13 %), a funkcija `thresholds` u `scripts/check_n5_session.py` zahtijeva 5.472. To je gornja granica. Vrijeme presjeka nije vrijeme oporavka.
+
+Isti TWS proces radi od 15.12. u 23:54:42. Posljednji prihvaćeni tick bio je u 06:02:18. Oko 06:02:20 zabilježeni su 2105, 10182 i 2106, zatim nedostupna L1 cijena i neispravni BidAsk parovi. Poruke 1100 i 1102 oko 06:28 nisu vratile valjane tickove. U 09:28:11 tick je −0,00128/−0,00127 uz L1 1,07278/1,07280. Zaštita odbija parove. Mjesto nastanka pogrešne cijene nije utvrđeno.
+
+Zaseban noćni `fx-snapshot` i `fx-collection-stream-audit` od 00 do 09 Zagreb uz SQLite prekide u `TestResults/n5-v6-night-20261216` potvrđuju 117.877 potpunih parova, bez duplikata, jedan potisnut zbog prekida. Prekid je kontinuiran od 06:02:19,500. Oba dnevna trening prozora zadržavaju prethodne ocjene. N5 ostaje otvoren. Rezervacija v6 i završni skup ostaju netaknuti, bez odabira zamjenskog dana, treninga ili naloga.
+
 ## Oporavak nakon večernje prijave, 15.12.2026.
 
 Isti kolektor (c085d41, PID 13672) ponovno se pretplatio na EUR/USD nakon prijave u paper TWS. Nepokriveni interval započeo je u 23:44:56,145 Zagreb, veza se vratila oko 23:55:52, a usporedba s L1 potvrdila je cijene u 23:56:04,163. Ukupno 11 min 8 s. Sva tri dijela prekida ostaju u SQLiteu i u [večernjem izvještaju](evidence/n5-v6-postlogin-2026-12-15.json). U 23:59:24 lokalni API je Healthy i upisi napreduju. Nadzor je u pojedinim ranijim provjerama zabilježio Stale zbog razmaka između osvježenja. Takve cijene nisu odobrene za uporabu.

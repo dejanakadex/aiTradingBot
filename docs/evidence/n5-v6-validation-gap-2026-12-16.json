@@ -1,0 +1,311 @@
+{
+  "scope": "N5 v6 validation daylight coverage upper bound only. No full-day audit, strategy results or holdout access.",
+  "sourceCommit": "bb27f7a1ed25d1ba74dd19846f3b3c3ea394fc29",
+  "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+  "planSha256": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6",
+  "configSha256": "44D088598447B0BF6AADBCECD6754C2BA0DEF9B247BD3530264814BEF6EE55D7",
+  "nightTrainingSample": {
+    "fromUtc": "2026-12-15T23:00:00Z",
+    "toUtc": "2026-12-16T08:00:00Z",
+    "manifestSha256": "553EA33FB955C35B054C99C81A7EB72B2A9A53E4923DA7FA47B21A20FCAF404C",
+    "canonicalSha256": "e7089cd4b7666a99db95861a6759ca986482a77167c2ff1aea01dd44b63f14a5",
+    "eventCount": 235754,
+    "completeHealthyPairs": 117877,
+    "duplicateEvents": 0,
+    "coverageSuppressedPairs": 1,
+    "usableQuoteMinutes": 363
+  },
+  "nightAuditSha256": "1F54B92EFB7AFF77FADF184A65C95B9DB65052A19CC9D340EEAE1FC55A279DB5",
+  "nightCoverageSha256": "A407467CDB90DDF5BFD447993925E60084E7746AC92A11AC005E14E292EF808B",
+  "validationDaylightFromUtc": "2026-12-16T08:00:00Z",
+  "validationDaylightToExclusiveUtc": "2026-12-16T16:00:00Z",
+  "source": "Operational SQLite TickCoverageGapRecords. Continuous intervals clipped to the checked validation prefix. End is the evidence cutoff, not a recovery.",
+  "coverage": [
+    {
+      "startUtc": "2026-12-16T08:00:00Z",
+      "endUtc": "2026-12-16T08:00:51.2604421Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:00:51.2604421Z",
+      "endUtc": "2026-12-16T08:00:51.6706015Z",
+      "reason": "FX tick pair invalid: bid=0, ask=1E-05."
+    },
+    {
+      "startUtc": "2026-12-16T08:00:51.6706015Z",
+      "endUtc": "2026-12-16T08:01:51.7538204Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:01:51.7538204Z",
+      "endUtc": "2026-12-16T08:01:52.0091725Z",
+      "reason": "FX tick pair invalid: bid=-2E-05, ask=-1E-05."
+    },
+    {
+      "startUtc": "2026-12-16T08:01:52.0091725Z",
+      "endUtc": "2026-12-16T08:02:52.0285134Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:02:52.0285134Z",
+      "endUtc": "2026-12-16T08:02:52.4807675Z",
+      "reason": "FX tick pair invalid: bid=-0.00012, ask=-0.00011."
+    },
+    {
+      "startUtc": "2026-12-16T08:02:52.4807675Z",
+      "endUtc": "2026-12-16T08:03:52.5399763Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:03:52.5399763Z",
+      "endUtc": "2026-12-16T08:03:52.9932064Z",
+      "reason": "FX tick pair invalid: bid=-0.00017, ask=-0.00017."
+    },
+    {
+      "startUtc": "2026-12-16T08:03:52.9932064Z",
+      "endUtc": "2026-12-16T08:04:53.0080272Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:04:53.0080272Z",
+      "endUtc": "2026-12-16T08:04:53.2934135Z",
+      "reason": "FX tick pair invalid: bid=-0.00022, ask=-0.00022."
+    },
+    {
+      "startUtc": "2026-12-16T08:04:53.2934135Z",
+      "endUtc": "2026-12-16T08:05:53.3117286Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:05:53.3117286Z",
+      "endUtc": "2026-12-16T08:05:54.3461872Z",
+      "reason": "FX tick pair invalid: bid=-0.00034, ask=-0.00034."
+    },
+    {
+      "startUtc": "2026-12-16T08:05:54.3461872Z",
+      "endUtc": "2026-12-16T08:06:54.3759752Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:06:54.3759752Z",
+      "endUtc": "2026-12-16T08:06:54.8715786Z",
+      "reason": "FX tick pair invalid: bid=-0.00032, ask=-0.00032."
+    },
+    {
+      "startUtc": "2026-12-16T08:06:54.8715786Z",
+      "endUtc": "2026-12-16T08:07:54.8992749Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:07:54.8992749Z",
+      "endUtc": "2026-12-16T08:07:56.6692261Z",
+      "reason": "FX tick pair invalid: bid=-0.00055, ask=-0.00054."
+    },
+    {
+      "startUtc": "2026-12-16T08:07:56.6692261Z",
+      "endUtc": "2026-12-16T08:08:56.6929269Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:08:56.6929269Z",
+      "endUtc": "2026-12-16T08:08:58.0778992Z",
+      "reason": "FX tick pair invalid: bid=-0.00055, ask=-0.00055."
+    },
+    {
+      "startUtc": "2026-12-16T08:08:58.0778992Z",
+      "endUtc": "2026-12-16T08:09:58.0924922Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:09:58.0924922Z",
+      "endUtc": "2026-12-16T08:09:58.718929Z",
+      "reason": "FX tick pair invalid: bid=-0.00055, ask=-0.00055."
+    },
+    {
+      "startUtc": "2026-12-16T08:09:58.718929Z",
+      "endUtc": "2026-12-16T08:10:58.7476006Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:10:58.7476006Z",
+      "endUtc": "2026-12-16T08:10:59.0227876Z",
+      "reason": "FX tick pair invalid: bid=-0.00099, ask=-0.00097."
+    },
+    {
+      "startUtc": "2026-12-16T08:10:59.0227876Z",
+      "endUtc": "2026-12-16T08:11:59.0468612Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:11:59.0468612Z",
+      "endUtc": "2026-12-16T08:11:59.6600763Z",
+      "reason": "FX tick pair invalid: bid=-0.00095, ask=-0.00095."
+    },
+    {
+      "startUtc": "2026-12-16T08:11:59.6600763Z",
+      "endUtc": "2026-12-16T08:12:59.6854381Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:12:59.6854381Z",
+      "endUtc": "2026-12-16T08:13:00.7048539Z",
+      "reason": "FX tick pair invalid: bid=-0.00081, ask=-0.0008."
+    },
+    {
+      "startUtc": "2026-12-16T08:13:00.7048539Z",
+      "endUtc": "2026-12-16T08:14:00.7187506Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:14:00.7187506Z",
+      "endUtc": "2026-12-16T08:14:01.3361137Z",
+      "reason": "FX tick pair invalid: bid=-0.00096, ask=-0.00096."
+    },
+    {
+      "startUtc": "2026-12-16T08:14:01.3361137Z",
+      "endUtc": "2026-12-16T08:15:01.3602326Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:15:01.3602326Z",
+      "endUtc": "2026-12-16T08:15:01.9947384Z",
+      "reason": "FX tick pair invalid: bid=-0.00108, ask=-0.00106."
+    },
+    {
+      "startUtc": "2026-12-16T08:15:01.9947384Z",
+      "endUtc": "2026-12-16T08:16:02.0060773Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:16:02.0060773Z",
+      "endUtc": "2026-12-16T08:16:02.6327204Z",
+      "reason": "FX tick pair invalid: bid=-0.00115, ask=-0.00114."
+    },
+    {
+      "startUtc": "2026-12-16T08:16:02.6327204Z",
+      "endUtc": "2026-12-16T08:17:02.6502199Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:17:02.6502199Z",
+      "endUtc": "2026-12-16T08:17:03.1858659Z",
+      "reason": "FX tick pair invalid: bid=-0.00103, ask=-0.00103."
+    },
+    {
+      "startUtc": "2026-12-16T08:17:03.1858659Z",
+      "endUtc": "2026-12-16T08:18:03.2120901Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:18:03.2120901Z",
+      "endUtc": "2026-12-16T08:18:04.8628853Z",
+      "reason": "FX tick pair invalid: bid=-0.00096, ask=-0.00096."
+    },
+    {
+      "startUtc": "2026-12-16T08:18:04.8628853Z",
+      "endUtc": "2026-12-16T08:19:04.8849448Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:19:04.8849448Z",
+      "endUtc": "2026-12-16T08:19:05.0849737Z",
+      "reason": "FX tick pair invalid: bid=-0.00088, ask=-0.00088."
+    },
+    {
+      "startUtc": "2026-12-16T08:19:05.0849737Z",
+      "endUtc": "2026-12-16T08:20:05.0967913Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:20:05.0967913Z",
+      "endUtc": "2026-12-16T08:20:05.8594334Z",
+      "reason": "FX tick pair invalid: bid=-0.00108, ask=-0.00107."
+    },
+    {
+      "startUtc": "2026-12-16T08:20:05.8594334Z",
+      "endUtc": "2026-12-16T08:21:05.8876509Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:21:05.8876509Z",
+      "endUtc": "2026-12-16T08:21:06.0861855Z",
+      "reason": "FX tick pair invalid: bid=-0.00129, ask=-0.00129."
+    },
+    {
+      "startUtc": "2026-12-16T08:21:06.0861855Z",
+      "endUtc": "2026-12-16T08:22:06.0982178Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:22:06.0982178Z",
+      "endUtc": "2026-12-16T08:22:06.2813046Z",
+      "reason": "FX tick pair invalid: bid=-0.00116, ask=-0.00115."
+    },
+    {
+      "startUtc": "2026-12-16T08:22:06.2813046Z",
+      "endUtc": "2026-12-16T08:23:06.2909872Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:23:06.2909872Z",
+      "endUtc": "2026-12-16T08:23:06.4460683Z",
+      "reason": "FX tick pair invalid: bid=-0.00096, ask=-0.00095."
+    },
+    {
+      "startUtc": "2026-12-16T08:23:06.4460683Z",
+      "endUtc": "2026-12-16T08:24:06.4620362Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:24:06.4620362Z",
+      "endUtc": "2026-12-16T08:24:07.1096495Z",
+      "reason": "FX tick pair invalid: bid=-0.00104, ask=-0.00104."
+    },
+    {
+      "startUtc": "2026-12-16T08:24:07.1096495Z",
+      "endUtc": "2026-12-16T08:25:07.1332482Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:25:07.1332482Z",
+      "endUtc": "2026-12-16T08:25:08.4769471Z",
+      "reason": "FX tick pair invalid: bid=-0.0011, ask=-0.0011."
+    },
+    {
+      "startUtc": "2026-12-16T08:25:08.4769471Z",
+      "endUtc": "2026-12-16T08:26:08.5015045Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:26:08.5015045Z",
+      "endUtc": "2026-12-16T08:26:10.2811382Z",
+      "reason": "FX tick pair invalid: bid=-0.00121, ask=-0.0012."
+    },
+    {
+      "startUtc": "2026-12-16T08:26:10.2811382Z",
+      "endUtc": "2026-12-16T08:27:10.3025045Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:27:10.3025045Z",
+      "endUtc": "2026-12-16T08:27:10.8826Z",
+      "reason": "FX tick pair invalid: bid=-0.00115, ask=-0.00115."
+    },
+    {
+      "startUtc": "2026-12-16T08:27:10.8826Z",
+      "endUtc": "2026-12-16T08:28:10.8981514Z",
+      "reason": "Tick coverage unknown during process or broker interruption; minute bars do not repair ticks."
+    },
+    {
+      "startUtc": "2026-12-16T08:28:10.8981514Z",
+      "endUtc": "2026-12-16T08:28:11.3892578Z",
+      "reason": "FX tick pair invalid: bid=-0.00128, ask=-0.00127."
+    }
+  ],
+  "thresholdSource": "scripts/check_n5_session.py thresholds",
+  "expectedFinalBars": 5759,
+  "minimumHealthyFinalBars": 5472,
+  "minimumMissingBars": 338,
+  "maximumHealthyFinalBars": 5421,
+  "canMeetDaylightThreshold": false
+}
