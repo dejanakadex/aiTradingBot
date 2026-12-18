@@ -1,5 +1,11 @@
 # N3 — dijagnostika i pouzdanost prikupljanja
 
+## Presjek pri pauzi 18.12.2026.
+
+U [završnom zapisu](evidence/fx-pause-final-2026-12-18.json) polje `nightStorage` sažima 503 izvještaja objavljena od 00 do 09 h po Zagrebu. Najsporiji upis od 22.929 ms uključuje 22.857 ms u fazi `ManifestWrite`, a najveće vrijeme od ulaska u red do trajnog zapisa je 27.940 ms. Nema prijavljenih grešaka upisa. Ti podaci ne izdvajaju uzrok čekanja unutar faze niti dokazuju zastoj SQLitea.
+
+Pri [pauziranju kolektora](FX_PAUSE_2026-12.md) poslije rezervacije zabilježeni su i nepotpun par te istek čekanja na zaključavanje u `MarketDataQualityService.StopAsync`. Prvi događaj prethodi zahtjevu za gašenje. Za buduću provjeru odvojeno mjeriti čekanje na zaključavanje, pisanje manifesta i gašenje s punim redom na izoliranoj kopiji. Zadržati provjere integriteta.
+
 ## Odluka 15.12.2026. — otvoreni tehnički dug
 
 N3 više ne odgađa offline N5–N7 na zasebno provjerenim ulazima. Prihvat od 23.11. odnosi se na tadašnju verziju i opterećenje. Novija mjerenja padaju na postojećim pragovima. Dug ponovno pregledati pri završetku N5 kruga, nakon promjene pohrane ili novog incidenta i prije dopuštanja paper naloga. Usporediti dnevnu sesiju i puni prirodni checkpoint, uključujući prekide, red tickova, obradu, trajnost upisa i paritet značajki. Ne ublažavati kriterije.

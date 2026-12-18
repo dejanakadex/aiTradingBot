@@ -1,0 +1,498 @@
+{
+  "scope": "Local operational checks and daylight data quality only. No holdout prices, labels or outcomes evaluated. No orders, model selection or changes to the reservation.",
+  "codeCommit": "5445781",
+  "checkedAtUtc": "2026-12-18T14:23:24.503353+00:00",
+  "cutoffUtc": "2026-12-18T08:00:00Z",
+  "planSha256": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6",
+  "rulesValidThroughUtc": "2026-12-16T17:01:07.282980Z",
+  "verifiedPriorInventory": 26,
+  "sessionGaps": {
+    "validationDay": {
+      "fromUtc": "2026-12-16T08:00:00Z",
+      "toExclusiveUtc": "2026-12-16T16:00:00Z",
+      "records": 60,
+      "continuousGaps": 1,
+      "seconds": 1890.476,
+      "intervals": [
+        {
+          "startUtc": "2026-12-16T08:00:00Z",
+          "endUtc": "2026-12-16T08:31:30.4759452Z",
+          "seconds": 1890.476
+        }
+      ]
+    },
+    "validationNight": {
+      "fromUtc": "2026-12-16T16:00:00Z",
+      "toExclusiveUtc": "2026-12-17T08:00:00Z",
+      "records": 56,
+      "continuousGaps": 18,
+      "seconds": 31898.511,
+      "intervals": [
+        {
+          "startUtc": "2026-12-16T19:00:14.5398224Z",
+          "endUtc": "2026-12-16T19:00:34.956544Z",
+          "seconds": 20.417
+        },
+        {
+          "startUtc": "2026-12-16T19:05:02.7750194Z",
+          "endUtc": "2026-12-16T19:05:21.9223001Z",
+          "seconds": 19.147
+        },
+        {
+          "startUtc": "2026-12-16T19:08:38.6217708Z",
+          "endUtc": "2026-12-16T19:09:01.2121656Z",
+          "seconds": 22.59
+        },
+        {
+          "startUtc": "2026-12-16T19:09:11.7488563Z",
+          "endUtc": "2026-12-16T19:09:36.7988157Z",
+          "seconds": 25.05
+        },
+        {
+          "startUtc": "2026-12-16T19:11:17.0159762Z",
+          "endUtc": "2026-12-16T19:11:39.125516Z",
+          "seconds": 22.11
+        },
+        {
+          "startUtc": "2026-12-16T19:12:11.8607347Z",
+          "endUtc": "2026-12-16T19:13:01.2802017Z",
+          "seconds": 49.419
+        },
+        {
+          "startUtc": "2026-12-16T19:13:26.3999104Z",
+          "endUtc": "2026-12-16T19:13:48.4070282Z",
+          "seconds": 22.007
+        },
+        {
+          "startUtc": "2026-12-16T19:18:31.7970651Z",
+          "endUtc": "2026-12-16T19:18:53.4325742Z",
+          "seconds": 21.636
+        },
+        {
+          "startUtc": "2026-12-16T19:29:11.7125024Z",
+          "endUtc": "2026-12-16T19:29:34.1317749Z",
+          "seconds": 22.419
+        },
+        {
+          "startUtc": "2026-12-16T19:31:26.6999098Z",
+          "endUtc": "2026-12-16T19:31:47.6031503Z",
+          "seconds": 20.903
+        },
+        {
+          "startUtc": "2026-12-16T19:39:02.7298101Z",
+          "endUtc": "2026-12-16T19:39:25.1949024Z",
+          "seconds": 22.465
+        },
+        {
+          "startUtc": "2026-12-16T19:50:58.007048Z",
+          "endUtc": "2026-12-16T19:51:22.3156245Z",
+          "seconds": 24.309
+        },
+        {
+          "startUtc": "2026-12-16T20:35:50.4666781Z",
+          "endUtc": "2026-12-16T20:36:14.4275185Z",
+          "seconds": 23.961
+        },
+        {
+          "startUtc": "2026-12-16T21:31:33.9151465Z",
+          "endUtc": "2026-12-16T21:32:34.1712632Z",
+          "seconds": 60.256
+        },
+        {
+          "startUtc": "2026-12-16T21:59:59.5438012Z",
+          "endUtc": "2026-12-16T22:00:00Z",
+          "seconds": 0.456
+        },
+        {
+          "startUtc": "2026-12-16T22:15:00Z",
+          "endUtc": "2026-12-16T22:15:45.161455Z",
+          "seconds": 45.161
+        },
+        {
+          "startUtc": "2026-12-16T22:35:46.2142907Z",
+          "endUtc": "2026-12-16T22:38:51.8423013Z",
+          "seconds": 185.628
+        },
+        {
+          "startUtc": "2026-12-16T22:44:57.2106737Z",
+          "endUtc": "2026-12-17T07:26:27.7873277Z",
+          "seconds": 31290.577
+        }
+      ]
+    },
+    "reservedDay": {
+      "fromUtc": "2026-12-17T08:00:00Z",
+      "toExclusiveUtc": "2026-12-17T16:00:00Z",
+      "records": 3,
+      "continuousGaps": 1,
+      "seconds": 26.096,
+      "intervals": [
+        {
+          "startUtc": "2026-12-17T10:28:59.7275493Z",
+          "endUtc": "2026-12-17T10:29:25.8235415Z",
+          "seconds": 26.096
+        }
+      ]
+    },
+    "reservedNight": {
+      "fromUtc": "2026-12-17T16:00:00Z",
+      "toExclusiveUtc": "2026-12-18T08:00:00Z",
+      "records": 24,
+      "continuousGaps": 9,
+      "seconds": 1740.408,
+      "intervals": [
+        {
+          "startUtc": "2026-12-17T21:31:45.8021651Z",
+          "endUtc": "2026-12-17T21:32:33.0999982Z",
+          "seconds": 47.298
+        },
+        {
+          "startUtc": "2026-12-17T21:59:59.4722979Z",
+          "endUtc": "2026-12-17T22:00:00Z",
+          "seconds": 0.528
+        },
+        {
+          "startUtc": "2026-12-17T22:15:00Z",
+          "endUtc": "2026-12-17T22:15:40.4627468Z",
+          "seconds": 40.463
+        },
+        {
+          "startUtc": "2026-12-17T22:15:41.2271285Z",
+          "endUtc": "2026-12-17T22:16:04.2990944Z",
+          "seconds": 23.072
+        },
+        {
+          "startUtc": "2026-12-17T22:16:05.4222063Z",
+          "endUtc": "2026-12-17T22:16:40.2564413Z",
+          "seconds": 34.834
+        },
+        {
+          "startUtc": "2026-12-17T22:17:15.2107721Z",
+          "endUtc": "2026-12-17T22:17:36.971949Z",
+          "seconds": 21.761
+        },
+        {
+          "startUtc": "2026-12-17T22:44:59.8587018Z",
+          "endUtc": "2026-12-17T23:08:46.4683358Z",
+          "seconds": 1426.61
+        },
+        {
+          "startUtc": "2026-12-18T05:02:32.3580477Z",
+          "endUtc": "2026-12-18T05:02:50.995494Z",
+          "seconds": 18.637
+        },
+        {
+          "startUtc": "2026-12-18T05:27:41.383701Z",
+          "endUtc": "2026-12-18T05:29:48.589361Z",
+          "seconds": 127.206
+        }
+      ]
+    },
+    "afterReservation": {
+      "fromUtc": "2026-12-18T08:00:00Z",
+      "toExclusiveUtc": "2026-12-18T14:10:00Z",
+      "records": 0,
+      "continuousGaps": 0,
+      "seconds": 0,
+      "intervals": []
+    }
+  },
+  "nightStorage": {
+    "scope": "Storage log windows emitted 00:00-09:00 Zagreb 18 December, not a row-level count within exact boundaries",
+    "windows": 503,
+    "rows": 485887,
+    "failures": 0,
+    "maxFlushMs": 22929.1099,
+    "maxEnqueueToDurableMs": 27940.4937,
+    "slowest": {
+      "AtUtc": "2026-12-18T00:44:59.5679471Z",
+      "Milliseconds": 22929.1099,
+      "Rows": 62,
+      "Failed": false,
+      "Phases": {
+        "DatasetWriteGate": 0.0018,
+        "ManifestRead": 1.0659,
+        "ParquetSerialize": 24.2425,
+        "ManifestWrite": 22857.108
+      }
+    }
+  },
+  "counts": {
+    "OrderRecords": 0,
+    "ExecutionRecords": 0,
+    "Trades": 0,
+    "NumericalModelRecords": 0,
+    "NumericalModelDecisionRecords": 0
+  },
+  "stop": {
+    "watchdog": {
+      "CheckedUtc": "2026-12-18T14:20:31.5455690Z",
+      "State": "Disabled",
+      "CanUsePrices": false
+    },
+    "watcherMatchesRepository": true,
+    "ctrlC": {
+      "targetPid": 13672,
+      "gracefulCtrlCSent": true
+    },
+    "maintenance": {
+      "StartedUtc": "2026-12-18T14:16:32.1404804Z",
+      "TargetPid": 13672,
+      "State": "Failed",
+      "WatcherRestored": true,
+      "Error": "Collector has not exited within 30 seconds; left untouched.",
+      "CompletedUtc": "2026-12-18T14:17:04.1559636Z"
+    },
+    "finalQueueDepth": 0,
+    "finalWriterFailures": 0,
+    "finalStorageReportLocal": "2026-12-18 15:17:05",
+    "finalQualityCheckpointConfirmed": false,
+    "shutdownError": "TaskCanceledException: MarketDataQualityService.StopAsync waiting for stream lock at MarketDataQualityCheckpoints.cs:273. No force kill.",
+    "lastSQLiteMatchesParquet": true,
+    "postReservationTailFromUtc": "2026-12-18T13:56:31Z",
+    "tailCheck": {
+      "files": 446,
+      "rows": 46341,
+      "pairs": 23170,
+      "bad": 1,
+      "unmatched": [
+        {
+          "DataType": "bid",
+          "ReceivedTimeUtc": "2026-12-18T14:16:05.7568263",
+          "EventTimeUtc": "2026-12-18T14:16:05",
+          "QualityStatus": "Healthy",
+          "CanPersist": true,
+          "QualityReason": "Event passed canonical quality checks."
+        }
+      ],
+      "last": [
+        {
+          "DataType": "bid",
+          "EventTimeUtc": "2026-12-18T14:17:02",
+          "ReceivedTimeUtc": "2026-12-18T14:17:03.4938375",
+          "hash": "E32484F4E89331B08595844D5C7DDAAC188711230796917B3496CCA73867F1BB"
+        },
+        {
+          "DataType": "ask",
+          "EventTimeUtc": "2026-12-18T14:17:02",
+          "ReceivedTimeUtc": "2026-12-18T14:17:03.4938375",
+          "hash": "842882ACCE08D6ACA0B8302FFF4E6D3A05BDF8CDF2D84945C5E9DEA47769FD61"
+        }
+      ]
+    },
+    "tailIncident": {
+      "fromUtc": "2026-12-18T14:15:00Z",
+      "toExclusiveUtc": "2026-12-18T14:17:06Z",
+      "records": 3,
+      "continuousGaps": 1,
+      "seconds": 22.325,
+      "intervals": [
+        {
+          "startUtc": "2026-12-18T14:16:05.7568263Z",
+          "endUtc": "2026-12-18T14:16:28.0814478Z",
+          "seconds": 22.325
+        }
+      ]
+    },
+    "journal": {
+      "headSha256": "1560709D10D496FAA3B49F8A2E4E1984821206020B4A986175D1DEFBAB400E7D",
+      "stateSha256": "4D168932D6C6F7E56EA5BBA03A2E2FA8244DF8AEB92B48403C27356DF24A6A64",
+      "depth": 222,
+      "checkpointSha256": "851ACF7EC2199FC8D6FF526FA0006B933D57D988B6DDF9F79DAEABA8DA0A5A79",
+      "updatedAtUtc": "2026-12-18T14:17:05.1556298Z",
+      "verifiedTailFiles": 464,
+      "verifiedTailRows": {
+        "bid": 23162,
+        "ask": 23161,
+        "bar": 20
+      },
+      "lastEventUtc": {
+        "bid": "2026-12-18T14:17:02Z",
+        "ask": "2026-12-18T14:17:02Z",
+        "bar": "2026-12-18T14:15:00Z"
+      }
+    },
+    "lastWatchdogCheck": {
+      "CheckedUtc": "2026-12-18T14:48:32.9459912Z",
+      "State": "Disabled",
+      "CanUsePrices": false
+    }
+  },
+  "n5Complete": false,
+  "canSendOrders": false,
+  "holdoutEvaluated": false,
+  "collectionPaused": true,
+  "validationAccepted": false,
+  "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+  "validationFolder": "TestResults/n5-v6-validation-20261216-final",
+  "modelOpsSha256": "F5EE6F5DB3A916C9A0DD9C85513DBA5FE7B2FE31012497C7DCEA48FDCE5B73A3",
+  "validationCommands": [
+    "fx-snapshot",
+    "fx-collection-stream-audit (4096)",
+    "fx-derive",
+    "fx-collection-stream-audit (2048)",
+    "fx-dataset-review",
+    "scripts/check_n5_session.py"
+  ],
+  "thresholds": {
+    "minMinutes": 360,
+    "minHealthyPercent": 95,
+    "expectedFinalWindows": 5759,
+    "minHealthyFinalBars": 5472
+  },
+  "sessions": [
+    {
+      "sessionStartUtc": "2026-12-14T08:00:00Z",
+      "partition": "training",
+      "planSha256": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6",
+      "configSha256": "46B588B7B6F13AAEAB35EB6BE2D574B5A527166DC3B50073C46C1DA3230671C9",
+      "derivedManifestSha256": "49DF8F15028BCA44C0F75798F6A513840B4508A7975E61F6898A8CD1A88EEA72",
+      "sourceManifestSha256": "1AE069DAB1E89FD811C23285E4089B4170237FE09CA6ACCBD655E76CAB82DC6A",
+      "countsMinutesFinalExpected": [
+        [
+          480,
+          5742,
+          5759
+        ],
+        [
+          480,
+          5742,
+          5759
+        ]
+      ],
+      "featureParity": true,
+      "excludedEvents": 0,
+      "pairs": 472006,
+      "unavailableRules": 0,
+      "daylightThresholdsMet": true,
+      "n5Complete": false,
+      "canSendOrders": false,
+      "scope": "Report consistency and daylight thresholds only. Review exclusions, features and actual labels separately."
+    },
+    {
+      "sessionStartUtc": "2026-12-15T08:00:00Z",
+      "partition": "training",
+      "planSha256": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6",
+      "configSha256": "C3213C7B8E149A279B7ED6C833FA0504FA9658F7DCF2B9274DDF0010289CDDD1",
+      "derivedManifestSha256": "C2FD7303B0B8E7F4BFDDB494087EE5ACEB6401EB74B8AB31FFB024C15CDCA89C",
+      "sourceManifestSha256": "74C59D330943884F660AD6EA380F8601B95453CDDDAA24495F3325DFFE4DCE5B",
+      "countsMinutesFinalExpected": [
+        [
+          480,
+          5728,
+          5759
+        ],
+        [
+          480,
+          5728,
+          5759
+        ]
+      ],
+      "featureParity": true,
+      "excludedEvents": 0,
+      "pairs": 371705,
+      "unavailableRules": 0,
+      "daylightThresholdsMet": true,
+      "n5Complete": false,
+      "canSendOrders": false,
+      "scope": "Report consistency and daylight thresholds only. Review exclusions, features and actual labels separately."
+    },
+    {
+      "sessionStartUtc": "2026-12-16T08:00:00Z",
+      "partition": "validation",
+      "planSha256": "DA0FA1D67CD0E5982CB40586A52281EF8432A0626B7F55A501E5B667BCD16EA6",
+      "configSha256": "44D088598447B0BF6AADBCECD6754C2BA0DEF9B247BD3530264814BEF6EE55D7",
+      "derivedManifestSha256": "4D506006E2E2F479B79D398DDE42E283CE7BD5ADDC1E3332944B67B92A580504",
+      "sourceManifestSha256": "6C06B9490FE879A89C3934F4B915D41C1A3C887A41D7E947410EDA436D01D0CA",
+      "countsMinutesFinalExpected": [
+        [
+          449,
+          5369,
+          5759
+        ],
+        [
+          449,
+          5369,
+          5759
+        ]
+      ],
+      "featureParity": true,
+      "excludedEvents": 0,
+      "pairs": 456337,
+      "unavailableRules": 0,
+      "daylightThresholdsMet": false,
+      "n5Complete": false,
+      "canSendOrders": false,
+      "scope": "Report consistency and daylight thresholds only. Review exclusions, features and actual labels separately."
+    }
+  ],
+  "validationSnapshot": {
+    "scope": "Derived immutable quote-file subset; original entry hashes preserved. Audit/replay filter range edges. No broker or database access.",
+    "instrumentId": "FX-CASH-EUR-USD-IDEALPRO",
+    "fromUtc": "2026-12-16T08:00:00Z",
+    "toUtc": "2026-12-16T16:00:00Z",
+    "files": 9788,
+    "manifestRows": 912830,
+    "sourceManifestSha256": "AB00D8BD692424AE58ADF1FDEDCBA5D0414CEFE7FD8A4038742D0FAD27A1CBCE",
+    "snapshotManifestSha256": "6C06B9490FE879A89C3934F4B915D41C1A3C887A41D7E947410EDA436D01D0CA",
+    "canSendOrders": false
+  },
+  "validationAudit": {
+    "eventCount": 912674,
+    "duplicateEvents": 0,
+    "completeHealthyPairs": 456337,
+    "rejectedDiagnosticEvents": 0,
+    "firstUsableReceivedUtc": "2026-12-16T08:31:30.4759453Z",
+    "lastUsableReceivedUtc": "2026-12-16T15:59:59.7073822Z",
+    "featureSha256": "46BF9E00EA8DB84FAE02B57C79D8964813E1AE989DAD4A361ABB2D1AFE646E6C",
+    "canonicalSha256": "565cb7fcc1425668f5548daa9fc0d22ebb7efe27fc55394959f187a3ae1f6a7e",
+    "5s": {
+      "intervalSeconds": 5,
+      "expectedFinalWindows": 5759,
+      "windowsWithoutQuotes": 377,
+      "observedWindowsWithoutFinalBar": 13,
+      "missingBarsWithFutureQuotes": 0,
+      "missingBarsWithStaleQuotes": 13,
+      "finalBars": 5369,
+      "maximumConsecutiveFeatureBars": 512,
+      "framesWithAtLeast26Bars": 5064,
+      "priceFeatureReadyFrames": 5064,
+      "longestEmptyRun": 377
+    }
+  },
+  "validationReportHashes": {
+    "snapshot.json": "10FF8D1E483C970CBF0032219034BDAEDF7486F7A25E38C7DE101587B9BE38D0",
+    "audit.json": "5B5A96D874BF8E0D1ADE18D0A2664D5A21DDCB18EBCC4D1E83CEB9F24BC8AA93",
+    "coverage.json": "C7D9FE04E5700B8481B367CDAB9CFBC5A6813A309189A4DBA3106857F1C4CE36",
+    "derivation.json": "16C913175E21827672761614994384C0EB313C6401E3CF87486CB2F2EE53CF74",
+    "derived-audit.json": "153A5C183479EE31A936AE4DEEBEE2A72A1D19B1F6ED2D17F7B491B7C3FD32F3",
+    "review.json": "B658BF42C03459A77D510612540AC4861B2F023BC5034802EDDEB0C3EF36CB6C",
+    "session-check.json": "07CCA73A993D7AA629BDACC618DD136CDE89C85A0FC79E371C0E676F451AC3EC",
+    "train-14.json": "244D901822AD2E45A191DF250EE338F4F6201F6DF249B161D1D87536FFFF6324",
+    "train-15.json": "E7FD32A2A9044B5694A6B6A4C3D0DABBC2F53A484342B2C5708624A1697CAB9E"
+  },
+  "offlineChecks": {
+    "sdk": "10.0.405",
+    "commit": "5445781d092a63a90eeff2f22fc96faccffa09b8",
+    "counts": {
+      "failed": 0,
+      "total": 526,
+      "passed": 526,
+      "executed": 526
+    },
+    "testAssemblySha256": "9C77206A53A5B688DDA76605C8EF6CE380BF986E66831E11BE0719305E64F5A5",
+    "ibkrAssemblySha256": "6CAA826F09F5C9860E1729FDAC95E7EAB4E58C9CE1F60DCDE09F4069C9BB8D3D",
+    "trxSha256": "DF65BD0E970E98F6C6519FDFCEBFB31B0556FD1EEFDDC8ED8CBD8C58CC2EEF2D"
+  },
+  "sqliteLocalBackup": {
+    "path": "data/fx-pause-20261218/trading-snapshot.db",
+    "bytes": 21428723712,
+    "quickCheck": true,
+    "foreignKeysOk": true,
+    "orders": 0,
+    "executions": 0,
+    "trades": 0,
+    "sha256": "5DD6F9C7E393E5C2E005E51F26814ED4BBAF2B31DBF24BDBDF14EDDBD7E940D7"
+  },
+  "finalChecksUtc": "2026-12-18T14:48:42.988688+00:00"
+}

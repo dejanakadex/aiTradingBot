@@ -1,5 +1,21 @@
 # N5 — zamrznuti podaci i unaprijed rezervirane vremenske podjele
 
+## N5 v6 zatvoren bez prolaza 18.12.2026.
+
+[Završni presjek](FX_PAUSE_2026-12.md) i [mjerenja](evidence/fx-pause-final-2026-12-18.json) odnose se na izvornu [rezervaciju v6](evidence/n5-reserved-splits-v6-2026-12-09.json). Sati su za Zagreb. Za dnevni prag trebaju barem 360 upotrebljivih minuta i 5.472 od 5.759 zdravih finalnih barova od 5 s (95 %).
+
+| Dan, 09–17 | Bid/ask parovi | Minute | Barovi od 5 s | Pokrivenost | Dnevni prag |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Trening 14.12. | 472.006 | 480 | 5.742 | 99,70 % | prolazi |
+| Trening 15.12. | 371.705 | 480 | 5.728 | 99,46 % | prolazi |
+| Validacija 16.12. | 456.337 | 449 | 5.369 | 93,23 % | ne prolazi |
+
+U validaciji nedostaju 103 zdrava bara do praga. SQLite bilježi neprekinutu prazninu od 09:00 do 09:31:30,476, a dnevni audit ukupno 377 prozora bez kotacija i 13 sa zastarjelim kotacijama. Devetnaesto opažanje pravila vrijedilo je do 16.12. u 18:01:07. Nema dokaza o nastavku valjanosti kroz ostatak rezervacije. Nisu naknadno dodavana opažanja, popunjavane rupe ili pomicane granice.
+
+Za 16.12. ModelOps je nad zasebnom snimkom izveo `fx-collection-stream-audit` sa serijama od 4.096 događaja, `fx-derive`, drugi audit s 2.048 događaja i `fx-dataset-review`. U oba prolaza isti su sažeci značajki i 912.674 događaja unutar intervala, bez duplikata ili izuzeća. Provjera `scripts/check_n5_session.py` vratila je 3 za validaciju jer prag nije dosegnut. Ponovljena provjera već spremljenih izvještaja treninga vratila je 0 za oba dana. To provjerava dosljednost ovih ulaza, bez zaključka o profitabilnosti.
+
+Za 17.12. do 18.12. u 09:00 pregledani su samo operativni podaci o prekidima i radu spremišta. Završni uzorak nije evaluiran. Nisu potvrđeni minimalni brojevi labela, stvarni završeci labela i razmaci za cijelu podjelu. Nema odabira ili odobrenja modela, nove rezervacije ni nastavka N5 po automatizmu.
+
 ## Oporavak prikupljanja 16.12.2026. u 09:31 Zagreb
 
 Novi paper TWS pokrenut je u 09:30:11. Isti kolektor (PID 13672) automatski je obnovio pretplatu. Log bilježi WarmingUp u 09:31:28,241 i Healthy u 09:31:30,475 nakon provjere L1. U SQLiteu 411 povezanih zapisa pokriva jedan prekid od 06:02:19,500 do 09:31:30,476 (3 h 29 min 11 s). U 09:31:49 API je prihvatio 427 parova. Provjera SHA-256 osam novih Parquet datoteka prema manifestu potvrdila je 427 bid i 427 ask redaka. Novi istraživački zapisi vidljivi su u SQLiteu. Nema naloga ni izvršenja.
