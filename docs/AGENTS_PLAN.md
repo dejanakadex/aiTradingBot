@@ -60,3 +60,7 @@ Lokalne upute prilagođene su projektu prema [Superpowers 7.1.0](https://github.
 [verification-before-completion](../.agents/skills/verification-before-completion/SKILL.md) traži dokaz za svaki kriterij. Prvo su pala dva testa u [test_review_checks.py](../scripts/tests/test_review_checks.py). Opseg Strategy nije uključivao `TradingSettingsTests`, a TRX s definicijom bez izvršenog testa prolazio je provjeru. [Skripta](../scripts/verify-review-checks.ps1) sada obuhvaća svih sedam klasa iz K1–K5 u Strategy i All te povezuje svaki prolaz s definicijom preko ID-a i prikazuje `passedByClass`. Obnova paketa koristi `-m:1` kao i build nakon neuspjeha paralelnog restorea u izoliranom okruženju.
 
 Provjera `python -m unittest discover -s scripts/tests -p test_review_checks.py -v` prošla je 6/6 s privremenim testnim dvojnicima. Obuhvaća i nepodudarnost broja rezultata, ishoda i ID-a. Stvarne offline rezultate bilježimo odvojeno u završnoj provjeri.
+
+### A9 · strukturirani pregled
+
+[independent-code-review](../.agents/skills/independent-code-review/SKILL.md) razdvaja predaju izmjene, pregled zahtjeva i provjeru mogućih kvarova od odgovora na nalaze. [Primjer za A8](CODEX_REVIEWS.md#requesting-and-receiving-review) koristi stvarni diff i slučaj pogrešno pripisanog rezultata. Autorov pregled nije neovisna potvrda. Uvođenje postupka ne pokreće dodatne agente.

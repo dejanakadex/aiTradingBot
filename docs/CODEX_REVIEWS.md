@@ -146,3 +146,21 @@ OpenAI Docs provides OpenAI documentation, not IBKR entitlements, market data or
 trading approval. Use official IBKR sources for broker rules. Offline tests,
 historical simulation, shadow evidence and real IBKR paper fills are distinct
 evidence levels; none by itself establishes profitability or live readiness.
+
+## Requesting and receiving review
+
+Use [independent-code-review](../.agents/skills/independent-code-review/SKILL.md)
+alongside the domain checks. A handoff can be a short message with the following fields.
+
+| Field | Example for review of A8 |
+|---|---|
+| Point and diff | A8, `git diff 5749f37 9dab866`. Review the selection and evidence checks only. |
+| Acceptance | Strategy and All cover all seven existing K1–K5 regression classes. Each selected class has a passed TRX result. |
+| Counterexample | A TRX definition exists for a class whose only result was attributed to another class. A green counter alone must fail this case. |
+| Evidence | Inspect the negative wrapper test, the real TRX and the counts in `summary.json`. Distinguish script fixtures from actual xUnit results. |
+| Out of scope | Spot implementation, collector changes, external services and trading approval. |
+
+Record the reviewer role, findings with locations and impact, unresolved criteria
+and verdict. For each response record the decision, supporting evidence and
+recheck revision. Use the label *self-review* for review by the implementer.
+This example supplies a handoff, not an independent sign-off.
