@@ -50,3 +50,7 @@ Lokalne upute prilagođene su projektu prema [Superpowers 7.1.0](https://github.
 ### A6 · sustavna dijagnostika
 
 [systematic-debugging](../.agents/skills/systematic-debugging/SKILL.md) traži prvi dokaz odstupanja, jednu provjerljivu hipotezu i izolirani pokus. Primjer iz N3 razlikuje čekanje na zaključavanje u `StopAsync`, spremanje stanja kvalitete i trajni zapis Parqueta. Provjeren je put kroz izvorni kod. Nije reproduciran zastoj niti je N3 zatvoren.
+
+### A7 · razvoj vođen testovima
+
+[test-driven-development](../.agents/skills/test-driven-development/SKILL.md) zahtijeva očekivani pad zbog ponašanja, popravak i ponovnu provjeru. Kod refaktoriranja čuva prolazni početni rezultat. Primjeri pokrivaju čekanje na događaj, stvarne učinke, kontrolne iznose i budući K1. U postojećim testovima pregledani su normalizacija postavki i čekanje na pretplate. Prva primjena slijedi u A8 na provjeri opsega.
