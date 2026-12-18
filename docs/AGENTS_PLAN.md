@@ -42,3 +42,11 @@ Skripta stvara novi lokalni proces Codex CLI za svaku početnu mapu. Pomoću `de
 | ModelOps | Korijen pa ModelOps | Istraživanje koristi Strategy i dva nova izlaza. Ne mijenjati pragove prema ishodima završnog uzorka. |
 
 Provjerena su tri početna konteksta. Nema učitavanja uputa susjednog projekta. Oba područja dijele ista pravila izolacije. Primjer iz A4 provjeren je decimalnim izračunom, a testovi rješenja pokrivaju sadašnji stock/FX kod. Buduće kripto provjere ostaju u [planu K](CRYPTO_PLAN.md).
+
+## A6–A11 · poboljšanja razvojnih postupaka
+
+Lokalne upute prilagođene su projektu prema [Superpowers 7.1.0](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills) uz [MIT licencu](../third_party/superpowers/LICENSE). Izvor je referenca. Nema globalne instalacije, automatskog stvaranja radnih stabala, pokretanja agenata ili novih ovisnosti bota. Svaka točka zadržava opseg i ovlasti iz [AGENTS.md](../AGENTS.md).
+
+### A6 · sustavna dijagnostika
+
+[systematic-debugging](../.agents/skills/systematic-debugging/SKILL.md) traži prvi dokaz odstupanja, jednu provjerljivu hipotezu i izolirani pokus. Primjer iz N3 razlikuje čekanje na zaključavanje u `StopAsync`, spremanje stanja kvalitete i trajni zapis Parqueta. Provjeren je put kroz izvorni kod. Nije reproduciran zastoj niti je N3 zatvoren.
