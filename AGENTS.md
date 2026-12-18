@@ -5,7 +5,7 @@
 1. Check branch, HEAD and local changes first. Preserve other work. The shared
    branch is `trading-bot-v2`. Never reset or force-push it. Check both worktrees
    before integrating a detached commit. Use a clean fast-forward only.
-2. Read [README](README.md) and the latest entries in [plan](docs/V2_PLAN.md),
+2. Read the [handoff](docs/PROJECT_HANDOFF.md), [README](README.md) and the latest entries in [plan](docs/V2_PLAN.md),
    [status](docs/IMPLEMENTATION_STATUS.md) and [review](docs/PROJECT_REVIEW.md).
    Follow the approved point's acceptance criteria. Check implementation before
    treating an old plan, example or status entry as current behavior.

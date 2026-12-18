@@ -11,6 +11,7 @@ The local end-to-end suite drives onboarding through protected exit with SQLite 
 
 ## Review and development plan
 
+- **[Start here when taking over the project](docs/PROJECT_HANDOFF.md).** The EUR/USD collector is paused. Use offline checks for development. K1 is the next planned change.
 - [Project guidance and verification](docs/AGENTS_PLAN.md) cover the [root](AGENTS.md),
   [Infrastructure](TradingBot.Infrastructure/AGENTS.md) and [ModelOps](TradingBot.ModelOps/AGENTS.md).
   Check all three starting directories with `./scripts/verify-agent-guidance.ps1`
@@ -30,12 +31,12 @@ Ongoing work uses one branch: `trading-bot-v2`.
 
 - [FX training feasibility](docs/N6_FEASIBILITY.md) — ModelOps `fx-feasibility` runs the existing replay with a simulated budget in a new local database. The command excludes validation and holdout data.
 
-- [Current completion audit and next steps (20 November 2026)](docs/NEXT_STEPS_2026-11-20.md) — remaining FX-12/replay/shadow/paper work, research acceptance criteria and deferred strategy/UI work. Implemented features do not establish profitability or real broker execution.
+- [Historical completion audit (20 November 2026)](docs/NEXT_STEPS_2026-11-20.md) — FX-12/replay/shadow/paper work, research acceptance criteria and deferred strategy/UI work. See the [latest status](docs/IMPLEMENTATION_STATUS.md) before resuming.
 - [FX price consistency guard](docs/FX_FEED_CONSISTENCY.md) — mandatory real-time L1/tick comparison, blocked suspect pairs, reconnect qualification and visible alerts. No trading enablement.
-- [N5 dataset preparation](docs/N5_DATASET_READINESS.md) — frozen evidence, continuous aggregate/feature audit, explicit immutable derivation (`fx-derive`) with a complete exclusion ledger and mandatory coverage, and predeclared future splits. Representative-session acceptance remains open; v4 failed its first day after collection stopped; [v5 reserves 8–11 December 2026](docs/evidence/n5-reserved-splits-v5-2026-12-07.json). No orders or model approval.
+- [N5 dataset preparation](docs/N5_DATASET_READINESS.md) — frozen evidence, aggregate and feature audits, immutable derivation (`fx-derive`), exclusions and coverage. The v6 validation day failed the coverage threshold. Keep the final holdout sealed. No new reservation, orders or model approval.
 
 - [Detailed project review](docs/PROJECT_REVIEW.md) — code findings, evidence, test gaps and verification limits (Croatian).
-- [Proposed v2 plan](docs/V2_PLAN.md) — implementation phases and acceptance criteria, pending confirmation (Croatian).
+- [V2 plan](docs/V2_PLAN.md) — implementation phases and acceptance criteria (Croatian).
 - [Additive EUR/USD plan](docs/EURUSD_READINESS.md) — FX-1 through FX-12, preserving stock support (Croatian).
 - [FX onboarding and shadow runbook](docs/FX11_ONBOARDING.md) — per-strategy evidence gates, `/instruments`, currency units and isolated read-only probe. The software is locally tested; actual model shadow and paper fills remain unverified.
 - [FX paper test preparation](docs/FX12_PAPER_PROTOCOL.md) — read-only ModelOps `fx-paper-preflight`, concrete prerequisites and bounded broker test protocol. FX-12 remains open; this check cannot submit orders.
@@ -60,13 +61,15 @@ section below.
 Prerequisites
 - .NET 10 SDK: https://dotnet.microsoft.com
 
-Restore, build and run the Blazor server frontend:
+For an offline checkout check, run from the repository root:
 
 ```powershell
-dotnet restore
-dotnet build
-dotnet run --project TradingBot.Web
+dotnet restore TradingBot.sln
+dotnet build TradingBot.sln -c Release --no-restore
+dotnet test TradingBot.sln -c Release --no-build --no-restore
 ```
+
+The Blazor host also starts background services. Use `dotnet run --project TradingBot.Web` only for a separately planned run with the intended environment and settings. Leave the paused collector and its recovery marker untouched.
 
 Health endpoint:
 
@@ -392,7 +395,7 @@ the current Git tree and does not erase earlier commits.
 
 ## Developer summary for Codex
 
-Purpose: continue implementing features, adapters, or tests. Use the following targeted files as entry points.
+Read [the handoff](docs/PROJECT_HANDOFF.md) and [repository instructions](AGENTS.md) first. Use the following targeted files as entry points.
 
 High-priority files to open for Codex:
 

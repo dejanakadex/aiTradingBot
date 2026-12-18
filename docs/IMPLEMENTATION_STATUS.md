@@ -1,5 +1,7 @@
 # Implementation status
 
+**18.12.2026. — [Primopredaja i pregled prostora](PROJECT_HANDOFF.md).** Usklađene su početne upute i poveznice na pauzu FX-a i K1. Potvrđena je učitanost uputa iz sva tri početna direktorija. Ponovno su provjereni SHA-256 obiju SQLite kopija od 11. i 18.12., trenutnog manifesta, 26 ranijih datoteka i devet izvještaja validacije. Popis kandidata za čišćenje je lokalan u `TestResults/space-audit-20261218/kandidati.csv` u Codex checkoutu. Nema brisanja, promjene operativnog stanja ili pokretanja aplikacije. Provjera sažetaka nije test vraćanja kopije.
+
 **18.12.2026. — [EUR/USD pauziran](FX_PAUSE_2026-12.md).** [N5 v6](N5_DATASET_READINESS.md) je zatvoren bez prolaza. Dnevni prag prošli su 14. i 15.12. Validacija 16.12. ima 449 minuta i 5.369/5.759 zdravih barova (93,23 %). Nema evaluacije završnog uzorka, naloga ili novog kruga. Kolektor je izašao bez prisilnog prekida, automatski oporavak je pauziran. Red pisanja je prazan, a završna kontrolna točka kvalitete nepotvrđena zbog isteka čekanja. [N3](N3_COLLECTION_LATENCY.md) ostaje otvoren. [K1](CRYPTO_PLAN.md) je sljedeća razvojna točka.
 
 Provjera na `5445781` uključuje [lokalne dokaze](evidence/fx-pause-final-2026-12-18.json) i `./scripts/verify-review-checks.ps1 -Scope All -SkipBuild` nad postojećim Release binarnim datotekama. Sažetak testnog DLL-a odgovara prethodnom buildu iz A4. Potvrđen je službeni IBKR DLL. Prošlo je 526/526 offline testova bez preskakanja (`TestResults/review-checks/5ebe822bc7fd492b87ed433e959c2c39`). Ova provjera ne potvrđuje brokerski ciklus.
