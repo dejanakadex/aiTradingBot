@@ -18,6 +18,16 @@ foreach ($scope in 'Strategy', 'Orders', 'All') {
     }
 }
 
+# Compare the root's promised guides with the files on disk and the CLI catalog.
+$skills = @(Get-ChildItem -LiteralPath (Join-Path $repo '.agents/skills') -Directory |
+    Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md') -PathType Leaf } |
+    ForEach-Object { $_.Name })
+$linked = @([regex]::Matches($guides['.'], '\(\.agents/skills/([a-z0-9-]+)/SKILL\.md\)') |
+    ForEach-Object { $_.Groups[1].Value })
+if (!$skills.Count -or !$linked.Count -or (Compare-Object $skills $linked -CaseSensitive)) {
+    throw 'Root skill links and installed project skills differ'
+}
+
 foreach ($dir in $guides.Keys) {
     Push-Location (Join-Path $repo $dir)
     try {
@@ -28,6 +38,12 @@ foreach ($dir in $guides.Keys) {
         }
         try {
             $items = $json | ConvertFrom-Json -AsHashtable -Depth 100
+            $catalog = ($(foreach ($item in $items) {
+                if ($item['type'] -ne 'message' -or $item['role'] -notin 'developer', 'user') { continue }
+                foreach ($part in $item['content']) {
+                    if ($part['type'] -eq 'input_text') { $part['text'] }
+                }
+            }) -join "`n").Replace('\', '/')
             $text = ($(foreach ($item in $items) {
                 if ($item['type'] -ne 'message' -or $item['role'] -ne 'user') { continue }
                 foreach ($part in $item['content']) {
@@ -46,10 +62,17 @@ foreach ($dir in $guides.Keys) {
                 if ($index -le $rootIndex) { throw "Expected root followed by $child instructions" }
             } elseif ($index -ge 0) { throw "Unexpected $child instructions in $dir" }
         }
-        Write-Output "PASS $dir (root and applicable guides in order)"
+        foreach ($skill in $skills) {
+            # CLI paths can have aliased roots. Ignore Markdown links in AGENTS.md.
+            $name = [regex]::Escape($skill)
+            if ($catalog -cnotmatch "(?m)^[ \t]*-[ \t]+${name}[ \t]*:[^\r\n]*?/${name}/SKILL\.md\b") {
+                throw "Missing CLI catalog entry for $skill in $dir"
+            }
+        }
+        Write-Output "PASS $dir (guides in order, $($skills.Count) project skills listed)"
     }
     finally {
-        Remove-Variable json, items, item, part, text -ErrorAction SilentlyContinue
+        Remove-Variable json, items, item, part, text, catalog -ErrorAction SilentlyContinue
         Pop-Location
     }
 }

@@ -35,6 +35,17 @@ Use [the review procedure](docs/CODEX_REVIEWS.md) and existing tests.
   Treat a tick source change affecting data quality and reconnect as combined work.
   Include TWS unavailable, unverified input and stock/FX regression cases.
 
+## Development procedures
+
+Use the relevant procedure alongside the domain checks above. These guides do
+not change approval boundaries or automatically launch other agents.
+
+- For an unexpected result, use [$systematic-debugging](.agents/skills/systematic-debugging/SKILL.md) to isolate the first verified failure.
+- For a fix or new behavior, use [$test-driven-development](.agents/skills/test-driven-development/SKILL.md) to demonstrate the missing behavior before changing it.
+- For review or feedback, use [$independent-code-review](.agents/skills/independent-code-review/SKILL.md). Identify self-review explicitly.
+- When changing a skill, use [$writing-skills](.agents/skills/writing-skills/SKILL.md) and [decision scenarios](docs/SKILL_BEHAVIOR.md). Check discovery with `./scripts/verify-agent-guidance.ps1`.
+- Before committing or reporting completion, use [$verification-before-completion](.agents/skills/verification-before-completion/SKILL.md) to compare the acceptance criteria with actual evidence.
+
 ## Shared boundaries
 
 - Extend Blazor, EF Core SQLite, Parquet, ML.NET and the existing simulator.

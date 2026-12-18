@@ -1,10 +1,11 @@
 # Codex review skills
 
-Repository skills are in `.agents/skills/strategy-validation` and
-`.agents/skills/order-execution-review`. Invoke them with `$strategy-validation`
-or `$order-execution-review`, followed by the change, strategy or incident to review.
-They also support automatic selection for relevant review requests; neither is an
-automatic approval gate or permission to operate a broker.
+Invoke `$strategy-validation` or `$order-execution-review` with the change,
+strategy or incident to review. These two domain reviews can also be selected
+automatically. The [development procedures](../AGENTS.md#development-procedures)
+cover debugging, test-first changes, review, verification and maintaining skills.
+Use [offline scenarios](SKILL_BEHAVIOR.md) to check decisions separately from
+CLI discovery and xUnit execution. All trading approvals remain separate.
 
 ## Repeatable offline checks
 

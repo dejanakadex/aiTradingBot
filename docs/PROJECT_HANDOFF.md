@@ -1,6 +1,6 @@
 # Preuzimanje projekta aiTradingBot
 
-Presjek 18.12.2026. po Zagrebu. Zadnja operativna odluka je [pauza EUR/USD](FX_PAUSE_2026-12.md) u commitu `1cc3c43`. Razvojne upute A1–A5 su završene. **Sljedeća planirana točka je K1, ugovor i konfiguracija za spot kripto.** Implementacija kripta još nije započeta. Ako postoji noviji [status](IMPLEMENTATION_STATUS.md) ili drugačiji korisnikov zahtjev, prvo usporediti s aktualnim kodom.
+Presjek 18.12.2026. po Zagrebu. Zadnja operativna odluka je [pauza EUR/USD](FX_PAUSE_2026-12.md) u commitu `1cc3c43`. [Razvojne upute A1–A11](AGENTS_PLAN.md) su završene. Provjera izvršenih testova obuhvaća svih sedam postojećih regresijskih klasa za K1–K5. Za novi kod dodati zasebne testove. **Sljedeća planirana točka je K1, ugovor i konfiguracija za spot kripto.** Implementacija kripta još nije započeta. Ako postoji noviji [status](IMPLEMENTATION_STATUS.md) ili drugačiji korisnikov zahtjev, prvo usporediti s aktualnim kodom.
 
 ## Prvi koraci bez pokretanja bota
 

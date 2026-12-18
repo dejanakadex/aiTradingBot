@@ -1,6 +1,6 @@
 # Razvojne upute za aiTradingBot
 
-17.12.2026. · A1–A5 provedeni su prema planu od 16.12.2026. Aktivne su upute u [korijenu](../AGENTS.md), [Infrastructure](../TradingBot.Infrastructure/AGENTS.md) i [ModelOps](../TradingBot.ModelOps/AGENTS.md).
+18.12.2026. · A1–A11 su provedeni. A1–A5 slijede plan od 16.12.2026. A6–A11 dodaju pet razvojnih postupaka, strožu provjeru izvršenih testova i [scenarije za provjeru odluka](SKILL_BEHAVIOR.md). Aktivne su upute u [korijenu](../AGENTS.md), [Infrastructure](../TradingBot.Infrastructure/AGENTS.md) i [ModelOps](../TradingBot.ModelOps/AGENTS.md).
 
 ## Odluka o rasporedu
 
@@ -68,3 +68,19 @@ Provjera `python -m unittest discover -s scripts/tests -p test_review_checks.py 
 ### A10 · provjera odluka agenta
 
 [writing-skills](../.agents/skills/writing-skills/SKILL.md) i [postupak provjere](SKILL_BEHAVIOR.md) pokrivaju svih sedam lokalnih postupaka. Među 11 slučajeva su ponovljeno izvršenje, zakašnjela kotacija, nedostajući rezultat testa i čista dokumentacija. Provjera odbija neispravne radnje, pogrešan opseg, izostavljene ili suvišne postupke i nevaljane odgovore. Testovi provjere prošli su 5/5. Samoprovjera poznatih slučajeva dala je 11/11 podudaranja. Autor je vidio ključ. Nije provedena slijepa usporedba dviju verzija modelskih odgovora pa nema dokaza o većoj uspješnosti modela.
+
+### A11 · povezivanje i provjera iz tri početne mape
+
+[Korijenske upute](../AGENTS.md#development-procedures) povezuju pet novih postupaka s dva postojeća domenska pregleda. Izmjena opsega provjere ne mijenja ovlasti za trgovanje. [Početna dokumentacija](../README.md), [primopredaja](PROJECT_HANDOFF.md) i [plan K](CRYPTO_PLAN.md) upućuju na iste kriterije.
+
+[Provjera učitavanja](../scripts/verify-agent-guidance.ps1) sada uspoređuje poveznice iz korijena s datotekama na disku. U svakom od tri svježa CLI procesa provjerava redoslijed i potpunost uputa te stavku s imenom i putanjom svakog postupka. Prije dopune korijena otkriveno je pet nepovezanih postupaka. Nakon dopune svih sedam je navedeno iz sve tri početne mape u Codex CLI 0.179.0-alpha.5.1 s izoliranim `CODEX_HOME`. Nije spremljen ulaz CLI-ja niti je pozvan model.
+
+| Što provjeriti iz korijena | Naredba | Kriterij |
+|---|---|---|
+| Učitavanje | `./scripts/verify-agent-guidance.ps1` | Pravilan redoslijed uputa u tri mape i sve lokalne stavke u popisu. |
+| Odluke | [Postupak usporedbe](SKILL_BEHAVIOR.md) | Pregledati radnju, opseg, postupke i obrazloženje. Navesti tko je znao ključ. |
+| Pomoćne skripte | `python -m unittest discover -s scripts/tests -p 'test_*.py' -v` | Moraju proći i negativni slučajevi. |
+| Domenski testovi | `./scripts/verify-review-checks.ps1 -Scope All` | Provjeriti stvarne prolaze po klasi, TRX i sažetak. Za uži zadatak koristiti odgovarajući opseg. |
+| Cijelo rješenje | `dotnet test TradingBot.sln -c Release --no-build --no-restore -m:1` | Nakon odgovarajućeg Release builda provjeriti izvršene, preskočene i neuspjele testove. |
+
+Za rezultate i granice ove provjere vidjeti [status](IMPLEMENTATION_STATUS.md).

@@ -16,6 +16,8 @@ The local end-to-end suite drives onboarding through protected exit with SQLite 
   [Infrastructure](TradingBot.Infrastructure/AGENTS.md) and [ModelOps](TradingBot.ModelOps/AGENTS.md).
   Check all three starting directories with `./scripts/verify-agent-guidance.ps1`
   using PowerShell 7 and Codex CLI with `debug prompt-input` support.
+  The check verifies guide order and discovery of all seven project skills.
+  See [offline scenarios](docs/SKILL_BEHAVIOR.md) for testing decisions separately.
 - The [spot crypto plan](docs/CRYPTO_PLAN.md) and [exchange comparison](docs/CRYPTO_EXCHANGES_2026-12-16.md)
   assume a simulated USD 100 budget. No crypto trading adapter is enabled.
 
