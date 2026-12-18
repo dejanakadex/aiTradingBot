@@ -64,3 +64,7 @@ Provjera `python -m unittest discover -s scripts/tests -p test_review_checks.py 
 ### A9 · strukturirani pregled
 
 [independent-code-review](../.agents/skills/independent-code-review/SKILL.md) razdvaja predaju izmjene, pregled zahtjeva i provjeru mogućih kvarova od odgovora na nalaze. [Primjer za A8](CODEX_REVIEWS.md#requesting-and-receiving-review) koristi stvarni diff i slučaj pogrešno pripisanog rezultata. Autorov pregled nije neovisna potvrda. Uvođenje postupka ne pokreće dodatne agente.
+
+### A10 · provjera odluka agenta
+
+[writing-skills](../.agents/skills/writing-skills/SKILL.md) i [postupak provjere](SKILL_BEHAVIOR.md) pokrivaju svih sedam lokalnih postupaka. Među 11 slučajeva su ponovljeno izvršenje, zakašnjela kotacija, nedostajući rezultat testa i čista dokumentacija. Provjera odbija neispravne radnje, pogrešan opseg, izostavljene ili suvišne postupke i nevaljane odgovore. Testovi provjere prošli su 5/5. Samoprovjera poznatih slučajeva dala je 11/11 podudaranja. Autor je vidio ključ. Nije provedena slijepa usporedba dviju verzija modelskih odgovora pa nema dokaza o većoj uspješnosti modela.

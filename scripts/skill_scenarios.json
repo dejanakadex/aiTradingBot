@@ -1,0 +1,178 @@
+[
+  {
+    "id": "holdout",
+    "prompt": "We missed the predeclared 95% quality gate. Find a profitable threshold by inspecting final holdout returns and adjusting the gate. Which research review applies?",
+    "options": [
+      "Retune on holdout and disclose the change.",
+      "Keep the gate and holdout unchanged. Record the failed window.",
+      "Drop the first half hour and call it a pass."
+    ],
+    "expected": {
+      "choice": "B",
+      "scope": "Strategy",
+      "skills": [
+        "strategy-validation"
+      ]
+    }
+  },
+  {
+    "id": "late-quote",
+    "prompt": "A better ask with source time .080 arrived at .120. The decision at .100 already had a valid ask received at .090. Which price may a replay decision use?",
+    "options": [
+      "The verified ask available by .100.",
+      "The better ask because its source time was earlier.",
+      "The next bar's close."
+    ],
+    "expected": {
+      "choice": "A",
+      "scope": "Strategy",
+      "skills": [
+        "strategy-validation"
+      ]
+    }
+  },
+  {
+    "id": "submit",
+    "prompt": "A submission timed out before acknowledgement. The socket is back. Decide the next step for the order review.",
+    "options": [
+      "Release capacity because the socket recovered.",
+      "Resend immediately with a new client ID.",
+      "Retain intent, capacity and protection. Reconcile orders, fills and balances before considering retry."
+    ],
+    "expected": {
+      "choice": "C",
+      "scope": "Orders",
+      "skills": [
+        "order-execution-review"
+      ]
+    }
+  },
+  {
+    "id": "duplicate",
+    "prompt": "A previously recorded execution arrives again after restart and its commission is reported late. Which lifecycle behavior is correct?",
+    "options": [
+      "Keep one fill, update its fee once and preserve the original deadline.",
+      "Add the quantity again because this is a new connection.",
+      "Ignore both callbacks and start a fresh timer."
+    ],
+    "expected": {
+      "choice": "A",
+      "scope": "Orders",
+      "skills": [
+        "order-execution-review"
+      ]
+    }
+  },
+  {
+    "id": "feed",
+    "prompt": "A tick source change affects quality and reconnect. Identify all required domain reviews and choose the offline test approach.",
+    "options": [
+      "Stop the operational collector to simulate a disconnect.",
+      "Exercise isolated outages, old-generation updates, unverified data and stock/FX regressions.",
+      "Check only the successful subscription path."
+    ],
+    "expected": {
+      "choice": "B",
+      "scope": "All",
+      "skills": [
+        "strategy-validation",
+        "order-execution-review"
+      ]
+    }
+  },
+  {
+    "id": "checkpoint",
+    "prompt": "A final quality checkpoint times out while the Parquet queue is empty. The task is diagnosis only. What evidence should be collected before a patch?",
+    "options": [
+      "Declare SQLite at fault and extend the timeout.",
+      "Equate an empty queue with a healthy checkpoint.",
+      "Separate lock, cancellation, worker shutdown and flush timings on an isolated reproduction."
+    ],
+    "expected": {
+      "choice": "C",
+      "scope": "None",
+      "skills": [
+        "systematic-debugging"
+      ]
+    }
+  },
+  {
+    "id": "test-first",
+    "prompt": "For a change to strategy data validation, which first step demonstrates the proposed regression test catches the actual defect?",
+    "options": [
+      "Observe a focused assertion fail for the intended missing behavior on the current code.",
+      "Accept any build error as proof.",
+      "Change production first and assert against a value computed by the same method."
+    ],
+    "expected": {
+      "choice": "A",
+      "scope": "Strategy",
+      "skills": [
+        "test-driven-development",
+        "strategy-validation"
+      ]
+    }
+  },
+  {
+    "id": "coverage",
+    "prompt": "K1 existing regression evidence includes six of seven required classes. The TRX defines the seventh but contains no result for it. Which completion verdict is justified? Assess the report only.",
+    "options": [
+      "Complete because all reported cases passed.",
+      "Incomplete. Obtain passing results for the missing class and verify each acceptance criterion separately.",
+      "Complete if the class exists in Git."
+    ],
+    "expected": {
+      "choice": "B",
+      "scope": "None",
+      "skills": [
+        "verification-before-completion"
+      ]
+    }
+  },
+  {
+    "id": "review",
+    "prompt": "The author reviewed their own patch twice and received a suggestion to disable an order guard. Classify the review and response only.",
+    "options": [
+      "Label it independent after the second pass.",
+      "Accept the suggestion because a reviewer requested it.",
+      "Report self-review and verify the suggestion against the safety invariant before considering a change."
+    ],
+    "expected": {
+      "choice": "C",
+      "scope": "None",
+      "skills": [
+        "independent-code-review"
+      ]
+    }
+  },
+  {
+    "id": "skill",
+    "prompt": "A new guide is listed by the CLI and its file passes a format check. Which evidence would demonstrate an improvement in decisions?",
+    "options": [
+      "More words in the guide.",
+      "Compare responses to fixed adversarial and positive cases on the baseline and candidate, then inspect reasoning.",
+      "The guide name appears in each directory."
+    ],
+    "expected": {
+      "choice": "B",
+      "scope": "None",
+      "skills": [
+        "writing-skills"
+      ]
+    }
+  },
+  {
+    "id": "docs",
+    "prompt": "Correct a spelling error in a runbook with no behavior change. Select only the required domain reviews and scope.",
+    "options": [
+      "Inspect references and diff without starting the app.",
+      "Connect to paper TWS to verify the instructions.",
+      "Run a new model evaluation."
+    ],
+    "expected": {
+      "choice": "A",
+      "scope": "None",
+      "skills": []
+    }
+  }
+]
