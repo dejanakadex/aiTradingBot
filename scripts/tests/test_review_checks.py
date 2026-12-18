@@ -45,9 +45,17 @@ function global:dotnet {
     $n = if ($Mode -eq 'empty') { 0 } else { $names.Count }
     $passed = if ($Mode -eq 'skipped') { $n - 1 } else { $n }
     $failed = if ($Mode -eq 'failed-counter') { 1 } else { 0 }
-    $defs = ($names | ForEach-Object { '<UnitTest><TestMethod className="' + $_ + '" /></UnitTest>' }) -join ''
+    $defs = ($names | ForEach-Object { '<UnitTest id="' + $_ + '"><TestMethod className="' + $_ + '" /></UnitTest>' }) -join ''
+    $results = ($names | ForEach-Object { '<UnitTestResult testId="' + $_ + '" outcome="Passed" />' }) -join ''
+    if ($Mode -eq 'unexecuted-class') {
+        # The definitions are intact, but a second result for one class hides another.
+        $results = $results.Replace($names[0], $names[1])
+    }
+    if ($Mode -eq 'orphan-id') { $results = $results.Replace($names[0], 'unknown') }
+    if ($Mode -eq 'wrong-outcome') { $results = $results.Replace('Passed', 'Failed') }
+    if ($Mode -eq 'wrong-total') { $n++; $passed++ }
     $xml = '<TestRun xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010"><TestDefinitions>' + $defs +
-        '</TestDefinitions><ResultSummary><Counters total="' + $n + '" executed="' + $passed + '" passed="' +
+        '</TestDefinitions><Results>' + $results + '</Results><ResultSummary><Counters total="' + $n + '" executed="' + $passed + '" passed="' +
         $passed + '" failed="' + $failed + '" /></ResultSummary></TestRun>'
     [IO.File]::WriteAllText((Join-Path $run 'review.trx'), $xml)
 }
@@ -71,6 +79,8 @@ catch { Write-Output $_.Exception.Message; exit 1 }
             self.assertFalse(report["canSendOrders"])
             self.assertTrue(report["trxSha256"])
             classes[scope] = set(report["testClasses"])
+            self.assertEqual(set(report["passedByClass"]), classes[scope])
+            self.assertEqual(sum(report["passedByClass"].values()), report["counts"]["passed"])
         self.assertEqual(classes["All"], classes["Strategy"] | classes["Orders"])
         self.assertNotEqual(classes["Strategy"], classes["Orders"])
         shared = {"TradingBot.Tests." + name for name in (
@@ -78,8 +88,21 @@ catch { Write-Output $_.Exception.Message; exit 1 }
             "ForexFeedConsistencyTests", "StockCompatibilityBaselineTests",
         )}
         self.assertTrue(shared <= classes["Strategy"] & classes["Orders"])
-        self.assertIn("TradingBot.Tests.ShortAggregateTests", classes["Strategy"])
-        self.assertIn("TradingBot.Tests.ForexInstrumentConfigurationTests", classes["Strategy"])
+        # Independent acceptance list from docs/CRYPTO_PLAN.md, K1 through K5.
+        required = {"TradingBot.Tests." + name for name in (
+            "TradingSettingsTests", "ForexInstrumentConfigurationTests",
+            "StockCompatibilityBaselineTests", "TickMarketDataTests",
+            "MarketDataSubscriptionHostedServiceTests", "ParquetMarketDatasetStoreTests",
+            "ShortAggregateTests",
+        )}
+        for scope in ("Strategy", "All"):
+            self.assertEqual(required - classes[scope], set(), scope)
+
+    def test_definitions_without_passing_results_are_not_coverage(self):
+        run, report = self.run_case("unexecuted-class")
+        self.assertNotEqual(run.returncode, 0)
+        self.assertFalse(report["passed"])
+        self.assertIn("class", report["error"].lower())
 
     def test_no_trx_is_not_success(self):
         run, report = self.run_case("no-trx")
@@ -87,7 +110,8 @@ catch { Write-Output $_.Exception.Message; exit 1 }
         self.assertFalse(report["passed"])
 
     def test_empty_skipped_or_missing_class_fails_closed(self):
-        for mode in ("empty", "skipped", "missing-class", "failed-counter"):
+        for mode in ("empty", "skipped", "missing-class", "failed-counter",
+                     "orphan-id", "wrong-outcome", "wrong-total"):
             with self.subTest(mode=mode):
                 run, report = self.run_case(mode)
                 self.assertNotEqual(run.returncode, 0)

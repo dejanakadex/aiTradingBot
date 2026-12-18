@@ -12,6 +12,7 @@ New-Item -ItemType Directory -Path $runRoot -Force | Out-Null
 
 # Existing tests only. No Web host, broker, operational DB or dataset input.
 $strategy = @(
+    'TradingSettingsTests',
     'TickMarketDataTests', 'MarketDataSubscriptionHostedServiceTests', 'ShortAggregateTests',
     'ForexInstrumentConfigurationTests', 'ForexFeedConsistencyTests',
     'ParquetMarketDatasetStoreTests', 'ParquetManifestJournalTests', 'CanonicalMarketDataTests', 'MarketSnapshotServiceTests',
@@ -37,7 +38,7 @@ $filter = ($classes | ForEach-Object { "FullyQualifiedName~$_." }) -join '|'
 $report = [ordered]@{
     scope = $Scope; startedUtc = [DateTime]::UtcNow.ToString('o'); completedUtc = $null
     commit = $null; workingTreeDirty = $null; sdk = $null; skippedBuild = [bool]$SkipBuild
-    testClasses = $classes; filter = $filter; passed = $false; counts = $null
+    testClasses = $classes; passedByClass = @{}; filter = $filter; passed = $false; counts = $null
     testAssemblySha256 = $null; ibkrAssemblySha256 = $null; trxSha256 = $null
     error = $null; canSendOrders = $false; evidenceLevel = 'Offline tests with simulated brokers'
 }
@@ -56,7 +57,7 @@ try {
     $report.sdk = (& dotnet --version | Out-String).Trim()
     if ($LASTEXITCODE -ne 0) { throw 'Cannot read .NET SDK version.' }
     if (-not $SkipBuild) {
-        Invoke-Dotnet @('restore', 'TradingBot.sln') 'restore.log'
+        Invoke-Dotnet @('restore', 'TradingBot.sln', '-m:1') 'restore.log'
         Invoke-Dotnet @('build', 'TradingBot.sln', '-c', 'Release', '--no-restore', '-m:1') 'build.log'
     }
     $assembly = Join-Path $repoRoot 'TradingBot.Tests/bin/Release/net10.0/TradingBot.Tests.dll'
@@ -78,8 +79,19 @@ try {
     if ([int]$c.total -le 0 -or [int]$c.failed -ne 0 -or [int]$c.passed -ne [int]$c.total -or [int]$c.executed -ne [int]$c.total) {
         throw 'Review suite has no tests, failures, or skipped/unexecuted cases.'
     }
-    $observed = @($trx.TestRun.TestDefinitions.UnitTest | ForEach-Object { $_.TestMethod.className })
-    $missing = @($classes | Where-Object { $_ -notin $observed })
+    # A test definition can exist without an executed result. Join on the TRX test ID.
+    $byId = @{}
+    foreach ($definition in $trx.TestRun.TestDefinitions.UnitTest) {
+        $byId.Add($definition.id, $definition.TestMethod.className)
+    }
+    $results = @($trx.TestRun.Results.UnitTestResult)
+    if ($results.Count -ne [int]$c.passed) { throw 'TRX result count differs from the pass counter.' }
+    foreach ($result in $results) {
+        $class = $byId[$result.testId]
+        if (!$class -or $result.outcome -ne 'Passed') { throw 'Unmapped or unsuccessful TRX result.' }
+        $report.passedByClass[$class] = 1 + [int]$report.passedByClass[$class]
+    }
+    $missing = @($classes | Where-Object { !$report.passedByClass.ContainsKey($_) })
     if ($missing.Count) { throw "Expected test classes absent from TRX: $($missing -join ', ')" }
     $report.trxSha256 = (Get-FileHash -LiteralPath $trxPath -Algorithm SHA256).Hash
     $report.passed = $true

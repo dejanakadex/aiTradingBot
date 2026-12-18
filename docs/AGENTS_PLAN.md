@@ -54,3 +54,9 @@ Lokalne upute prilagođene su projektu prema [Superpowers 7.1.0](https://github.
 ### A7 · razvoj vođen testovima
 
 [test-driven-development](../.agents/skills/test-driven-development/SKILL.md) zahtijeva očekivani pad zbog ponašanja, popravak i ponovnu provjeru. Kod refaktoriranja čuva prolazni početni rezultat. Primjeri pokrivaju čekanje na događaj, stvarne učinke, kontrolne iznose i budući K1. U postojećim testovima pregledani su normalizacija postavki i čekanje na pretplate. Prva primjena slijedi u A8 na provjeri opsega.
+
+### A8 · završna provjera i pokrivenost testovima
+
+[verification-before-completion](../.agents/skills/verification-before-completion/SKILL.md) traži dokaz za svaki kriterij. Prvo su pala dva testa u [test_review_checks.py](../scripts/tests/test_review_checks.py). Opseg Strategy nije uključivao `TradingSettingsTests`, a TRX s definicijom bez izvršenog testa prolazio je provjeru. [Skripta](../scripts/verify-review-checks.ps1) sada obuhvaća svih sedam klasa iz K1–K5 u Strategy i All te povezuje svaki prolaz s definicijom preko ID-a i prikazuje `passedByClass`. Obnova paketa koristi `-m:1` kao i build nakon neuspjeha paralelnog restorea u izoliranom okruženju.
+
+Provjera `python -m unittest discover -s scripts/tests -p test_review_checks.py -v` prošla je 6/6 s privremenim testnim dvojnicima. Obuhvaća i nepodudarnost broja rezultata, ishoda i ID-a. Stvarne offline rezultate bilježimo odvojeno u završnoj provjeri.

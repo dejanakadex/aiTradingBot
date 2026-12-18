@@ -19,7 +19,8 @@ From the repository root, with PowerShell 7, Git and the SDK selected by `global
 
 The default restores/builds the existing solution in Release and runs the selected
 existing xUnit tests. It verifies the pinned IBKR DLL, requires nonempty passing TRX
-results and requires every selected test class to appear. Each run creates a new
+results and matches each passing result to its test definition by ID. Every selected
+class must have a passing result. See `passedByClass` in the summary. Each run creates a new
 `TestResults/review-checks/<id>` directory with command logs, TRX and `summary.json`
 (commit, dirty-tree flag, SDK, filter, counts and assembly/TRX hashes). Keep the diff
 alongside the report when reviewing uncommitted changes. A passing subset is not a
@@ -31,6 +32,13 @@ and calls no ModelOps approval/training commands. The tests exercise the product
 services with temporary SQLite/Parquet fixtures, fake brokers and synthetic adapter
 callbacks. CI continues to run the full suite; the wrapper's failure handling has
 separate tests: `python -m unittest discover -s scripts/tests -p test_review_checks.py`.
+
+The Strategy and All selections include the seven existing regression classes in
+[K1–K5](CRYPTO_PLAN.md), including `TradingSettingsTests`. The selection is
+checked independently in the wrapper tests. For each point compare actual
+`passedByClass` entries to the plan and run new or missing cases separately.
+Use [verification-before-completion](../.agents/skills/verification-before-completion/SKILL.md)
+before calling the point complete.
 
 The Strategy selection includes `ParquetManifestJournalTests`: interrupted batch
 publication/retry, concurrent capture, metadata integrity and stock/FX replay
